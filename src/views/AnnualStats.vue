@@ -170,20 +170,15 @@
                 </template>
               </el-table-column>
               
-              <el-table-column prop="gamesBehind" label="胜场差" width="100" align="center" sortable>
+              <el-table-column prop="winRate" label="胜率／胜场差" width="150" align="center" sortable>
                 <template #header>
                   <el-tooltip effect="dark" placement="top" :content="gamesBehindDescription(store.standingsLeader)">
-                    <span tabindex="0">胜场差 ⓘ</span>
+                    <span tabindex="0">胜率／胜场差 ⓘ</span>
                   </el-tooltip>
                 </template>
                 <template #default="{ row }">
-                  {{ row.gamesBehind === null ? '—' : row.gamesBehind }}
-                </template>
-              </el-table-column>
-
-              <el-table-column prop="winRate" label="胜率" width="90" align="center" sortable>
-                <template #default="{ row }">
                   <span :class="{ 'high-win-rate': row.winRate >= 60 }">{{ row.winRate.toFixed(1) }}%</span>
+                  <span> / {{ row.gamesBehind === null ? '—' : row.gamesBehind.toFixed(1) }}</span>
                 </template>
               </el-table-column>
 
