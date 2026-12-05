@@ -6,6 +6,7 @@ import {
   rapmExpectedPlusMinus,
 } from '../utils/winPrediction';
 import { summarizeRatingHistory, buildRatingModel } from '../utils/ratingModel.js';
+import { buildAnnualStandings } from '../utils/annualStandings.js';
 
 export const useAnnualStatsStore = defineStore('annualStats', () => {
   const loading = ref(false);
@@ -153,7 +154,9 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     asOf: new Date().toLocaleDateString('sv-SE'),
   }));
   const playerEloRatings = computed(() => ratingModel.value.eloRatings);
-  const playerAnnualStats = computed(() => basePlayerAnnualStats.value.map(p => ({
+  const annualStandings = computed(() => buildAnnualStandings(basePlayerAnnualStats.value));
+  const standingsLeader = computed(() => annualStandings.value.leader);
+  const playerAnnualStats = computed(() => annualStandings.value.players.map(p => ({
     ...p,
     powerRating: ratingModel.value.byName.get(p.name)?.powerRating ?? ratingModel.value.config.powerCenter,
     powerConfidence: ratingModel.value.byName.get(p.name)?.confidence ?? 0,
@@ -314,6 +317,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     filesConfig,
     photosConfig,
     playerAnnualStats,
+    standingsLeader,
     totalGames,
     getPlayerHistory,
     playerChemistry,

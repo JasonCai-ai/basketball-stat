@@ -86,6 +86,17 @@
         </template>
       </el-table-column>
 
+      <el-table-column prop="gamesBehind" label="胜场差" width="100" align="center" sortable>
+        <template #header>
+          <el-tooltip effect="dark" placement="top" :content="gamesBehindDescription(store.standingsLeader)">
+            <span tabindex="0">胜场差 <el-icon class="hint-icon"><InfoFilled /></el-icon></span>
+          </el-tooltip>
+        </template>
+        <template #default="{ row }">
+          {{ row.gamesBehind === null ? '—' : row.gamesBehind }}
+        </template>
+      </el-table-column>
+
       <el-table-column prop="winRate" label="胜率" width="90" align="center" sortable>
         <template #default="{ row }">
           <span :class="{ 'high-win-rate': row.winRate >= 60 }">{{ row.winRate.toFixed(1) }}%</span>
@@ -228,6 +239,7 @@
 
 <script setup>
 import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingModel.js';
+import { MIN_ANNUAL_GAMES, gamesBehindDescription } from '../utils/annualStandings.js';
 import { ref, computed } from 'vue';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { Search, InfoFilled } from '@element-plus/icons-vue';
@@ -247,10 +259,8 @@ const playerHistoryData = ref([]);
 const dialogWidth = computed(() => (props.isMobile ? '96%' : '90%'));
 
 // 场次太少（<3）的球员样本不足，不纳入年度统计展示
-const MIN_GAMES_SHOWN = 3;
-
 const filteredStats = computed(() => {
-  const eligible = store.playerAnnualStats.filter((p) => p.gamesPlayed >= MIN_GAMES_SHOWN);
+  const eligible = store.playerAnnualStats.filter((p) => p.gamesPlayed >= MIN_ANNUAL_GAMES);
   if (!searchText.value) return eligible;
   const search = searchText.value.toLowerCase();
   return eligible.filter(

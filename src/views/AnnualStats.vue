@@ -170,6 +170,17 @@
                 </template>
               </el-table-column>
               
+              <el-table-column prop="gamesBehind" label="胜场差" width="100" align="center" sortable>
+                <template #header>
+                  <el-tooltip effect="dark" placement="top" :content="gamesBehindDescription(store.standingsLeader)">
+                    <span tabindex="0">胜场差 ⓘ</span>
+                  </el-tooltip>
+                </template>
+                <template #default="{ row }">
+                  {{ row.gamesBehind === null ? '—' : row.gamesBehind }}
+                </template>
+              </el-table-column>
+
               <el-table-column prop="winRate" label="胜率" width="90" align="center" sortable>
                 <template #default="{ row }">
                   <span :class="{ 'high-win-rate': row.winRate >= 60 }">{{ row.winRate.toFixed(1) }}%</span>
@@ -257,6 +268,7 @@
 
 <script setup>
 import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingModel.js';
+import { gamesBehindDescription } from '../utils/annualStandings.js';
 import { ref, computed, onMounted } from 'vue';
 import WinPredictionPanel from '../components/WinPredictionPanel.vue';
 import { useRouter } from 'vue-router';
