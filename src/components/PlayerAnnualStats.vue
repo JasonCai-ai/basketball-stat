@@ -2,6 +2,10 @@
   <div class="player-annual-stats">
     <div class="toolbar">
       <span class="games-tip">共 {{ store.totalGames }} 场比赛</span>
+      <el-button-group size="small" aria-label="统计视图">
+        <el-button :type="statsView === 'annual' ? 'primary' : undefined" :aria-pressed="statsView === 'annual'" @click="statsView = 'annual'">年度技术统计</el-button>
+        <el-button :type="statsView === 'career' ? 'primary' : undefined" :aria-pressed="statsView === 'career'" @click="statsView = 'career'">生涯影响排行</el-button>
+      </el-button-group>
       <el-input
         v-model="searchText"
         placeholder="搜索球员姓名或号码"
@@ -11,8 +15,16 @@
       />
     </div>
 
+    <CareerImpactRankings
+      v-if="statsView === 'career'" :rows="filteredCareerStats" :all-rows="store.careerOnOffRankings"
+      :status="store.careerStatus" :loading="store.careerLoading" :complete="store.careerComplete"
+      @open="showPlayerHistory" @retry="store.loadCareerData(true)"
+    />
+    <p v-else-if="store.careerStatus.error" class="career-warning">生涯数据未齐：{{ store.careerStatus.error }} <el-button link type="primary" @click="store.loadCareerData(true)">重试</el-button></p>
+
     <!-- 列较多，手机端横向滚动 -->
     <el-table
+      v-if="statsView === 'annual'"
       :data="filteredStats"
       stripe
       border
@@ -54,6 +66,11 @@
             {{ row.avgPlusMinus > 0 ? '+' : '' }}{{ row.avgPlusMinus }}
           </el-tag>
         </template>
+      </el-table-column>
+
+      <el-table-column prop="careerImpact" label="生涯净影响/min" width="170" align="center" sortable :sort-method="store.compareCareerImpact">
+        <template #header><el-tooltip :content="CAREER_IMPACT_DESCRIPTION" placement="top"><span tabindex="0">生涯净影响/min ⓘ</span></el-tooltip></template>
+        <template #default="{ row }"><CareerImpactCell :stats="store.careerOnOffByName.get(row.name)" :loading="store.careerLoading" :complete="store.careerComplete" @open="showPlayerHistory(row.name)" /></template>
       </el-table-column>
 
       <el-table-column prop="avgPlayTime" label="场均时长(分)" width="130" align="center" sortable>
@@ -243,10 +260,13 @@
 <script setup>
 import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingModel.js';
 import { MIN_ANNUAL_GAMES, gamesBehindDescription } from '../utils/annualStandings.js';
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { Search, InfoFilled } from '@element-plus/icons-vue';
 import PlayerOnOffSummary from './PlayerOnOffSummary.vue';
+import CareerImpactCell from './CareerImpactCell.vue';
+import CareerImpactRankings from './CareerImpactRankings.vue';
+import { CAREER_IMPACT_DESCRIPTION } from '../utils/playerOnOff.js';
 
 const props = defineProps({
   isMobile: { type: Boolean, default: false },
@@ -256,6 +276,12 @@ const SearchIcon = Search;
 const store = useAnnualStatsStore();
 
 const searchText = ref('');
+const statsView = ref('annual');
+onMounted(() => store.loadCareerData());
+const filteredCareerStats = computed(() => {
+  const search = searchText.value.toLowerCase();
+  return store.careerOnOffRankings.filter(p => !search || p.name.toLowerCase().includes(search) || p.number.toLowerCase().includes(search));
+});
 const showHistoryDialog = ref(false);
 const selectedPlayerName = ref('');
 const playerHistoryData = ref([]);
@@ -313,6 +339,7 @@ const chemTip = (label, info) => {
   font-size: 14px;
   color: #909399;
 }
+.career-warning { color: #996b16; font-size: 12px; }
 
 .highlight-points {
   font-weight: bold;

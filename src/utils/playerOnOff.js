@@ -87,7 +87,7 @@ export function analyzePlayerOnOff(data, { asOf } = {}) {
     if (t && Number.isFinite(p.plusMinus) && t.for - t.against !== p.plusMinus) reason ||= '回放得失分与正负值不一致';
     if (!recorded || !t?.seconds) reason ||= '本场未上场';
     const opponent = p.team === '红队' ? '黑队' : '红队';
-    byName.set(p.name, onOffRates({ name: p.name, team: p.team, participated: recorded > 0, available: !reason, reason,
+    byName.set(p.name, onOffRates({ name: p.name, number: String(p.number ?? ''), team: p.team, participated: recorded > 0, available: !reason, reason,
       onSeconds: t?.seconds ?? 0, offSeconds: Math.max(0, durationSeconds - (t?.seconds ?? 0)),
       onFor: t?.for ?? 0, onAgainst: t?.against ?? 0,
       offFor: scores[p.team] - (t?.for ?? 0), offAgainst: scores[opponent] - (t?.against ?? 0),
@@ -101,13 +101,42 @@ export function analyzePlayerOnOff(data, { asOf } = {}) {
 export function aggregatePlayerOnOff(analyses, name) {
   const result = { name, onSeconds: 0, offSeconds: 0, onFor: 0, onAgainst: 0, offFor: 0, offAgainst: 0, games: 0, excludedGames: 0 };
   const warnings = new Set();
+  const numbers = new Set();
   for (const analysis of analyses) {
     const p = analysis.byName.get(name);
     if (!p || !p.participated) continue;
+    if (p.number !== undefined && p.number !== '') numbers.add(String(p.number));
     if (!p.available) { result.excludedGames++; continue; }
     result.games++;
     for (const key of ['onSeconds', 'offSeconds', 'onFor', 'onAgainst', 'offFor', 'offAgainst']) result[key] += p[key];
     for (const warning of p.warnings) warnings.add(warning);
   }
-  return onOffRates({ ...result, available: result.games > 0, reason: result.games ? '' : '暂无可核对的出场记录', warnings: [...warnings] });
+  return onOffRates({ ...result, number: [...numbers].sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true })).join(', '), available: result.games > 0, reason: result.games ? '' : '暂无可核对的出场记录', warnings: [...warnings] });
+}
+
+export const CAREER_IMPACT_MIN_GAMES = 5;
+export const CAREER_IMPACT_MIN_SECONDS = 60 * 60;
+export const CAREER_IMPACT_DESCRIPTION = '生涯净影响＝在场净得分/min－不在场净得分/min，涵盖全部已收录普通比赛。不在场仅取本人出场比赛中的替补时段。按显示的三位小数排名，并列名次跳号；少于5场或在场、离场任一不足60分钟标为小样本，仍参与排名。这是同场对照，也受队友和对手影响。';
+
+export function rankCareerOnOff(analyses) {
+  const names = new Set(analyses.flatMap(a => [...a.byName.keys()]));
+  const rows = [...names].map(name => {
+    const stats = aggregatePlayerOnOff(analyses, name);
+    return { ...stats,
+      impactValue: stats.available && Number.isFinite(stats.netDifference) ? Number(stats.netDifference.toFixed(3)) : null,
+      smallSample: stats.games < CAREER_IMPACT_MIN_GAMES || Math.min(stats.onSeconds, stats.offSeconds) < CAREER_IMPACT_MIN_SECONDS,
+    };
+  }).sort((a, b) => {
+    if (a.impactValue === null || b.impactValue === null) return a.impactValue === b.impactValue ? a.name.localeCompare(b.name, 'zh-CN') : a.impactValue === null ? 1 : -1;
+    return b.impactValue - a.impactValue || b.games - a.games || a.name.localeCompare(b.name, 'zh-CN');
+  });
+  let previousValue;
+  let previousRank;
+  return rows.map((row, index) => {
+    if (row.impactValue === null) return { ...row, impactRank: null };
+    const impactRank = row.impactValue === previousValue ? previousRank : index + 1;
+    previousValue = row.impactValue;
+    previousRank = impactRank;
+    return { ...row, impactRank };
+  });
 }

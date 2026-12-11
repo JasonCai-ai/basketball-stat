@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { analyzePlayerOnOff, aggregatePlayerOnOff } from '../src/utils/playerOnOff.js';
+import { analyzePlayerOnOff, aggregatePlayerOnOff, rankCareerOnOff, onOffRates } from '../src/utils/playerOnOff.js';
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} != ${expected}`);
 function fixture(scale = 1) {
@@ -117,4 +117,27 @@ test('已发布普通比赛逐人可核对正负值与时长，得失分分解�
       }
     }
   }
+});
+
+test('负净得分也可以产生正向对照，计算不能先四舍五入', () => {
+  const p = onOffRates({ onSeconds: 1632.033, offSeconds: 4175.984, onFor: 28, onAgainst: 38, offFor: 77, offAgainst: 104 });
+  assert.ok(p.onNetRate < 0 && p.offNetRate < 0);
+  close(p.netDifference, 0.020292895880201334);
+  assert.equal(p.impactValue, undefined);
+  assert.equal(Number(p.netDifference.toFixed(3)), 0.020);
+});
+
+test('全员排行保留小样本，按显示精度并列跳号，无离场对照者不强行排名', () => {
+  const entry = (name, onFor, onSeconds, offSeconds = 60) => ({ name, number: '0', participated: true, available: true, warnings: [], onFor, onAgainst: 0, offFor: 0, offAgainst: 0, onSeconds, offSeconds });
+  const analysis = { byName: new Map([
+    ['甲', entry('甲', 10001, 600000)], ['乙', entry('乙', 1, 60)],
+    ['丙', entry('丙', 1, 120)], ['丁', entry('丁', 2, 60, 0)],
+  ]) };
+  const rows = rankCareerOnOff([analysis]);
+  assert.deepEqual(rows.map(p => [p.name, p.impactRank]), [['甲', 1], ['乙', 1], ['丙', 3], ['丁', null]]);
+  assert.equal(rows[0].smallSample, true);
+  assert.equal(rows[1].number, '0');
+  const enough = rankCareerOnOff(Array.from({ length: 5 }, () => ({ byName: new Map([['甲', entry('甲', 12, 720, 720)]]) })))[0];
+  assert.equal(enough.smallSample, false);
+  assert.equal(enough.impactValue, 1);
 });

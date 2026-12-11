@@ -7,7 +7,7 @@ import {
 } from '../utils/winPrediction';
 import { summarizeRatingHistory, buildRatingModel } from '../utils/ratingModel.js';
 import { buildAnnualStandings } from '../utils/annualStandings.js';
-import { analyzePlayerOnOff, aggregatePlayerOnOff } from '../utils/playerOnOff.js';
+import { analyzePlayerOnOff, aggregatePlayerOnOff, rankCareerOnOff } from '../utils/playerOnOff.js';
 
 export const useAnnualStatsStore = defineStore('annualStats', () => {
   const loading = ref(false);
@@ -48,7 +48,10 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
           try {
             const manifest = await fetchJson(`${year}/basketball_files_config.json`);
             status.total += Object.keys(manifest).length;
+            const cached = !force && year === currentYear.value
+              ? new Map(gamesData.value.map(game => [game.date, game])) : new Map();
             const results = await Promise.all(Object.entries(manifest).map(async ([date, file]) => {
+              if (cached.has(date)) return cached.get(date);
               try { return { date, data: await fetchJson(`${year}/${file}`) }; }
               catch { status.error = '部分比赛加载失败，可重试补全'; return null; }
             }));
@@ -67,7 +70,16 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
   }
 
   const careerAnalyses = computed(() => careerGames.value.map(game => analyzePlayerOnOff(game.data)));
-  const getCareerOnOff = name => aggregatePlayerOnOff(careerAnalyses.value, name);
+  const careerOnOffRankings = computed(() => rankCareerOnOff(careerAnalyses.value));
+  const careerOnOffByName = computed(() => new Map(careerOnOffRankings.value.map(p => [p.name, p])));
+  const careerComplete = computed(() => !careerLoading.value && !careerStatus.value.error && careerStatus.value.total > 0 && careerStatus.value.loaded === careerStatus.value.total);
+  const getCareerOnOff = name => careerOnOffByName.value.get(name) || aggregatePlayerOnOff([], name);
+  const compareCareerImpact = (a, b) => {
+    const av = careerOnOffByName.value.get(a.name)?.impactValue;
+    const bv = careerOnOffByName.value.get(b.name)?.impactValue;
+    if (!Number.isFinite(av) || !Number.isFinite(bv)) return Number.isFinite(av) ? 1 : Number.isFinite(bv) ? -1 : 0;
+    return av - bv;
+  };
 
   // 化学反应（最夯/最拉 队友与对手）：两人至少同场这么多次才纳入候选
   const MIN_CHEMISTRY_GAMES = 3;
@@ -210,6 +222,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
   const standingsLeader = computed(() => annualStandings.value.leader);
   const playerAnnualStats = computed(() => annualStandings.value.players.map(p => ({
     ...p,
+    careerImpact: careerOnOffByName.value.get(p.name)?.impactValue ?? null,
     powerRating: ratingModel.value.byName.get(p.name)?.powerRating ?? ratingModel.value.config.powerCenter,
     powerConfidence: ratingModel.value.byName.get(p.name)?.confidence ?? 0,
     formPointsPerMin: ratingModel.value.byName.get(p.name)?.formPointsPerMin ?? 0,
@@ -374,6 +387,10 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     careerStatus,
     loadCareerData,
     getCareerOnOff,
+    careerOnOffRankings,
+    careerOnOffByName,
+    careerComplete,
+    compareCareerImpact,
     totalGames,
     getPlayerHistory,
     playerChemistry,

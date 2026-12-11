@@ -70,6 +70,9 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     { id: 29, name: '潘玮柏', number: '45' },
     { id: 30, name: '胡麟', number: '12' },
     { id: 31, name: '伟杰', number: '36' },
+    { id: 32, name: '马振乐', number: '8' },
+    { id: 33, name: '刘凯', number: '77' },
+    { id: 34, name: '孙世鸣', number: '32' },
   ]);
 
   // 初始化数据库
