@@ -34,7 +34,11 @@
       class="responsive-table"
     >
       <el-table-column prop="number" label="号码" sortable min-width="60" width="auto" />
-      <el-table-column prop="name" label="球员" min-width="80" width="auto" />
+      <el-table-column prop="name" label="球员" min-width="80" width="auto">
+        <template #default="{ row }">
+          <el-button link type="primary" @click="impactPlayerName = row.name; showImpact = true">{{ row.name }}</el-button>
+        </template>
+      </el-table-column>
       <el-table-column label="状态" min-width="80" width="auto">
         <template #default="scope">
           <el-tag :type="getStatusType(scope.row)" size="small">
@@ -124,6 +128,10 @@
     </el-table>
   </el-card>
   
+  <el-dialog v-model="showImpact" :title="`${impactPlayerName} · 当场在场影响`" width="90%">
+    <PlayerOnOffSummary :stats="liveImpact?.byName.get(impactPlayerName)" scope="当场比赛，截至最近一次计时更新" />
+  </el-dialog>
+
   <!-- Score Details Dialog -->
   <el-dialog
     v-model="showModal"
@@ -147,6 +155,8 @@ import { useGameStore } from '../stores/gameStore';
 import { useToastStore } from '../stores/toastStore';
 import { formatTime, formatLocalTime } from '../utils/formatters';
 import { ArrowUp, ArrowDown, List, Delete } from '@element-plus/icons-vue';
+import PlayerOnOffSummary from './PlayerOnOffSummary.vue';
+import { analyzePlayerOnOff } from '../utils/playerOnOff.js';
 
 const props = defineProps({
   team: {
@@ -161,6 +171,12 @@ const props = defineProps({
 
 const gameStore = useGameStore();
 const toastStore = useToastStore();
+const showImpact = ref(false);
+const impactPlayerName = ref('');
+const liveImpact = computed(() => showImpact.value ? analyzePlayerOnOff({
+  game: [{ players: gameStore.players, teamScores: gameStore.teamScores, isGameRunning: gameStore.isGameRunning }],
+  details: gameStore.gameDetails,
+}, { asOf: Date.now() }) : null);
 
 const isExpanded = computed(() => gameStore.teamExpanded[props.color]);
 const teamScore = computed(() => gameStore.teamScores[props.team]);

@@ -136,6 +136,7 @@
           title="红队球员数据"
           title-class="red-title"
           :players="redPlayers"
+          :impact-by-name="matchOnOff.byName"
         />
 
         <!-- 黑队球员数据 -->
@@ -143,6 +144,7 @@
           title="黑队球员数据"
           title-class="black-title"
           :players="blackPlayers"
+          :impact-by-name="matchOnOff.byName"
         />
         <ScoreDifferenceChart :game-data="selectedMatch.data" title="比分走势" />
       </div>
@@ -164,6 +166,7 @@ import { evaluatePerformances, buildKey } from '../utils/performance';
 import MatchTeamStats from '../components/MatchTeamStats.vue';
 import PlayerAnnualStats from '../components/PlayerAnnualStats.vue';
 import ScoreDifferenceChart from '../components/ScoreDifferenceChart.vue';
+import { analyzePlayerOnOff } from '../utils/playerOnOff.js';
 
 const router = useRouter();
 const RefreshIcon = Refresh;
@@ -183,6 +186,7 @@ const store = useAnnualStatsStore();
 const selectedYear = ref(new Date().getFullYear());
 const showDetailDialog = ref(false);
 const selectedMatch = ref(null);
+const matchOnOff = computed(() => analyzePlayerOnOff(selectedMatch.value?.data));
 
 // 可选年份（从2024到当前年份）
 const availableYears = computed(() => {

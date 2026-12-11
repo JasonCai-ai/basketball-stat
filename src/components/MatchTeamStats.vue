@@ -10,7 +10,12 @@
       size="small"
       style="width: 100%;"
     >
-      <el-table-column prop="name" label="姓名" width="90" align="center" fixed="left" />
+      <el-table-column prop="name" label="姓名" width="90" align="center" fixed="left">
+        <template #default="{ row }">
+          <el-button v-if="impactByName" link type="primary" @click="selectedName = row.name; showImpact = true">{{ row.name }}</el-button>
+          <span v-else>{{ row.name }}</span>
+        </template>
+      </el-table-column>
       <el-table-column v-if="showNumber" prop="number" label="号码" width="65" align="center" />
       <el-table-column prop="score" label="得分" width="70" align="center" sortable>
         <template #default="{ row }">
@@ -29,6 +34,12 @@
       </el-table-column>
       <el-table-column v-else prop="playMinutes" label="时长(分)" width="90" align="center" sortable />
       <el-table-column prop="fouls" label="犯规" width="70" align="center" sortable />
+      <el-table-column v-if="impactByName" label="在场球队得分/min" width="150" align="center">
+        <template #default="{ row }">{{ impactValue(row.name, 'onForRate') }}</template>
+      </el-table-column>
+      <el-table-column v-if="impactByName" label="在场球队丢分/min" width="150" align="center">
+        <template #default="{ row }">{{ impactValue(row.name, 'onAgainstRate') }}</template>
+      </el-table-column>
       <el-table-column v-if="showPerformance" label="当场表现" width="110" align="center">
         <template #default="{ row }">
           <el-tooltip
@@ -44,19 +55,31 @@
         </template>
       </el-table-column>
     </el-table>
+    <el-dialog v-model="showImpact" :title="`${selectedName} · 单场在场影响`" width="90%" append-to-body>
+      <PlayerOnOffSummary :stats="impactByName?.get(selectedName)" />
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { formatTime } from '../utils/formatters';
-defineProps({
+import { ref } from 'vue';
+import PlayerOnOffSummary from './PlayerOnOffSummary.vue';
+const props = defineProps({
   title: { type: String, required: true },
   titleClass: { type: String, default: '' },
   players: { type: Array, default: () => [] },
   showNumber: { type: Boolean, default: false },
   showPerformance: { type: Boolean, default: true },
   showExactTime: { type: Boolean, default: false },
+  impactByName: { type: Map, default: null },
 });
+const selectedName = ref('');
+const showImpact = ref(false);
+const impactValue = (name, key) => {
+  const p = props.impactByName?.get(name);
+  return p?.available && Number.isFinite(p[key]) ? p[key].toFixed(2) : '—';
+};
 
 // 获取正负值标签类型
 const getPlusMinusType = (value) => {

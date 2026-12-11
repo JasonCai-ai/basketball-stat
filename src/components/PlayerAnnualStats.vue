@@ -199,6 +199,14 @@
       :width="dialogWidth"
       :close-on-click-modal="false"
     >
+      <PlayerOnOffSummary
+        :stats="store.getCareerOnOff(selectedPlayerName)"
+        title="职业生涯 · 在场影响"
+        :scope="`已收录普通比赛（${store.careerStatus.years.join('、')} 年），已加载 ${store.careerStatus.loaded} / ${store.careerStatus.total} 场`"
+        :loading="store.careerLoading"
+        :load-error="store.careerStatus.error"
+        @retry="store.loadCareerData(true)"
+      />
       <el-table :data="playerHistoryData" stripe border size="small" style="width: 100%">
         <el-table-column prop="date" label="日期" width="120" align="center" />
         <el-table-column prop="number" label="号码" width="70" align="center" />
@@ -238,6 +246,7 @@ import { MIN_ANNUAL_GAMES, gamesBehindDescription } from '../utils/annualStandin
 import { ref, computed } from 'vue';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { Search, InfoFilled } from '@element-plus/icons-vue';
+import PlayerOnOffSummary from './PlayerOnOffSummary.vue';
 
 const props = defineProps({
   isMobile: { type: Boolean, default: false },
@@ -267,6 +276,7 @@ const showPlayerHistory = (playerName) => {
   selectedPlayerName.value = playerName;
   playerHistoryData.value = store.getPlayerHistory(playerName);
   showHistoryDialog.value = true;
+  store.loadCareerData();
 };
 
 const getPlusMinusType = (value) => {

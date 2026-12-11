@@ -7,6 +7,7 @@ import {
 } from '../utils/winPrediction';
 import { summarizeRatingHistory, buildRatingModel } from '../utils/ratingModel.js';
 import { buildAnnualStandings } from '../utils/annualStandings.js';
+import { analyzePlayerOnOff, aggregatePlayerOnOff } from '../utils/playerOnOff.js';
 
 export const useAnnualStatsStore = defineStore('annualStats', () => {
   const loading = ref(false);
@@ -15,8 +16,58 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
   const filesConfig = ref({});
   // 比赛合照配置：{ "YYYY-MM-DD": ["photos/xxx.jpg", ...] }，路径相对于 data/{year}/
   const photosConfig = ref({});
+  const careerGames = ref([]);
+  const careerLoading = ref(false);
+  const careerStatus = ref({ loaded: 0, total: 0, years: [], error: '' });
+  let careerRequest = null;
+  let careerLoaded = false;
 
-  const CDN_BASE = 'https://jasoncai-ai.github.io/basketball-stat/data';
+  const CDN_BASE = import.meta.env.DEV
+    ? `${import.meta.env.BASE_URL}data`
+    : 'https://jasoncai-ai.github.io/basketball-stat/data';
+
+  async function loadCareerData(force = false) {
+    if (careerRequest) return careerRequest;
+    if (careerLoaded && !force) return;
+    careerRequest = (async () => {
+      careerLoading.value = true;
+      const years = Object.keys(import.meta.glob('/public/data/*/basketball_files_config.json'))
+        .map(path => Number(path.match(/\/data\/(\d+)\//)[1])).sort();
+      const status = { loaded: 0, total: 0, years, error: '' };
+      const fetchJson = async path => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        try {
+          const response = await fetch(`${CDN_BASE}/${path}?t=${Date.now()}`, { cache: 'no-cache', signal: controller.signal });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
+        } finally { clearTimeout(timeout); }
+      };
+      try {
+        const batches = await Promise.all(years.map(async year => {
+          try {
+            const manifest = await fetchJson(`${year}/basketball_files_config.json`);
+            status.total += Object.keys(manifest).length;
+            const results = await Promise.all(Object.entries(manifest).map(async ([date, file]) => {
+              try { return { date, data: await fetchJson(`${year}/${file}`) }; }
+              catch { status.error = '部分比赛加载失败，可重试补全'; return null; }
+            }));
+            return results.filter(Boolean);
+          } catch { status.error = '部分年份加载失败，可重试补全'; return []; }
+        }));
+        careerGames.value = batches.flat().sort((a, b) => a.date.localeCompare(b.date));
+        status.loaded = careerGames.value.length;
+        careerLoaded = !status.error;
+      } finally {
+        careerStatus.value = status;
+        careerLoading.value = false;
+      }
+    })();
+    try { await careerRequest; } finally { careerRequest = null; }
+  }
+
+  const careerAnalyses = computed(() => careerGames.value.map(game => analyzePlayerOnOff(game.data)));
+  const getCareerOnOff = name => aggregatePlayerOnOff(careerAnalyses.value, name);
 
   // 化学反应（最夯/最拉 队友与对手）：两人至少同场这么多次才纳入候选
   const MIN_CHEMISTRY_GAMES = 3;
@@ -24,7 +75,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
   // 获取文件配置（每次都从CDN拉取最新数据）
   async function fetchFilesConfig(year) {
     const timestamp = Date.now();
-    const configUrl = `https://jasoncai-ai.github.io/basketball-stat/data/${year}/basketball_files_config.json?t=${timestamp}`;
+    const configUrl = `${CDN_BASE}/${year}/basketball_files_config.json?t=${timestamp}`;
     
     try {
       console.log('从网络获取配置:', configUrl);
@@ -46,7 +97,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
   // 获取单个比赛数据（每次都从CDN拉取最新数据）
   async function fetchGameData(year, date, filename) {
     const timestamp = Date.now();
-    const dataUrl = `https://jasoncai-ai.github.io/basketball-stat/data/${year}/${filename}?t=${timestamp}`;
+    const dataUrl = `${CDN_BASE}/${year}/${filename}?t=${timestamp}`;
     
     try {
       console.log('从网络获取比赛数据:', dataUrl);
@@ -87,6 +138,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
 
   // 加载年度所有数据
   async function loadYearData(year) {
+    careerLoaded = false;
     loading.value = true;
     currentYear.value = year;
     gamesData.value = [];
@@ -318,6 +370,10 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     photosConfig,
     playerAnnualStats,
     standingsLeader,
+    careerLoading,
+    careerStatus,
+    loadCareerData,
+    getCareerOnOff,
     totalGames,
     getPlayerHistory,
     playerChemistry,

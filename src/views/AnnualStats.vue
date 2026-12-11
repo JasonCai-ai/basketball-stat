@@ -220,6 +220,14 @@
       width="90%"
       :close-on-click-modal="false"
     >
+      <PlayerOnOffSummary
+        :stats="store.getCareerOnOff(selectedPlayerName)"
+        title="职业生涯 · 在场影响"
+        :scope="`已收录普通比赛（${store.careerStatus.years.join('、')} 年），已加载 ${store.careerStatus.loaded} / ${store.careerStatus.total} 场`"
+        :loading="store.careerLoading"
+        :load-error="store.careerStatus.error"
+        @retry="store.loadCareerData(true)"
+      />
       <el-table
         :data="playerHistoryData"
         stripe
@@ -266,6 +274,7 @@ import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingM
 import { gamesBehindDescription } from '../utils/annualStandings.js';
 import { ref, computed, onMounted } from 'vue';
 import WinPredictionPanel from '../components/WinPredictionPanel.vue';
+import PlayerOnOffSummary from '../components/PlayerOnOffSummary.vue';
 import { useRouter } from 'vue-router';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -340,6 +349,7 @@ const showPlayerHistory = (playerName) => {
   selectedPlayerName.value = playerName;
   playerHistoryData.value = store.getPlayerHistory(playerName);
   showHistoryDialog.value = true;
+  store.loadCareerData();
 };
 
 // 过滤后的统计数据
