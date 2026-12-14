@@ -384,6 +384,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     playerAnnualStats,
     standingsLeader,
     careerLoading,
+    careerGameHistory: careerGames,
     careerStatus,
     loadCareerData,
     getCareerOnOff,

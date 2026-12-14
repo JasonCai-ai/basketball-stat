@@ -82,6 +82,9 @@
             <PlayerAnnualStats v-if="store.playerAnnualStats.length > 0" :is-mobile="isMobile" />
             <el-empty v-else description="暂无球员统计" :image-size="160" />
           </el-tab-pane>
+          <el-tab-pane label="组合胜率榜" name="combinations" lazy>
+            <CombinationWinRateRankings :is-mobile="isMobile" />
+          </el-tab-pane>
         </el-tabs>
       </el-main>
     </el-container>
@@ -158,7 +161,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { ElMessage } from 'element-plus';
 import { Refresh, Loading, CaretLeft } from '@element-plus/icons-vue';
@@ -167,12 +170,14 @@ import MatchTeamStats from '../components/MatchTeamStats.vue';
 import PlayerAnnualStats from '../components/PlayerAnnualStats.vue';
 import ScoreDifferenceChart from '../components/ScoreDifferenceChart.vue';
 import { analyzePlayerOnOff } from '../utils/playerOnOff.js';
+import CombinationWinRateRankings from '../components/CombinationWinRateRankings.vue';
 
 const router = useRouter();
 const RefreshIcon = Refresh;
 
-// 当前 Tab：比分记录 / 球员年度统计
-const activeTab = ref('matches');
+// 支持直接打开组合榜；切换标签不重新加载整页。
+const route = useRoute();
+const activeTab = ref(['matches', 'players', 'combinations'].includes(route.query.tab) ? route.query.tab : 'matches');
 
 // 移动端判断（用于切换详情里的表格 / 卡片布局）
 const isMobile = ref(false);
