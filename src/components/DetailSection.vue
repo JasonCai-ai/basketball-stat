@@ -84,7 +84,7 @@ const getDetailContent = (detail) => {
     case 'sub-in':
       return `${detail.number}号 ${detail.player} <span class="sub-in">上场</span>`;
     case 'sub-out':
-      return `${detail.number}号 ${detail.player} <span class="sub-out">下场</span>`;
+      return `${detail.number}号 ${detail.player} <span class="sub-out">${detail.reason === 'playing-time-limit' ? `达到${detail.limitSeconds / 60}分钟，强制下场` : '下场'}</span>`;
     case 'game-start':
       return `<strong>比赛开始</strong>`;
     case 'game-pause':

@@ -3,6 +3,7 @@ import { ref, computed, inject } from 'vue';
 import { formatTime, formatLocalTime, formatGameTime } from '../utils/formatters';
 import { ElMessageBox } from 'element-plus';
 import { useToastStore } from './toastStore';
+import { teamPlayingTimeRules, playingTimeState, advancePlayingTime } from '../utils/playingTimeLimits.js';
 
 // 数据库常量
 const DB_VERSION = 7;
@@ -38,6 +39,10 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   const timingCorrections = ref([]);
   const isCompany = company;
   const teamLabel = (side) => teamNames.value[side] || side;
+  const playingTimeRules = computed(() => teamPlayingTimeRules(players.value, gameDetails.value));
+  const getPlayingTimeState = player => company ? { warning: false, reached: false }
+    : playingTimeState(player, playingTimeRules.value[player.team]?.limitSeconds);
+  const timeLimitReachedPlayers = computed(() => players.value.filter(p => getPlayingTimeState(p).reached));
 
   // 预设球员池
   const presetPlayers = ref([
@@ -382,11 +387,26 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   // 在状态切换前结算到同一个时刻，避免换人和暂停边界丢失或重复计时。
   function settlePlayerTime(now = Date.now()) {
     if (!isGameRunning.value) return;
+    const previous = lastUpdateTime.value;
     const elapsedSeconds = Math.max(0, (now - lastUpdateTime.value) / 1000);
-    players.value.forEach(player => {
-      if (player.isPlaying) player.currentTime += elapsedSeconds;
-    });
+    const exits = advancePlayingTime(players.value, elapsedSeconds, company ? {} : playingTimeRules.value);
     lastUpdateTime.value = now;
+    recordTimeLimitExits(exits, previous);
+  }
+
+  function recordTimeLimitExits(exits, startedAt) {
+    for (const { player, afterSeconds, limitSeconds } of exits) {
+      addDetailRecord('sub-out', player, null, { timestamp: Math.round(startedAt + afterSeconds * 1000),
+        reason: 'playing-time-limit', limitSeconds });
+      toastStore.warning(`${teamLabel(player.team)} ${player.name}已达${limitSeconds / 60}分钟，强制下场，请换人`, 6000);
+    }
+    // 退场记录和球员状态立即保存，不等到下一次周期保存。
+    if (exits.length) void saveData();
+  }
+
+  function enforceCurrentTimeLimits(now = Date.now()) {
+    if (company) return;
+    recordTimeLimitExits(advancePlayingTime(players.value, 0, playingTimeRules.value), now);
   }
 
   // 开始比赛
@@ -398,6 +418,8 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     }
 
     if (gameTimer.value) clearInterval(gameTimer.value);
+
+    enforceCurrentTimeLimits();
 
     isGameRunning.value = true;
     lastUpdateTime.value = Date.now();
@@ -438,6 +460,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   // 下一节
   async function nextPeriod() {
     if (currentPeriod.value >= 4) return;
+    settlePlayerTime();
     if (company) await pauseGame();
     currentPeriod.value++;
 
@@ -455,6 +478,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   // 上一节
   async function prevPeriod() {
     if (currentPeriod.value <= 1) return;
+    settlePlayerTime();
     if (company) await pauseGame();
     currentPeriod.value--;
 
@@ -557,6 +581,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
 
       const index = players.value.indexOf(player);
       if (index !== -1) {
+        settlePlayerTime();
         players.value.splice(index, 1);
         addDetailRecord('player-remove', player);
         await saveData();
@@ -571,13 +596,20 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
 
   // 切换球员上场状态
   async function togglePlayer(player) {
+    const wasPlaying = player.isPlaying;
+    settlePlayerTime();
+    // 结算时可能刚好达到上限，不能把自动退场误当作一次上场操作。
+    if (wasPlaying && !player.isPlaying) { await saveData(); return false; }
+    if (!player.isPlaying && getPlayingTimeState(player).reached) {
+      toastStore.warning(`${player.name}已达本队上场时限，不能再次上场`);
+      return false;
+    }
     const playingCount = players.value.filter(p => p.team === player.team && p.isPlaying).length;
     if (!player.isPlaying && playingCount >= 5) {
       toastStore.warning('每队最多同时5人上场');
       return false;
     }
 
-    settlePlayerTime();
     if (player.isPlaying) {
       player.totalTime += player.currentTime;
       player.currentTime = 0;
@@ -588,6 +620,8 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     }
 
     player.isPlaying = !player.isPlaying;
+    // 新球员首次上场会改变本队人数，须立即重算本队时限。
+    enforceCurrentTimeLimits();
     await saveData();
     return true;
   }
@@ -603,6 +637,8 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     if (points < 0 && player.score <= 0) {
       return false;
     }
+
+    settlePlayerTime();
 
     player.score += points;
     if (player.score < 0) player.score = 0;
@@ -639,6 +675,8 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
       return false;
     }
 
+    settlePlayerTime();
+
     player.fouls += value;
     if (player.fouls < 0) player.fouls = 0;
 
@@ -656,8 +694,9 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   }
 
   // 添加明细记录
-  function addDetailRecord(type, player, value = null) {
-    const now = Math.max(Date.now(), (gameDetails.value.at(-1)?.timestamp || 0) + 1);
+  function addDetailRecord(type, player, value = null, metadata = {}) {
+    let now = metadata.timestamp ?? Math.max(Date.now(), (gameDetails.value.at(-1)?.timestamp || 0) + 1);
+    while (gameDetails.value.some(d => d.timestamp === now)) now++;
     const gameTimeCalc = isGameRunning.value ? Math.floor((now - gameStartTime.value) / 1000) : 0;
 
     // Ensure we're working with plain JS properties, not reactive objects
@@ -669,11 +708,13 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
       team: player.team,
       player: player.name,
       number: player.number,
-      value
+      value,
+      ...(metadata.reason ? { reason: metadata.reason, limitSeconds: metadata.limitSeconds } : {})
     };
 
     // Add to local state
     gameDetails.value.push(JSON.parse(JSON.stringify(detail)));
+    if (metadata.timestamp !== undefined) gameDetails.value.sort((a, b) => a.timestamp - b.timestamp);
     
     // Save to database
     saveDetailRecord(detail);
@@ -889,6 +930,9 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     currentDetailPeriod,
     teamExpanded,
     gameStatus,
+    playingTimeRules,
+    getPlayingTimeState,
+    timeLimitReachedPlayers,
     presetPlayers,
     availablePresetPlayers,
     sortField,

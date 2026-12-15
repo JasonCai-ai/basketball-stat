@@ -18,14 +18,14 @@
             <el-button
               v-for="player in getActivePlayers('红队')" 
               :key="player.name + player.number"
-              class="player-btn active"
+              class="player-btn active" :class="{ 'time-warning-btn': gameStore.getPlayingTimeState(player).warning }"
               type="success"
               plain
               @click="togglePlayer(player)"
             >
               <el-badge :value="player.number" :hidden="gameStore.isCompany" class="player-badge">
                 <span v-if="gameStore.isCompany" class="jersey-number">{{ player.number }}<small>号</small></span>
-                <span class="name">{{ player.name }}</span>
+                <span class="name">{{ player.name }}<small v-if="gameStore.getPlayingTimeState(player).warning" class="time-label">超过60分钟</small></span>
                 <el-icon class="status"><ArrowDown /></el-icon>
               </el-badge>
             </el-button>
@@ -39,13 +39,14 @@
             <el-button
               v-for="player in getBenchPlayers('红队')"
               :key="player.name + player.number"
-              class="player-btn bench"
+              class="player-btn bench" :class="{ 'time-warning-btn': gameStore.getPlayingTimeState(player).warning }"
+              :disabled="gameStore.getPlayingTimeState(player).reached"
               plain
               @click="togglePlayer(player)"
             >
               <el-badge :value="player.number" :hidden="gameStore.isCompany" class="player-badge">
                 <span v-if="gameStore.isCompany" class="jersey-number">{{ player.number }}<small>号</small></span>
-                <span class="name">{{ player.name }}</span>
+                <span class="name">{{ player.name }}<small v-if="gameStore.getPlayingTimeState(player).reached" class="time-label">时限退场</small></span>
                 <el-icon class="status"><ArrowUp /></el-icon>
               </el-badge>
             </el-button>
@@ -72,14 +73,14 @@
             <el-button
               v-for="player in getActivePlayers('黑队')" 
               :key="player.name + player.number"
-              class="player-btn active"
+              class="player-btn active" :class="{ 'time-warning-btn': gameStore.getPlayingTimeState(player).warning }"
               type="primary"
               plain
               @click="togglePlayer(player)"
             >
               <el-badge :value="player.number" :hidden="gameStore.isCompany" class="player-badge">
                 <span v-if="gameStore.isCompany" class="jersey-number">{{ player.number }}<small>号</small></span>
-                <span class="name">{{ player.name }}</span>
+                <span class="name">{{ player.name }}<small v-if="gameStore.getPlayingTimeState(player).warning" class="time-label">超过60分钟</small></span>
                 <el-icon class="status"><ArrowDown /></el-icon>
               </el-badge>
             </el-button>
@@ -93,13 +94,14 @@
             <el-button
               v-for="player in getBenchPlayers('黑队')"
               :key="player.name + player.number"
-              class="player-btn bench"
+              class="player-btn bench" :class="{ 'time-warning-btn': gameStore.getPlayingTimeState(player).warning }"
+              :disabled="gameStore.getPlayingTimeState(player).reached"
               plain
               @click="togglePlayer(player)"
             >
               <el-badge :value="player.number" :hidden="gameStore.isCompany" class="player-badge">
                 <span v-if="gameStore.isCompany" class="jersey-number">{{ player.number }}<small>号</small></span>
-                <span class="name">{{ player.name }}</span>
+                <span class="name">{{ player.name }}<small v-if="gameStore.getPlayingTimeState(player).reached" class="time-label">时限退场</small></span>
                 <el-icon class="status"><ArrowUp /></el-icon>
               </el-badge>
             </el-button>
@@ -223,6 +225,8 @@ const togglePlayer = async (player) => {
   flex-grow: 1;
   margin: 0 5px;
 }
+.player-btn.time-warning-btn { color: #c45656; border-color: #f56c6c; background: #fef0f0; }
+.time-label { display: block; font-size: 11px; }
 
 .status {
   margin-left: auto;

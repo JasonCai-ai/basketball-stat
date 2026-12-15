@@ -29,6 +29,15 @@
       当前节次：{{ gameStore.currentPeriod }}
     </el-tag>
   </div>
+  <div v-if="!gameStore.isCompany" class="time-rules" aria-label="上场时限规则">
+    <el-tag v-for="team in ['红队', '黑队']" :key="team" type="info" effect="plain">
+      {{ team }}本场已出场 {{ gameStore.playingTimeRules[team].count }} 人 ·
+      {{ gameStore.playingTimeRules[team].limitSeconds ? `上场须小于 ${gameStore.playingTimeRules[team].limitSeconds / 60} 分钟` : '当前人数未设退场上限' }}
+    </el-tag>
+    <p class="clock-hint">各队独立按本场实际出场人数计算，未出场替补不计；8 人须小于 75 分钟，9 人及以上须小于 70 分钟。累计超过 60 分钟标红，达到上限自动下场并禁止再次上场；暂停不计时。</p>
+    <el-alert v-if="gameStore.timeLimitReachedPlayers.length" type="error" :closable="false" show-icon
+      :title="`已达上场时限，禁止上场：${gameStore.timeLimitReachedPlayers.map(p => `${p.team} ${p.name}`).join('、')}。请及时安排替补。`" />
+  </div>
   <p v-if="gameStore.isCompany" class="clock-hint">上场时间按开始／暂停计时；休息时请暂停。切节会自动暂停，下一节开始时再点“开始比赛”。</p>
 </template>
 
@@ -54,6 +63,8 @@ const clearData = () => gameStore.clearData();
   gap: 10px;
 }
 .clock-hint { color: #606266; font-size: 13px; line-height: 1.6; margin: 0 0 15px; }
+.time-rules { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.time-rules .clock-hint { width: 100%; margin: 0; }
 
 .period-controls {
   margin: 0 10px;

@@ -51,9 +51,10 @@
           {{ formatTime(scope.row.currentTime) }}
         </template>
       </el-table-column>
-      <el-table-column label="总上场" min-width="80" width="auto" class-name="hide-on-small">
+      <el-table-column label="总上场" min-width="100" width="auto">
         <template #default="scope">
-          {{ formatTime(scope.row.totalTime + scope.row.currentTime) }}
+          <strong :class="{ 'time-warning': gameStore.getPlayingTimeState(scope.row).warning }">{{ formatTime(scope.row.totalTime + scope.row.currentTime) }}</strong>
+          <small v-if="gameStore.getPlayingTimeState(scope.row).warning" class="time-warning time-label">{{ gameStore.getPlayingTimeState(scope.row).reached ? '已达时限' : '超过60分钟' }}</small>
         </template>
       </el-table-column>
       <el-table-column label="得分" min-width="150" width="auto">
@@ -200,11 +201,13 @@ const scoreDetails = ref('');
 
 // 获取行的类名
 const getRowClass = ({row}) => {
+  if (gameStore.getPlayingTimeState(row).warning) return 'time-warning-row';
   return row.isPlaying ? 'playing-row' : '';
 };
 
 // 获取状态标签类型
 const getStatusType = (player) => {
+  if (gameStore.getPlayingTimeState(player).reached) return 'danger';
   if (player.isPlaying) {
     return gameStore.isGameRunning ? 'success' : 'warning';
   }
@@ -213,6 +216,7 @@ const getStatusType = (player) => {
 
 // 获取球员状态文本
 const getPlayerStatus = (player) => {
+  if (gameStore.getPlayingTimeState(player).reached) return '时限退场';
   if (player.isPlaying) {
     return gameStore.isGameRunning ? '上场中' : '暂停中';
   }
@@ -318,6 +322,10 @@ h3 {
 :deep(.playing-row) {
   background-color: #f0f9eb;
 }
+.time-warning { color: #c45656; font-weight: 700; }
+.time-label { display: block; font-size: 11px; }
+:deep(.el-table .time-warning-row) { --el-table-tr-bg-color: #fef0f0; --el-table-row-hover-bg-color: #fde2e2; color: #c45656; }
+:deep(.el-table .time-warning-row td.el-table__cell) { background-color: #fef0f0; }
 
 .responsive-table {
   overflow-x: auto;
