@@ -17,6 +17,9 @@ test('新界面回放全部普通比赛，比分、分节加总、有效时长�
       for (const t of [0, 1]) assert.equal(view.quarters.reduce((n, q) => n + q[t].pts, 0), view.score[t], filename);
       assert.ok(Math.abs(view.duration - analysis.durationSeconds) < 1e-6, filename);
       for (const t of [0, 1]) for (const [i, p] of view.players[t].entries()) {
+        const scores = view.points.filter(({ event }) => event?.type === 'score' && event.t === t && event.i === i);
+        assert.equal(view.stats[t][i].pts, scores.reduce((sum, point) => sum + point.event.n, 0), `${filename} ${p.name} 全场得分`);
+        assert.equal(view.stats[t][i].periodPts, scores.filter(point => point.q === view.q).reduce((sum, point) => sum + point.event.n, 0), `${filename} ${p.name} 本节得分`);
         const stats = analysis.byName.get(p.name);
         if (stats.available) {
           assert.equal(view.stats[t][i].forPts, stats.onFor, `${filename} ${p.name}`);
