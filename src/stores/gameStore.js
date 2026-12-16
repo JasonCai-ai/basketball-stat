@@ -4,6 +4,7 @@ import { formatTime, formatLocalTime, formatGameTime } from '../utils/formatters
 import { ElMessageBox } from 'element-plus';
 import { useToastStore } from './toastStore';
 import { teamPlayingTimeRules, playingTimeState, advancePlayingTime } from '../utils/playingTimeLimits.js';
+import { summarizeTimeouts } from '../utils/timeouts.js';
 
 // 数据库常量
 const DB_VERSION = 7;
@@ -23,6 +24,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   const teamFouls = ref({ '红队': { 1: 0 }, '黑队': { 1: 0 } });
   const lastUpdateTime = ref(Date.now());
   const gameStartTime = ref(0);
+  const hasGameStarted = computed(() => gameStartTime.value > 0);
   const gameDetails = ref([]);
   const currentDetailPeriod = ref(1);
   const teamExpanded = ref({ red: false, blue: false });
@@ -43,6 +45,17 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   const getPlayingTimeState = player => company ? { warning: false, reached: false }
     : playingTimeState(player, playingTimeRules.value[player.team]?.limitSeconds);
   const timeLimitReachedPlayers = computed(() => players.value.filter(p => getPlayingTimeState(p).reached));
+  const timeoutSummary = computed(() => summarizeTimeouts(gameDetails.value));
+
+  async function recordTimeout(team, undo = false) {
+    if (!['红队', '黑队'].includes(team) || !gameStartTime.value) return false;
+    const row = timeoutSummary.value.find(row => row.team === team);
+    if (undo && !row.periods[currentPeriod.value]) return false;
+    settlePlayerTime();
+    await addDetailRecord(undo ? 'timeout-cancel' : 'timeout', { team, name: '球队', number: '' }, undo ? -1 : 1);
+    await saveData();
+    return true;
+  }
 
   // 预设球员池
   const presetPlayers = ref([
@@ -717,7 +730,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     if (metadata.timestamp !== undefined) gameDetails.value.sort((a, b) => a.timestamp - b.timestamp);
     
     // Save to database
-    saveDetailRecord(detail);
+    return saveDetailRecord(detail);
   }
 
   // 重新计算正负值
@@ -843,6 +856,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
       .filter(d => {
         if (type === 'all') return true;
         if (type === 'sub') return d.type === 'sub-in' || d.type === 'sub-out';
+        if (type === 'timeout') return d.type === 'timeout' || d.type === 'timeout-cancel';
         return d.type === type;
       })
       .sort((a, b) => b.timestamp - a.timestamp);
@@ -863,6 +877,8 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
       'foul': '犯规',
       'sub-in': '换人',
       'sub-out': '换人',
+      'timeout': '记录暂停',
+      'timeout-cancel': '撤销暂停',
     };
     return typeNames[type] || type;
   }
@@ -930,9 +946,12 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     currentDetailPeriod,
     teamExpanded,
     gameStatus,
+    hasGameStarted,
     playingTimeRules,
     getPlayingTimeState,
     timeLimitReachedPlayers,
+    timeoutSummary,
+    recordTimeout,
     presetPlayers,
     availablePresetPlayers,
     sortField,

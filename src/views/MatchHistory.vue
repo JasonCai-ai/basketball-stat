@@ -135,6 +135,7 @@
         </div>
 
         <!-- 红队球员数据 -->
+        <TimeoutSummary :details="selectedMatch.data.details" :team-names="selectedMatch.data.game?.[0]?.teamNames" hide-unrecorded />
         <MatchTeamStats
           title="红队球员数据"
           title-class="red-title"
@@ -171,6 +172,7 @@ import PlayerAnnualStats from '../components/PlayerAnnualStats.vue';
 import ScoreDifferenceChart from '../components/ScoreDifferenceChart.vue';
 import { analyzePlayerOnOff } from '../utils/playerOnOff.js';
 import CombinationWinRateRankings from '../components/CombinationWinRateRankings.vue';
+import TimeoutSummary from '../components/TimeoutSummary.vue';
 
 const router = useRouter();
 const RefreshIcon = Refresh;

@@ -161,6 +161,11 @@ const exportExcel = () => {
     const statsWs = XLSX.utils.json_to_sheet(gameStats);
     XLSX.utils.book_append_sheet(wb, statsWs, "比赛统计");
 
+    const timeoutWs = XLSX.utils.json_to_sheet(gameStore.timeoutSummary.map(row => ({
+      球队: gameStore.teamLabel(row.team), 第1节: row.periods[1], 第2节: row.periods[2], 第3节: row.periods[3], 第4节: row.periods[4], 合计: row.total
+    })));
+    XLSX.utils.book_append_sheet(wb, timeoutWs, '暂停统计');
+
     // 3. 添加比赛明细表
     const detailData = gameStore.gameDetails.map(d => ({
       时间: formatLocalTime(d.timestamp),

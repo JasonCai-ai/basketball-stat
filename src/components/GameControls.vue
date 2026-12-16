@@ -39,10 +39,12 @@
       :title="`已达上场时限，禁止上场：${gameStore.timeLimitReachedPlayers.map(p => `${p.team} ${p.name}`).join('、')}。请及时安排替补。`" />
   </div>
   <p v-if="gameStore.isCompany" class="clock-hint">上场时间按开始／暂停计时；休息时请暂停。切节会自动暂停，下一节开始时再点“开始比赛”。</p>
+  <TimeoutPanel />
 </template>
 
 <script setup>
 import { useGameStore } from '../stores/gameStore';
+import TimeoutPanel from './TimeoutPanel.vue';
 import { VideoPlay, VideoPause, ArrowLeft, ArrowRight, Delete } from '@element-plus/icons-vue';
 
 const gameStore = useGameStore();

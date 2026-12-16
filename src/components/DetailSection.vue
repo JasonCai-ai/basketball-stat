@@ -12,6 +12,7 @@
             <el-option label="得分" value="score" />
             <el-option label="犯规" value="foul" />
             <el-option label="换人" value="sub" />
+            <el-option label="暂停记录" value="timeout" />
           </el-select>
         </div>
       </div>
@@ -89,6 +90,10 @@ const getDetailContent = (detail) => {
       return `<strong>比赛开始</strong>`;
     case 'game-pause':
       return `<strong>比赛暂停</strong>`;
+    case 'timeout':
+      return '<strong>手动记录暂停 +1</strong>';
+    case 'timeout-cancel':
+      return '<strong>撤销一次暂停记录 -1</strong>';
     case 'period-change':
       return `<strong>第${detail.value}节开始</strong>`;
     case 'player-add':
@@ -109,6 +114,8 @@ const getTimelineType = (detail) => {
     case 'sub-out': return 'info';
     case 'game-start': return 'primary';
     case 'game-pause': return 'danger';
+    case 'timeout': return 'warning';
+    case 'timeout-cancel': return 'info';
     default: return '';
   }
 };
