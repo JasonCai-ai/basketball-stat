@@ -1,0 +1,140 @@
+// Shared artwork adapted from designs/篮球记分台(2).html.
+export function posterHeader(canvas,{num,name,title,subtitle,heading,dark:t},photo){
+   canvas.width=1080;canvas.height=1350;
+   const c=canvas.getContext('2d');
+   c.scale(2,2);
+   const ink='#141e2e',muted='#536074',accent=t?'#28558d':'#d72c44',white='#fff',orange='#ffab55';
+   function text(str,x,y,size,weight=600,color=ink,align='left',width=500){
+     c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
+     c.font=weight+' '+size+'px Arial, "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif';
+     c.fillText(String(str),x,y,width);
+   }
+   function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+   function circle(x,y,r,fill,stroke,lw=1){
+     c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+     if(fill){c.fillStyle=fill;c.fill()}
+     if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+   }
+   function shape(points,color){
+     c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
+     c.closePath();c.fillStyle=color;c.fill();
+   }
+   rect(0,0,540,675,ink);
+   const grad=c.createLinearGradient(0,0,525,255);
+   grad.addColorStop(0,ink);grad.addColorStop(.5,t?'#213c63':'#772638');grad.addColorStop(1,accent);
+   rect(0,0,540,250,grad);
+   c.save();c.beginPath();c.rect(0,0,540,250);c.clip();
+   for(let j=0;j<3;j++){
+     const x=293+j*48;
+     shape([[x,250],[x+177,0],[x+208,0],[x+31,250]],'#ffffff0c');
+   }
+   for(let x=408;x<540;x+=9)for(let y=4;y<250;y+=9)circle(x,y,1,'#ffffff24');
+   circle(538,164,118,null,'#ffffff33',1.4);
+   circle(538,164,48,null,'#ffffff33',1.4);
+   text(num,517,169,176,900,'#ffffff21','right',209);
+   c.restore();
+   circle(44,35,13,orange);
+   c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();
+   c.moveTo(32,30);c.lineTo(56,40);c.moveTo(39,47);c.lineTo(49,23);
+   c.moveTo(32,37);c.quadraticCurveTo(42,37,45,48);c.moveTo(43,22);c.quadraticCurveTo(46,33,57,33);c.stroke();
+   text('篮球记分台',67,36,17,700,white);
+   text(heading,507,36,15,600,white,'right');
+   rect(32,65,476,1,'#ffffff38');
+   circle(105,155,70,null,'#ffffff66',1.5);
+   circle(105,155,65,'#f9f5ed');
+   if(photo){
+     c.save();circle(105,155,64);c.clip();c.drawImage(photo,41,91,128,128);c.restore();
+   }else{
+     c.save();c.translate(105,155);
+     shape([[-35,-40],[-15,-47],[-9,-39],[0,-36],[9,-39],[15,-47],[35,-40],[32,-21],[40,-10],[40,40],[-40,40],[-40,-10],[-32,-21]],t?ink:accent);
+     rect(-40,31,80,3,white);
+     text(num,0,3,40,900,white,'center',65);c.restore();
+   }
+   text(subtitle,203,107,20,700,'#fff1d8');
+   text(name,201,155,43,800,white,'left',304);
+   const tagW=title.length*15+26;
+   shape([[204,191],[204+tagW,191],[196+tagW,221],[196,221]],orange);
+   text(title,200+tagW/2,207,15,700,ink,'center',tagW-14);
+   rect(0,250,540,310,'#fbfaf6');
+   return {text,rect,ink,muted,accent,white,orange};
+}
+
+export function portraitKey(company, [number,name]){
+  return 'basketball-stat:portrait:'+(company?'company':'daily')+':avatar:'+number+'|'+name;
+}
+
+export function loadPortrait(id){
+  try {
+    const uri=localStorage.getItem(id)||'';
+    return /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(uri)?uri:'';
+  } catch { return ''; }
+}
+
+export function readPicture(src){
+   return new Promise((resolve,reject)=>{
+     const img=new Image();
+     img.onload=()=>resolve(img);img.onerror=reject;img.src=src;
+   });
+ }
+export async function squarePortrait(file){
+   const url=URL.createObjectURL(file);
+   try{
+     const pic=await readPicture(url);
+     const w=pic.naturalWidth,h=pic.naturalHeight,side=Math.min(w,h);
+     if(!side)throw Error('empty');
+     const canvas=document.createElement('canvas');
+     canvas.width=canvas.height=320;
+     const ctx=canvas.getContext('2d');
+     ctx.fillStyle='white';ctx.fillRect(0,0,320,320);
+     ctx.drawImage(pic,(w-side)/2,(h-side)/2,side,side,0,0,320,320);
+     return canvas.toDataURL('image/jpeg',.84);
+   }finally{URL.revokeObjectURL(url)}
+ }
+
+export function paintAnnualPoster(canvas, player, year, photo) {
+  const num = player.preferredNumber || '—';
+  const {text, rect, ink, muted, accent, white, orange} = posterHeader(canvas, {
+    num, name: player.name, heading: year + '  /  年度个人卡片',
+    subtitle: '年度战力  ' + player.powerRating + '    /    #' + num,
+    title: '出场 ' + player.gamesPlayed + ' 场',
+  }, photo);
+  const signed = n => (n > 0 ? '+' : '') + n;
+  const metrics = [
+    ['场均得分', player.avgPoints.toFixed(1)], ['总得分', player.totalPoints],
+    ['场均正负值', signed(player.avgPlusMinus)], ['场均分钟', player.avgPlayTime.toFixed(1)],
+  ];
+  metrics.forEach(([label, value], i) => {
+    const x = 83 + 125 * i;
+    text(label,x,288,16,500,muted,'center');
+    text(value,x,330,i ? 33 : 44,800,i ? ink : accent,'center',112);
+    if (i) rect(x-62,285,1,57,'#dce0e4');
+  });
+  rect(32,369,476,1,'#dce0e4');
+  const recent = player.history.slice(-5);
+  text('最近 ' + recent.length + ' 场得分',32,399,17,700);
+  const peak = Math.max(1,...recent.map(g => g.points));
+  recent.forEach(({points,date}, i) => {
+    const x = 30 + 255 * (i + .5) / recent.length;
+    const h = 55 * points / peak;
+    rect(x-12,490-h,24,h || 2,points ? accent : '#ccd2dc');
+    text(points,x,475-h,17,700,ink,'center');
+    text(date.slice(5,10).replace('-','/'),x,516,13,500,muted,'center');
+  });
+  rect(297,393,1,138,'#dce0e4');
+  const stats = [
+    ['单场最高分', Math.max(...player.history.map(g => g.points))],
+    ['累计正负值', signed(player.totalPlusMinus)],
+    ['场均犯规', player.avgFouls.toFixed(1)],
+  ];
+  stats.forEach(([label,value],i) => {
+    const y = 409 + i*49;
+    text(label,317,y,16,500,muted);
+    text(value,507,y,22,700,ink,'right',90);
+    if (i<2) rect(317,y+24,190,1,'#dce0e4');
+  });
+  rect(32,596,5,41,orange);
+  const ties = player.gamesPlayed - player.wins - player.losses;
+  text(player.wins+' 胜  '+player.losses+' 负'+(ties?'  '+ties+' 平':''),53,618,30,750,white,'left',285);
+  text('胜率',354,619,17,500,'#c1cad9');
+  text(player.winRate.toFixed(1)+'%',508,618,32,800,orange,'right',110);
+}

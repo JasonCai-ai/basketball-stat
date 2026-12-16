@@ -1,3 +1,4 @@
+import { posterHeader, portraitKey, loadPortrait, readPicture, squarePortrait } from './poster.js';
 import { buildCourtsideModel } from '../utils/courtsideModel.js';
 // Layout, rendering and poster artwork adapted from the supplied designs/篮球记分台(2).html.
 // All durable match state is read from and written through the existing game store.
@@ -97,7 +98,7 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
      btn('lessFoul',id,'−','minus','title="减一次犯规" aria-label="'+who+' 减一次犯规" '+(s.pf?'':'disabled'))+
      btn('player',id+'-2',s.pf,'value','title="犯规明细" aria-label="'+who+' 犯规 '+s.pf+' 次"')+
      btn('foul',id,'+','','title="加一次犯规" aria-label="'+who+' 加一次犯规"')+'</div>';
-   return '<div class="lineup">'+btn('player',id+'-1','<span class="num">'+safe(roster[t][i][0])+'</span><span class="pn">'+safe(roster[t]?.[i]?.[1] || '已移除球员')+'</span>','person','data-tooltip="'+who+' · 查看在场影响"')+'<span class="min" data-time="'+id+'">'+fmt(s.periodTime)+'</span>'+btn('player',id+'-0',s.pts,'pts','title="得分明细" aria-label="'+who+' 得分明细 '+s.pts+' 分"')+'<div class="actions">'+action+'</div>'+fouls+btn('player',id+'-1',signed(s.pm),'pm '+(s.pm>0?'positive':s.pm<0?'negative':''),'title="在场影响" aria-label="'+who+' 在场影响"')+'</div>';
+   return '<div class="lineup"><div class="player-clock">'+btn('player',id+'-1','<span class="num">'+safe(roster[t][i][0])+'</span><span class="pn">'+safe(roster[t]?.[i]?.[1] || '已移除球员')+'</span>','person','data-tooltip="'+who+' · 查看在场影响"')+'<span class="min" data-time="'+id+'">'+fmt(s.total)+'</span></div>'+btn('player',id+'-0',s.pts,'pts','title="得分明细" aria-label="'+who+' 得分明细 '+s.pts+' 分"')+'<div class="actions">'+action+'</div>'+fouls+btn('player',id+'-1',signed(s.pm),'pm '+(s.pm>0?'positive':s.pm<0?'negative':''),'title="在场影响" aria-label="'+who+' 在场影响"')+'</div>';
  }
  function lineup(t){
    const on=[],off=[],timeouts=snapshot.quarters[q][t].timeouts;
@@ -108,7 +109,7 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    return '<div class="team-head"><strong>'+safe(teams[t])+'</strong><div class="team-meta"><small>在场 '+on.length+'/5</small>'+teamFouls(t)+'</div>'+counter+
      (ended?'':btn('swap',t,'换人'+icon(expanded[t]?'chevron-up':'chevron-down'),'','aria-expanded="'+expanded[t]+'"'))+'</div>'+
      '<div class="rotation-area'+(Math.ceil(off.length/6)<Math.ceil(off.length/5)?' dense':'')+'">'+quickChange(t,on,off)+'</div><div class="court-list">'+
-     '<div class="lineup head"><span>球员</span><span class="min-head">本节<br>上场</span><span>本节<br>得分</span><span>记分</span><span>本节犯规</span><span class="pm">全场 ±</span></div>'+
+     '<div class="lineup head"><span class="player-label">球员</span><span class="min-head">总时长</span><span>本节分</span><span>记分</span><span>本节犯规</span><span class="pm">全场 ±</span></div>'+
      on.map(i=>row(t,i)).join('')+'</div><div class="bench-list"><div class="bench">'+btn('bench',t,'替补数据 · '+off.length+'<span class="bench-names">'+off.map(i=>player(t,i)).join('　')+'</span>'+icon(benches[t]?'chevron-up':'chevron-down'),'','aria-expanded="'+benches[t]+'"')+'</div>'+(benches[t]?off.map(i=>row(t,i)).join(''):'')+'</div>';
  }
   function drawTimes(){
@@ -117,7 +118,7 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
     $$('[data-period-clock]').forEach(el=>{const n=Number(el.dataset.periodClock);el.textContent=fmt(n<0?snapshot.duration:snapshot.times[n])});
     $$('[data-time]').forEach(el=>{
       const [t,i]=el.dataset.time.split('-').map(Number),s=snapshot.stats[t]?.[i]; if(!s)return;
-      el.textContent=fmt(s.periodTime);el.classList.toggle('over',s.warning);
+      el.textContent=fmt(s.total);el.classList.toggle('over',s.warning);
       el.closest('.lineup')?.classList.toggle('time-warning',s.warning);
     });
   }
@@ -309,7 +310,6 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    $('#new-num').value='';$('#new-name').value='';showDraft();
  }
   async function saveRoster(){return store.applyCourtRoster(draft,fresh)}
-  const storageKey='basketball-stat:portrait:'+(store.isCompany?'company':'daily');
  function leaders(data){
    const rows=roster.flatMap((r,t)=>r.map((p,i)=>({t,i,p,s:data.stats[t][i]})));
    rows.sort((a,b)=>b.s.pts-a.s.pts||b.s.total-a.s.total);
@@ -332,14 +332,10 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    return {t,p,s,title,score:data.score,byPeriod,made,last:lastPeriod,final:ended,demo:isDemo};
  }
  const avatarCache=new Map();
- function avatarKey(p){return storageKey+':avatar:'+key(p)}
+ function avatarKey(p){return portraitKey(store.isCompany,p)}
  function portrait(p){
    const id=avatarKey(p);
-   if(!avatarCache.has(id)){
-     let uri='';
-     try{uri=localStorage.getItem(id)||''}catch{}
-     avatarCache.set(id,/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(uri)?uri:'');
-   }
+   if(!avatarCache.has(id))avatarCache.set(id,loadPortrait(id));
    return avatarCache.get(id);
  }
  function storePortrait(p,uri){
@@ -363,63 +359,10 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
 
  // The same full-resolution image is used for preview, long press, download and sharing.
  function paintPoster(canvas,d,photo){
-   canvas.width=1080;canvas.height=1350;
-   const c=canvas.getContext('2d');
-   c.scale(2,2);
    const {t,p:[num,name],s,score,title,byPeriod,made,last,final,demo}=d;
-   const ink='#141e2e',muted='#536074',accent=t?'#28558d':'#d72c44',white='#fff',orange='#ffab55';
-   function text(str,x,y,size,weight=600,color=ink,align='left',width=500){
-     c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
-     c.font=weight+' '+size+'px Arial, "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif';
-     c.fillText(String(str),x,y,width);
-   }
-   function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
-   function circle(x,y,r,fill,stroke,lw=1){
-     c.beginPath();c.arc(x,y,r,0,Math.PI*2);
-     if(fill){c.fillStyle=fill;c.fill()}
-     if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
-   }
-   function shape(points,color){
-     c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
-     c.closePath();c.fillStyle=color;c.fill();
-   }
-   rect(0,0,540,675,ink);
-   const grad=c.createLinearGradient(0,0,525,255);
-   grad.addColorStop(0,ink);grad.addColorStop(.5,t?'#213c63':'#772638');grad.addColorStop(1,accent);
-   rect(0,0,540,250,grad);
-   c.save();c.beginPath();c.rect(0,0,540,250);c.clip();
-   for(let j=0;j<3;j++){
-     const x=293+j*48;
-     shape([[x,250],[x+177,0],[x+208,0],[x+31,250]],'#ffffff0c');
-   }
-   for(let x=408;x<540;x+=9)for(let y=4;y<250;y+=9)circle(x,y,1,'#ffffff24');
-   circle(538,164,118,null,'#ffffff33',1.4);
-   circle(538,164,48,null,'#ffffff33',1.4);
-   text(num,517,169,176,900,'#ffffff21','right',209);
-   c.restore();
-   circle(44,35,13,orange);
-   c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();
-   c.moveTo(32,30);c.lineTo(56,40);c.moveTo(39,47);c.lineTo(49,23);
-   c.moveTo(32,37);c.quadraticCurveTo(42,37,45,48);c.moveTo(43,22);c.quadraticCurveTo(46,33,57,33);c.stroke();
-   text('篮球记分台',67,36,17,700,white);
-   text((demo?'演示比赛  /  ':'')+'个人战报',507,36,15,600,white,'right');
-   rect(32,65,476,1,'#ffffff38');
-   circle(105,155,70,null,'#ffffff66',1.5);
-   circle(105,155,65,'#f9f5ed');
-   if(photo){
-     c.save();circle(105,155,64);c.clip();c.drawImage(photo,41,91,128,128);c.restore();
-   }else{
-     c.save();c.translate(105,155);
-     shape([[-35,-40],[-15,-47],[-9,-39],[0,-36],[9,-39],[15,-47],[35,-40],[32,-21],[40,-10],[40,40],[-40,40],[-40,-10],[-32,-21]],t?ink:accent);
-     rect(-40,31,80,3,white);
-     text(num,0,3,40,900,white,'center',65);c.restore();
-   }
-   text(teams[t]+'   /   #'+num,203,107,20,700,'#fff1d8');
-   text(name,201,155,43,800,white,'left',304);
-   const tagW=title.length*15+26;
-   shape([[204,191],[204+tagW,191],[196+tagW,221],[196,221]],orange);
-   text(title,200+tagW/2,207,15,700,ink,'center',tagW-14);
-   rect(0,250,540,310,'#fbfaf6');
+   const {text,rect,ink,muted,accent,white,orange}=posterHeader(canvas,{
+     num,name,title,dark:t,subtitle:teams[t]+'   /   #'+num,heading:(demo?'演示比赛  /  ':'')+'个人战报'
+   },photo);
    const metrics=[['个人得分',s.pts],['上场时间',fmt(s.total)],['正负值',signed(s.pm)],['犯规',s.pf]];
    metrics.forEach(([label,v],j)=>{
      const x=83+125*j;
@@ -447,26 +390,6 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    rect(43,620,6,21,'#ff5268');rect(491,620,6,21,'#8fa8d1');
    text(teams[0],62,632,21,700,white);text(teams[1],478,632,21,700,white,'right');
    text(score[0],240,632,49,800,white,'right',114);text('∶',270,627,32,700,orange,'center');text(score[1],300,632,49,800,white,'left',114);
- }
- function readPicture(src){
-   return new Promise((resolve,reject)=>{
-     const img=new Image();
-     img.onload=()=>resolve(img);img.onerror=reject;img.src=src;
-   });
- }
- async function squarePortrait(file){
-   const url=URL.createObjectURL(file);
-   try{
-     const pic=await readPicture(url);
-     const w=pic.naturalWidth,h=pic.naturalHeight,side=Math.min(w,h);
-     if(!side)throw Error('empty');
-     const canvas=document.createElement('canvas');
-     canvas.width=canvas.height=320;
-     const ctx=canvas.getContext('2d');
-     ctx.fillStyle='white';ctx.fillRect(0,0,320,320);
-     ctx.drawImage(pic,(w-side)/2,(h-side)/2,side,side,0,0,320,320);
-     return canvas.toDataURL('image/jpeg',.84);
-   }finally{URL.revokeObjectURL(url)}
  }
  function showPoster(t,i,warning=''){
    const data=reportData(compute(),t,i),p=data.p,uri=portrait(p);

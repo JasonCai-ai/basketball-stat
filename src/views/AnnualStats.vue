@@ -48,12 +48,17 @@
           :default-sort="{ prop: 'avgPoints', order: 'descending' }"
           style="width: 100%"
         >
-          <el-table-column prop="name" label="球员" width="112" fixed>
+          <el-table-column prop="name" label="球员 / 卡片" width="120" fixed>
             <template #default="{ row }">
+              <div class="player-actions">
               <button class="player" @click="showPlayerHistory(row.name)">
                 <span>{{ row.preferredNumber || '—' }}</span>
                 {{ row.name }}
               </button>
+              <button class="open-card" :aria-label="row.name + '的年度个人卡片'" title="年度个人卡片" @click="cardPlayer = row">
+                <el-icon><Postcard /></el-icon>
+              </button>
+              </div>
             </template>
           </el-table-column>
           <el-table-column prop="powerRating" label="战力值" width="76" align="center" sortable>
@@ -152,6 +157,8 @@
       </el-empty>
     </main>
 
+    <AnnualPlayerCard v-if="cardPlayer" :player="cardPlayer" :year="selectedYear" @close="cardPlayer = null" />
+
     <!-- 球员历史数据对话框 -->
     <el-dialog
       v-model="showHistoryDialog"
@@ -213,6 +220,7 @@ import '../assets/courtside.css';
 import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingModel.js';
 import { gamesBehindDescription } from '../utils/annualStandings.js';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import AnnualPlayerCard from '../components/AnnualPlayerCard.vue';
 import WinPredictionPanel from '../components/WinPredictionPanel.vue';
 import PlayerOnOffSummary from '../components/PlayerOnOffSummary.vue';
 import CareerImpactCell from '../components/CareerImpactCell.vue';
@@ -221,7 +229,7 @@ import { CAREER_IMPACT_DESCRIPTION } from '../utils/playerOnOff.js';
 import { useRouter } from 'vue-router';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { ElMessage, ElMessageBox } from 'element-plus';
-import { Refresh, Clock, ArrowDown, InfoFilled, Loading, Search } from '@element-plus/icons-vue';
+import { Postcard, Refresh, Clock, ArrowDown, InfoFilled, Loading, Search } from '@element-plus/icons-vue';
 
 const router = useRouter();
 const views = { annual: '年度统计', career: '生涯影响', prediction: '胜负预测' };
@@ -234,6 +242,7 @@ const filteredCareerStats = computed(() => {
   const search = searchText.value.toLowerCase();
   return store.careerOnOffRankings.filter(p => !search || p.name.toLowerCase().includes(search) || String(p.number).toLowerCase().includes(search));
 });
+const cardPlayer = ref(null);
 const showHistoryDialog = ref(false);
 const selectedPlayerName = ref('');
 const playerHistoryData = ref([]);
@@ -378,7 +387,10 @@ h1 { font-size: clamp(19px,2vw,26px); margin: 0 0 8px; }
 :deep(.el-table td.el-table__cell) { padding: 6px 0; }
 :deep(.el-tag) { background: transparent; border: none; font-size: 14px; font-weight: 550; padding: 0; }
 :deep(.el-tag--dark) { background: var(--warm); color: var(--rust); border-radius: 7px; min-width: 36px; }
-.player { gap: 7px; font-weight: 650; min-height: 36px; }
+.player-actions { display: flex; align-items: center; justify-content: space-between; }
+.open-card { display: grid; place-items: center; width: 30px; height: 36px; padding: 0; margin: 0; color: var(--rust); font-size: 18px; background: transparent; }
+.open-card:hover { background: var(--warm); }
+.player { gap: 4px; font-weight: 650; min-height: 36px; }
 .player span { background: var(--soft); color: var(--quiet); font: 600 12px/28px Arial; width: 28px; border-radius: 50%; }
 .average { font-size: 16px; }
 .high-win-rate { color: var(--el-color-success); }

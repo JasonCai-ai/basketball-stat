@@ -295,13 +295,13 @@ body.courtside-page:has(#court-overlay:not([hidden])){overflow:hidden}
 #courtside-dec .timeouts .value{font-weight:500;font-family:inherit;font-size:13px;padding:0 8px;min-width:55px}
 #courtside-dec .minus{color:var(--quiet)}
 #courtside-dec button.minus:hover:not(:disabled){color:#b42339;border-color:#edb6be;background:#fff0f2}
-#courtside-dec .lineup{grid-template-columns:minmax(82px,1fr) 46px 32px minmax(142px,1.52fr) minmax(82px,.78fr) 42px;gap:6px;padding:0 12px}
+#courtside-dec .lineup{grid-template-columns:minmax(82px,1fr) 46px 38px minmax(142px,1.52fr) minmax(82px,.78fr) 42px;gap:6px;padding:0 12px}
 @media(min-width:1250px){
  #courtside-dec .lineup{grid-template-columns:minmax(97px,1fr) 56px 45px minmax(174px,1.55fr) minmax(94px,.76fr) 52px;gap:10px}
  #courtside-dec .actions{gap:6px}
 }
 @media(max-width:1019px){
- #courtside-dec .lineup{grid-template-columns:minmax(72px,1fr) 42px 27px minmax(132px,1.5fr) 78px;gap:4px;padding:0 8px}
+ #courtside-dec .lineup{grid-template-columns:minmax(72px,1fr) 44px 38px minmax(132px,1.5fr) 78px;gap:4px;padding:0 8px}
  #courtside-dec .quick{padding-inline:9px}
  #courtside-dec .candidate{font-size:12px;gap:3px}
  #courtside-dec .change-row{grid-template-columns:42px 1fr}
@@ -309,12 +309,10 @@ body.courtside-page:has(#court-overlay:not([hidden])){overflow:hidden}
  #courtside-dec .change-row strong{font-size:12px}
 }
 @media(min-width:706px) and (max-width:829px){
- #courtside-dec .min,#courtside-dec .min-head{display:none}
- #courtside-dec .lineup{grid-template-columns:minmax(64px,1fr) 26px minmax(126px,1.5fr) 75px}
+ #courtside-dec .lineup{grid-template-columns:minmax(64px,1fr) 38px minmax(126px,1.5fr) 75px}
 }
 @media(max-width:435px){
- #courtside-dec .lineup{grid-template-columns:minmax(64px,1fr) 26px minmax(124px,1.5fr) 76px;gap:3px;padding:0 5px}
- #courtside-dec .min,#courtside-dec .min-head{display:none}
+ #courtside-dec .lineup{grid-template-columns:minmax(64px,1fr) 38px minmax(124px,1.5fr) 76px;gap:3px;padding:0 5px}
 }
 @media(max-width:385px),(min-width:706px) and (max-width:810px){
  #courtside-dec .candidate{flex-direction:column;gap:2px}
@@ -397,3 +395,14 @@ body.courtside-page:has(#court-overlay:not([hidden])){overflow:hidden}
 #courtside-dec .lineup.time-warning .person{color:#b82336}
 #courtside-dec .court-hint{font-size:12px;line-height:1.7;color:var(--quiet);margin:6px 0 12px}
 #courtside-dec #sub-notice{pointer-events:none}
+
+#courtside-dec .lineup.head{white-space:nowrap;font-weight:600;min-height:36px}
+#courtside-dec .player-clock{display:contents}
+@media(max-width:435px),(min-width:706px) and (max-width:829px){
+ #courtside-dec .min-head{display:none}
+ #courtside-dec .player-label::after{content:' / 总时长'}
+ #courtside-dec .lineup.head{font-size:11px}
+ #courtside-dec .player-clock{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+ #courtside-dec .player-clock .person{padding:0;max-width:100%;min-height:26px}
+ #courtside-dec .player-clock .min{padding-left:4px;line-height:17px}
+}
