@@ -200,3 +200,12 @@ test('真实数据回放与旧版聚合一致；沿用原温度且明确反馈�
     assert.ok(row.effectiveRecentShare >= 0 && row.effectiveRecentShare <= .6);
   }
 });
+
+test('年度常用号码只统计出场，合并数字和字符串，同次数取最近，保留前导零和旧号搜索', () => {
+  const data = [14, '14', '04', '04', 36].map((number, i) =>
+    game(`2026-01-0${i + 1}`, [{ ...player('甲', '红队', i === 4 ? 0 : 40), number }]));
+  assert.equal(summarizeRatingHistory(data.slice(0, 3)).players[0].preferredNumber, '14');
+  const [row] = summarizeRatingHistory(data.reverse()).players;
+  assert.equal(row.preferredNumber, '04');
+  assert.ok(row.number.includes('14'));
+});

@@ -51,8 +51,8 @@
           <el-table-column prop="name" label="球员" width="112" fixed>
             <template #default="{ row }">
               <button class="player" @click="showPlayerHistory(row.name)">
-                <span v-if="!String(row.number).includes(',')">{{ row.number }}</span>
-                <b>{{ row.name }}<small v-if="String(row.number).includes(',')">{{ row.number }}</small></b>
+                <span>{{ row.preferredNumber || '—' }}</span>
+                {{ row.name }}
               </button>
             </template>
           </el-table-column>
@@ -379,8 +379,6 @@ h1 { font-size: clamp(19px,2vw,26px); margin: 0 0 8px; }
 :deep(.el-tag) { background: transparent; border: none; font-size: 14px; font-weight: 550; padding: 0; }
 :deep(.el-tag--dark) { background: var(--warm); color: var(--rust); border-radius: 7px; min-width: 36px; }
 .player { gap: 7px; font-weight: 650; min-height: 36px; }
-.player b { text-align: left; font-weight: inherit; line-height: 18px; }
-.player small { display: block; color: var(--quiet); font-weight: 400; }
 .player span { background: var(--soft); color: var(--quiet); font: 600 12px/28px Arial; width: 28px; border-radius: 50%; }
 .average { font-size: 16px; }
 .high-win-rate { color: var(--el-color-success); }

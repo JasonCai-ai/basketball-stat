@@ -59,12 +59,19 @@ export function summarizeRatingHistory(gamesData) {
       const minutes = minutesOf(player);
       if (minutes <= 0) continue;
       if (!byName.has(player.name)) byName.set(player.name, {
-        name: player.name, numbers: new Set(), history: [],
+        name: player.name, numbers: new Set(), numberCounts: new Map(), preferredNumber: '', history: [],
         gamesPlayed: 0, totalPoints: 0, totalPlusMinus: 0, totalPlayTime: 0,
         totalFouls: 0, wins: 0, losses: 0, results: [],
       });
       const p = byName.get(player.name);
       p.numbers.add(player.number);
+      const number = String(player.number ?? '').trim();
+      if (number) {
+        const count = (p.numberCounts.get(number) ?? 0) + 1;
+        p.numberCounts.set(number, count);
+        // 比赛按日期升序处理，次数相同优先最近穿过的号码。
+        if (count >= (p.numberCounts.get(p.preferredNumber) ?? 0)) p.preferredNumber = number;
+      }
       p.gamesPlayed++;
       p.totalPoints += player.score || 0;
       p.totalPlusMinus += player.plusMinus || 0;
@@ -78,7 +85,7 @@ export function summarizeRatingHistory(gamesData) {
       p.history.push({ date, minutes, points: player.score || 0, plusMinus: player.plusMinus || 0, fouls: player.fouls || 0 });
     }
   }
-  const players = [...byName.values()].map(p => {
+  const players = [...byName.values()].map(({ numberCounts, ...p }) => {
     const totalMinutes = p.totalPlayTime / 60;
     const recent = p.history.slice(-5);
     const totals = recent.reduce((a, g) => ({ points: a.points + g.points, plusMinus: a.plusMinus + g.plusMinus, minutes: a.minutes + g.minutes, fouls: a.fouls + g.fouls }), { points: 0, plusMinus: 0, minutes: 0, fouls: 0 });
