@@ -1,0 +1,44 @@
+<div id="courtside-dec">
+  <header class="bar">
+    <div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ff7e35"/><g stroke="#422516" stroke-width="1.65" fill="none"><circle cx="16" cy="16" r="14.5"/><path d="M3 10Q17 16 29 22M10 29Q16 15 22 3M2 19Q15 23 18 30M14 2Q18 12 30 13"/></g></svg>篮球记分台</div>
+    <span class="league">公司比赛</span>
+    <nav aria-label="比赛工具">
+      <button data-do="newgame">＋ 新比赛</button>
+      <button data-do="leaders" aria-label="个人战报"><span><span data-compact>个人</span>战报</span></button>
+      <button data-do="records" aria-label="比赛明细"><i data-lucide="history"></i><span><span data-compact>比赛</span>明细</span></button>
+      <button data-do="roster" aria-label="球员配置"><i data-lucide="users"></i><span>球员<span data-compact>配置</span></span></button>
+      <button data-do="settings" aria-label="比赛管理" data-tooltip="比赛管理"><i data-lucide="ellipsis"></i></button>
+    </nav>
+  </header>
+  <div class="deck">
+    <section class="board" aria-label="两队比分与本节计时">
+      <div class="paint left"></div><div class="paint right"></div>
+      <div class="side red" id="court-red"></div>
+      <div class="middle">
+        <div class="period"><button data-do="periods" aria-label="查看各节比分和切换节次"><span id="court-period"></span><i data-lucide="chevron-down"></i></button><span id="court-state"></span></div>
+        <div id="court-time" aria-label="本节已用时间" data-tooltip="本节已用时间"></div>
+        <button data-do="clock" id="court-toggle"></button>
+        <div class="period-controls"><button data-do="prev" id="court-prev">上一节</button><button data-do="next" id="court-next">下一节</button></div>
+      </div>
+      <div class="side black" id="court-black"></div>
+    </section>
+
+    <div class="last-action"><span class="tick"><i data-lucide="history"></i></span><div id="court-last" aria-live="polite"></div></div>
+    <div class="switcher" aria-label="显示球队"><button data-do="team" data-id="0">红队</button><button data-do="team" data-id="1">黑队</button></div>
+    <div class="squads">
+      <section class="panel red" id="court-home"></section>
+      <section class="panel black" id="court-away"></section>
+    </div>
+    <section class="panel report">
+      <div class="views">
+        <button data-do="view" data-id="0" aria-pressed="true">比分走势</button>
+        <button data-do="view" data-id="1">分节统计</button>
+        <button data-do="view" data-id="2">事件记录</button>
+        <button data-do="rules"><i data-lucide="info"></i>操作说明</button>
+      </div>
+      <div id="court-report"></div>
+    </section>
+  </div>
+  <div id="sub-notice" role="status" aria-live="polite"></div>
+  <div id="court-overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="court-dtitle"><div class="dhead"><strong id="court-dtitle"></strong><button data-do="close" aria-label="关闭"><i data-lucide="x"></i></button></div><div id="court-body"></div></div></div>
+</div>

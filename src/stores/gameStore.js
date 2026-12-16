@@ -4,7 +4,8 @@ import { formatTime, formatLocalTime, formatGameTime } from '../utils/formatters
 import { ElMessageBox } from 'element-plus';
 import { useToastStore } from './toastStore';
 import { teamPlayingTimeRules, playingTimeState, advancePlayingTime } from '../utils/playingTimeLimits.js';
-import { summarizeTimeouts } from '../utils/timeouts.js';
+import { summarizeTimeouts, activeTimeouts } from '../utils/timeouts.js';
+import { correctedGameTotals } from '../utils/courtsideModel.js';
 
 // 数据库常量
 const DB_VERSION = 7;
@@ -18,6 +19,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   // 状态
   const players = ref([]);
   const isGameRunning = ref(false);
+  const isGameEnded = ref(false);
   const currentPeriod = ref(1);
   const gameTimer = ref(null);
   const teamScores = ref({ '红队': 0, '黑队': 0 });
@@ -145,6 +147,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
         presetId: p.presetId
       })))),
       isGameRunning: isGameRunning.value,
+      isGameEnded: isGameEnded.value,
       currentPeriod: currentPeriod.value,
       teamScores: JSON.parse(JSON.stringify(teamScores.value)),
       teamFouls: JSON.parse(JSON.stringify(teamFouls.value)),
@@ -219,6 +222,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
             plusMinus: typeof p.plusMinus === 'number' ? p.plusMinus : 0
           }));
           isGameRunning.value = false;
+          isGameEnded.value = data.isGameEnded === true;
           currentPeriod.value = data.currentPeriod || 1;
           teamScores.value = data.teamScores || { '红队': 0, '黑队': 0 };
           teamFouls.value = data.teamFouls || { '红队': { 1: 0 }, '黑队': { 1: 0 } };
@@ -229,7 +233,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
           isTest.value = data.isTest === true;
           matchRevision.value = data.revision || 0;
           timingCorrections.value = data.timingCorrections || [];
-          gameStatus.value = gameStartTime.value ? '比赛已暂停' : '比赛未开始';
+          gameStatus.value = isGameEnded.value ? '比赛已结束' : gameStartTime.value ? '比赛已暂停' : '比赛未开始';
 
           // 页面恢复后保持暂停，离线期间不能算作上场时间。
           if (data.isGameRunning) interruptedAt = data.lastUpdateTime || 0;
@@ -287,6 +291,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
         transaction.oncomplete = () => {
           players.value = [];
           isGameRunning.value = false;
+          isGameEnded.value = false;
           currentPeriod.value = 1;
           teamScores.value = { '红队': 0, '黑队': 0 };
           teamFouls.value = { '红队': { 1: 0 }, '黑队': { 1: 0 } };
@@ -434,6 +439,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
 
     enforceCurrentTimeLimits();
 
+    isGameEnded.value = false;
     isGameRunning.value = true;
     lastUpdateTime.value = Date.now();
     gameStartTime.value = gameStartTime.value || Date.now();
@@ -468,6 +474,84 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
 
     gameStatus.value = '比赛已暂停';
     await saveData();
+  }
+
+  async function selectPeriod(period) {
+    if (isGameEnded.value || !Number.isInteger(period) || period < 1 || period > 4) return false;
+    const last = Math.max(currentPeriod.value, ...gameDetails.value.map(e => e.period || 1));
+    if (period > last + 1) return false;
+    if (period === currentPeriod.value) return true;
+    settlePlayerTime();
+    currentPeriod.value = period;
+    for (const side of ['红队', '黑队']) teamFouls.value[side][period] ??= 0;
+    currentDetailPeriod.value = period;
+    await addDetailRecord('period-change', { team: '', name: '比赛', number: '' }, period);
+    await saveData();
+    return true;
+  }
+
+  async function finishGame() {
+    await pauseGame();
+    isGameEnded.value = true;
+    gameStatus.value = '比赛已结束';
+    await saveData();
+  }
+
+  async function reopenGame() {
+    isGameEnded.value = false;
+    gameStatus.value = '比赛已暂停';
+    await saveData();
+  }
+
+  async function correctCourtEvent(timestamp, amount = 1) {
+    const target = gameDetails.value.find(e => e.timestamp === timestamp);
+    if (isGameEnded.value || !target || target.period !== currentPeriod.value || !['score', 'foul', 'timeout'].includes(target.type)) return false;
+    if (!Number.isInteger(amount) || amount < 1 || amount > (target.value ?? 1)) return false;
+    settlePlayerTime();
+    if (target.type === 'timeout') {
+      if (!activeTimeouts(gameDetails.value).some(e => e.timestamp === timestamp)) return false;
+      await addDetailRecord('timeout-cancel', { team: target.team, name: '球队', number: '' }, -1, { correctionOf: timestamp });
+    } else {
+      const previousValue = target.value ?? 1;
+      target.value = previousValue - amount;
+      await saveDetailRecord(target);
+      const result = correctedGameTotals(snapshot());
+      for (const updated of result.players) {
+        const p = players.value.find(p => p.team === updated.team && String(p.number) === String(updated.number) && p.name === updated.name);
+        Object.assign(p, { score: updated.score, fouls: updated.fouls, plusMinus: updated.plusMinus });
+      }
+      teamScores.value = result.teamScores;
+      teamFouls.value = result.teamFouls;
+      await addDetailRecord('event-correction', { team: target.team, name: target.player, number: target.number }, -amount,
+        { correctionOf: timestamp, correctedType: target.type, previousValue });
+    }
+    matchRevision.value++;
+    await saveData();
+    return true;
+  }
+
+  async function applyCourtRoster(draft, fresh = false) {
+    if (!Array.isArray(draft) || draft.length !== 2) throw new Error('请配置双方名单');
+    const planned = draft.flatMap((list, side) => list.map(([number, name]) => ({ team: side === 0 ? '红队' : '黑队', number: String(number), name: String(name).trim() })));
+    for (const p of planned) {
+      if (!/^\d{1,2}$/.test(p.number) || !p.name) throw new Error('请输入姓名和一到两位号码');
+      if (planned.some(other => other !== p && other.team === p.team && (other.name === p.name || other.number === p.number))) throw new Error(`${teamLabel(p.team)}存在重复姓名或号码`);
+    }
+    const same = (a, b) => a.team === b.team && a.name === b.name && String(a.number) === b.number;
+    const removed = players.value.filter(p => !planned.some(next => same(p, next)));
+    if (!fresh && removed.some(p => p.isPlaying || p.totalTime + p.currentTime > 0 || gameDetails.value.some(e => e.team === p.team && e.player === p.name && ['score', 'foul', 'sub-in', 'sub-out'].includes(e.type)))) throw new Error('已出场球员不能从本场名单移除');
+    if (fresh && (players.value.length || gameDetails.value.length) && !await clearData()) return false;
+    settlePlayerTime();
+    if (!fresh) for (const p of removed) await addDetailRecord('player-remove', p);
+    const previous = players.value;
+    players.value = planned.map(p => previous.find(old => same(old, p)) || { ...p, presetId: presetPlayers.value.find(preset => preset.name === p.name && String(preset.number) === p.number)?.id,
+      isPlaying: false, totalTime: 0, currentTime: 0, score: 0, fouls: 0, plusMinus: 0 });
+    for (const p of players.value) if (!previous.includes(p)) await addDetailRecord('player-add', p);
+    if (fresh) for (const team of ['红队', '黑队']) for (const p of players.value.filter(p => p.team === team).slice(0, 5)) {
+      p.isPlaying = true; await addDetailRecord('sub-in', p);
+    }
+    await saveData();
+    return true;
   }
 
   // 下一节
@@ -722,7 +806,8 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
       player: player.name,
       number: player.number,
       value,
-      ...(metadata.reason ? { reason: metadata.reason, limitSeconds: metadata.limitSeconds } : {})
+      ...(metadata.reason ? { reason: metadata.reason, limitSeconds: metadata.limitSeconds } : {}),
+      ...Object.fromEntries(['correctionOf', 'correctedType', 'previousValue'].filter(key => metadata[key] !== undefined).map(key => [key, metadata[key]]))
     };
 
     // Add to local state
@@ -879,6 +964,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
       'sub-out': '换人',
       'timeout': '记录暂停',
       'timeout-cancel': '撤销暂停',
+      'event-correction': '更正记录',
     };
     return typeNames[type] || type;
   }
@@ -886,7 +972,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
   function snapshot() {
     settlePlayerTime();
     return JSON.parse(JSON.stringify({
-      game: [{ id: 'currentGame', players: players.value, isGameRunning: isGameRunning.value,
+      game: [{ id: 'currentGame', players: players.value, isGameRunning: isGameRunning.value, isGameEnded: isGameEnded.value,
         lastUpdateTime: isGameRunning.value ? lastUpdateTime.value : null,
         currentPeriod: currentPeriod.value, teamScores: teamScores.value, teamFouls: teamFouls.value,
         gameStartTime: gameStartTime.value, teamNames: teamNames.value, matchId: matchId.value, isTest: isTest.value,
@@ -907,7 +993,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
 
   async function archiveMatch() {
     if (!company || !matchId.value || !gameStartTime.value) throw new Error('请先开始并记录比赛');
-    await pauseGame();
+    await finishGame();
     await saveData();
     const data = snapshot();
     const archive = { id: `archive:${matchId.value}`, savedAt: Date.now(), data };
@@ -939,6 +1025,7 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     // 状态
     players,
     isGameRunning,
+    isGameEnded,
     currentPeriod,
     teamScores,
     teamFouls,
@@ -969,6 +1056,11 @@ const createGameStore = (storeId, databaseName, company = false) => defineStore(
     pauseGame,
     nextPeriod,
     prevPeriod,
+    selectPeriod,
+    finishGame,
+    reopenGame,
+    correctCourtEvent,
+    applyCourtRoster,
     
     // 球员管理
     addPlayer,
