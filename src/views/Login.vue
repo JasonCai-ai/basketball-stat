@@ -1,7 +1,11 @@
 <template>
-  <div class="login-container">
+  <div class="court-shell login-container">
     <div class="login-box">
-      <h2>{{ companyLogin ? '公司篮球赛' : '篮球比赛统计系统' }}</h2>
+      <div class="board">
+        <div class="paint left"></div><div class="paint right"></div>
+        <CourtBrand :company="companyLogin" />
+        <h2>{{ companyLogin ? '公司篮球赛' : '日常与公司比赛' }}</h2>
+      </div>
       <el-radio-group v-if="!companyLogin" v-model="destination" class="workspace-picker">
         <el-radio-button value="/dashboard">日常比赛</el-radio-button>
         <el-radio-button value="/company">公司比赛</el-radio-button>
@@ -35,6 +39,7 @@
 </template>
 
 <script setup>
+import CourtBrand from '../components/CourtBrand.vue'
 import { ref, reactive, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -88,60 +93,13 @@ const handleLogin = () => {
 </script>
 
 <style scoped>
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #f0f2f5;
-}
-
-.login-box {
-  width: 100%;
-  max-width: 350px;
-  padding: 35px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
-}
-
-h2 {
-  /* 覆盖 main.css 的全局 h2{display:flex} + h2::before{🏀}，避免标题被挤成竖排 */
-  display: block;
-  text-align: center;
-  margin-bottom: 25px;
-  color: #303133;
-  font-size: 22px;
-}
-
-h2::before {
-  content: none;
-}
-
-.login-form {
-  margin-top: 20px;
-}
-.workspace-picker { display: flex; justify-content: center; }
-
-.login-button {
-  width: 100%;
-}
-
-/* 手机端适配 */
-@media (max-width: 768px) {
-  .login-container {
-    padding: 16px;
-    box-sizing: border-box;
-  }
-
-  .login-box {
-    padding: 24px 20px;
-  }
-
-  h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-  }
-}
+.login-container { display:grid; place-items:center; padding:16px; }
+.login-box { width:min(100%,380px); background:white; padding:0 24px 24px; border-radius:16px; border:1px solid var(--line); text-align:center; box-shadow:0 12px 36px #18202d0c; }
+.login-box .board { margin:0 -24px 22px; display:flex; flex-direction:column; gap:8px; padding:30px 0; border-radius:16px 16px 0 0; }
+.login-box .brand { font-size:23px; }
+h2 { display:block; margin:0; font-size:14px; font-weight:400; color:#d4dce9; }
+h2::before { content:none; }
+.login-form { margin-top:20px; }
+.login-button { width:100%; min-height:40px; }
+.login-box :deep(.el-input__wrapper) { min-height:42px; }
 </style>

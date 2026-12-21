@@ -10,26 +10,26 @@
       size="small"
       style="width: 100%;"
     >
-      <el-table-column prop="name" label="姓名" width="90" align="center" fixed="left">
+      <el-table-column prop="name" label="球员" width="106" align="center" fixed="left">
         <template #default="{ row }">
+          <span v-if="showNumber" class="jersey-number">{{ row.number }}</span>
           <el-button v-if="impactByName" link type="primary" @click="selectedName = row.name; showImpact = true">{{ row.name }}</el-button>
           <span v-else>{{ row.name }}</span>
         </template>
       </el-table-column>
-      <el-table-column v-if="showNumber" prop="number" label="号码" width="65" align="center" />
-      <el-table-column prop="score" label="得分" width="70" align="center" sortable>
+      <el-table-column prop="score" label="得分" width="65" align="center" sortable>
         <template #default="{ row }">
           <span class="highlight-points">{{ row.score }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="plusMinus" label="正负值" width="90" align="center" sortable>
+      <el-table-column prop="plusMinus" label="正负值" width="78" align="center" sortable>
         <template #default="{ row }">
           <el-tag :type="getPlusMinusType(row.plusMinus)">
             {{ row.plusMinus > 0 ? '+' : '' }}{{ row.plusMinus }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column v-if="showExactTime" prop="playTime" label="上场(分:秒)" width="110" align="center" sortable>
+      <el-table-column v-if="showExactTime" prop="playTime" label="上场时间" width="90" align="center" sortable>
         <template #default="{ row }">{{ formatTime(row.playTime) }}</template>
       </el-table-column>
       <el-table-column v-else prop="playMinutes" label="时长(分)" width="90" align="center" sortable />
@@ -55,7 +55,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <el-dialog v-model="showImpact" :title="`${selectedName} · 单场在场影响`" width="90%" append-to-body>
+    <el-dialog v-model="showImpact" :title="`${selectedName} · 单场在场影响`" width="min(96%, 780px)" top="6vh" append-to-body>
       <PlayerOnOffSummary :stats="impactByName?.get(selectedName)" />
     </el-dialog>
   </div>
@@ -91,6 +91,7 @@ const getPlusMinusType = (value) => {
 </script>
 
 <style scoped>
+.jersey-number { display:inline-block; width:24px; margin-right:4px; font-size:12px; font-weight:600; color:#637083; background:#f3f5f8; border-radius:6px; }
 .team-title {
   margin: 18px 0 10px;
   font-size: 16px;

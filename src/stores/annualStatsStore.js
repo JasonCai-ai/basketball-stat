@@ -230,7 +230,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     formFoulsPerMin: ratingModel.value.byName.get(p.name)?.formFoulsPerMin ?? 0,
   })));
 
-  // 获取单个球员的年度历史数据（按日期排列）
+  // 获取单个球员的年度历史数据（最近比赛在前）
   const getPlayerHistory = computed(() => {
     return (playerName) => {
       const history = [];
@@ -270,7 +270,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
       });
       
       // 按日期排序
-      return history.sort((a, b) => a.date.localeCompare(b.date));
+      return history.sort((a, b) => b.date.localeCompare(a.date));
     };
   });
 

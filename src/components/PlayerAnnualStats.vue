@@ -1,7 +1,7 @@
 <template>
   <div class="player-annual-stats">
     <div class="toolbar">
-      <span class="games-tip">共 {{ store.totalGames }} 场比赛</span>
+      <span class="games-tip">出场 ≥ {{ MIN_ANNUAL_GAMES }} 场</span>
       <el-button-group size="small" aria-label="统计视图">
         <el-button :type="statsView === 'annual' ? 'primary' : undefined" :aria-pressed="statsView === 'annual'" @click="statsView = 'annual'">年度技术统计</el-button>
         <el-button :type="statsView === 'career' ? 'primary' : undefined" :aria-pressed="statsView === 'career'" @click="statsView = 'career'">生涯影响排行</el-button>
@@ -18,7 +18,7 @@
     <CareerImpactRankings
       v-if="statsView === 'career'" :rows="filteredCareerStats" :all-rows="store.careerOnOffRankings"
       :status="store.careerStatus" :loading="store.careerLoading" :complete="store.careerComplete"
-      @open="showPlayerHistory" @retry="store.loadCareerData(true)"
+      @open="name => historyDialog.open(name, true)" @retry="store.loadCareerData(true)"
     />
     <p v-else-if="store.careerStatus.error" class="career-warning">生涯数据未齐：{{ store.careerStatus.error }} <el-button link type="primary" @click="store.loadCareerData(true)">重试</el-button></p>
 
@@ -26,23 +26,45 @@
     <el-table
       v-if="statsView === 'annual'"
       :data="filteredStats"
-      stripe
-      border
       size="small"
       :default-sort="{ prop: 'avgPoints', order: 'descending' }"
       style="width: 100%"
     >
-      <el-table-column prop="name" label="姓名" width="90" align="center" fixed>
+      <el-table-column prop="name" label="球员 / 卡片" width="120" fixed>
         <template #default="{ row }">
-          <el-button type="primary" link @click="showPlayerHistory(row.name)">
-            {{ row.name }}
-          </el-button>
+          <div class="player-actions">
+            <button class="player" @click="historyDialog.open(row.name)">
+              <span>{{ row.preferredNumber || '—' }}</span>{{ row.name }}
+            </button>
+            <button class="open-card" :aria-label="row.name + '的年度个人卡片'" title="年度个人卡片" @click="cardPlayer = row">
+              <el-icon><Postcard /></el-icon>
+            </button>
+          </div>
         </template>
       </el-table-column>
 
-      <el-table-column prop="number" label="号码" width="80" align="center" />
-
-      <el-table-column prop="gamesPlayed" label="参赛场次" width="100" align="center" sortable>
+      <el-table-column prop="powerRating" label="战力值" width="76" align="center" sortable>
+        <template #header>
+          <el-tooltip
+            effect="dark"
+            placement="top"
+            :content="`0-100。${RATING_CONFIG.powerCenter} 为参考强度刻度；技术统计基础为近期60%、全季40%。近期最多${RATING_CONFIG.formGames}次出场，样本不足时更多参考个人全季表现。`"
+          >
+            <span>战力值</span>
+          </el-tooltip>
+        </template>
+        <template #default="{ row }">
+          <el-tag :type="getPowerType(row.powerRating)" effect="dark">
+            {{ row.powerRating }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column prop="avgPoints" label="场均得分" width="88" align="center" sortable>
+        <template #default="{ row }">
+          <el-tag type="success">{{ row.avgPoints.toFixed(1) }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column prop="gamesPlayed" label="参赛场次" width="88" align="center" sortable>
         <template #default="{ row }">
           <el-tag type="info">{{ row.gamesPlayed }}</el-tag>
         </template>
@@ -51,12 +73,6 @@
       <el-table-column prop="totalPoints" label="总得分" width="100" align="center" sortable>
         <template #default="{ row }">
           <span class="highlight-points">{{ row.totalPoints }}</span>
-        </template>
-      </el-table-column>
-
-      <el-table-column prop="avgPoints" label="场均得分" width="110" align="center" sortable>
-        <template #default="{ row }">
-          <el-tag type="success">{{ row.avgPoints.toFixed(1) }}</el-tag>
         </template>
       </el-table-column>
 
@@ -70,7 +86,7 @@
 
       <el-table-column prop="careerImpact" label="生涯净影响/min" width="170" align="center" sortable :sort-method="store.compareCareerImpact">
         <template #header><el-tooltip :content="CAREER_IMPACT_DESCRIPTION" placement="top"><span tabindex="0">生涯净影响/min ⓘ</span></el-tooltip></template>
-        <template #default="{ row }"><CareerImpactCell :stats="store.careerOnOffByName.get(row.name)" :loading="store.careerLoading" :complete="store.careerComplete" @open="showPlayerHistory(row.name)" /></template>
+        <template #default="{ row }"><CareerImpactCell :stats="store.careerOnOffByName.get(row.name)" :loading="store.careerLoading" :complete="store.careerComplete" @open="historyDialog.open(row.name, true)" /></template>
       </el-table-column>
 
       <el-table-column prop="avgPlayTime" label="场均时长(分)" width="130" align="center" sortable>
@@ -120,23 +136,6 @@
           <el-tag v-if="row.streak > 0" type="success">{{ row.streak }}连胜</el-tag>
           <el-tag v-else-if="row.streak < 0" type="danger">{{ -row.streak }}连败</el-tag>
           <span v-else>-</span>
-        </template>
-      </el-table-column>
-
-      <el-table-column prop="powerRating" label="战力值" width="100" align="center" sortable>
-        <template #header>
-          <el-tooltip
-            effect="dark"
-            placement="top"
-            :content="`0-100。${RATING_CONFIG.powerCenter} 为参考强度刻度；技术统计基础为近期60%、全季40%。近期最多${RATING_CONFIG.formGames}次出场，样本不足时更多参考个人全季表现。`"
-          >
-            <span>战力值</span>
-          </el-tooltip>
-        </template>
-        <template #default="{ row }">
-          <el-tag :type="getPowerType(row.powerRating)" effect="dark">
-            {{ row.powerRating }}
-          </el-tag>
         </template>
       </el-table-column>
 
@@ -209,51 +208,8 @@
       </el-table-column>
     </el-table>
 
-    <!-- 球员历史数据对话框 -->
-    <el-dialog
-      v-model="showHistoryDialog"
-      :title="`${selectedPlayerName} - ${store.currentYear}年度比赛记录`"
-      :width="dialogWidth"
-      :close-on-click-modal="false"
-    >
-      <PlayerOnOffSummary
-        :stats="store.getCareerOnOff(selectedPlayerName)"
-        title="职业生涯 · 在场影响"
-        :scope="`已收录普通比赛（${store.careerStatus.years.join('、')} 年），已加载 ${store.careerStatus.loaded} / ${store.careerStatus.total} 场`"
-        :loading="store.careerLoading"
-        :load-error="store.careerStatus.error"
-        @retry="store.loadCareerData(true)"
-      />
-      <el-table :data="playerHistoryData" stripe border size="small" style="width: 100%">
-        <el-table-column prop="date" label="日期" width="120" align="center" />
-        <el-table-column prop="number" label="号码" width="70" align="center" />
-        <el-table-column prop="team" label="队伍" width="80" align="center">
-          <template #default="{ row }">
-            <el-tag :type="row.team === '红队' ? 'danger' : 'info'">{{ row.team }}</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="points" label="得分" width="80" align="center" sortable />
-        <el-table-column prop="plusMinus" label="正负值" width="100" align="center" sortable>
-          <template #default="{ row }">
-            <el-tag :type="getPlusMinusType(row.plusMinus)">
-              {{ row.plusMinus > 0 ? '+' : '' }}{{ row.plusMinus }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="playTime" label="时长(分)" width="100" align="center" sortable />
-        <el-table-column prop="fouls" label="犯规" width="80" align="center" sortable />
-        <el-table-column prop="result" label="结果" width="80" align="center">
-          <template #default="{ row }">
-            <el-tag v-if="row.result === '胜'" type="success">胜</el-tag>
-            <el-tag v-else-if="row.result === '负'" type="danger">负</el-tag>
-            <span v-else>-</span>
-          </template>
-        </el-table-column>
-      </el-table>
-      <template #footer>
-        <el-button @click="showHistoryDialog = false">关闭</el-button>
-      </template>
-    </el-dialog>
+    <AnnualPlayerCard v-if="cardPlayer" :player="cardPlayer" :year="store.currentYear" @close="cardPlayer = null" />
+    <PlayerHistoryDialog ref="historyDialog" />
   </div>
 </template>
 
@@ -262,16 +218,14 @@ import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingM
 import { MIN_ANNUAL_GAMES, gamesBehindDescription } from '../utils/annualStandings.js';
 import { ref, computed, onMounted } from 'vue';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
-import { Search, InfoFilled } from '@element-plus/icons-vue';
-import PlayerOnOffSummary from './PlayerOnOffSummary.vue';
+import AnnualPlayerCard from './AnnualPlayerCard.vue';
+import { Search, InfoFilled, Postcard } from '@element-plus/icons-vue';
+import PlayerHistoryDialog from './PlayerHistoryDialog.vue';
 import CareerImpactCell from './CareerImpactCell.vue';
 import CareerImpactRankings from './CareerImpactRankings.vue';
 import { CAREER_IMPACT_DESCRIPTION } from '../utils/playerOnOff.js';
 
-const props = defineProps({
-  isMobile: { type: Boolean, default: false },
-});
-
+const cardPlayer = ref(null);
 const SearchIcon = Search;
 const store = useAnnualStatsStore();
 
@@ -280,13 +234,9 @@ const statsView = ref('annual');
 onMounted(() => store.loadCareerData());
 const filteredCareerStats = computed(() => {
   const search = searchText.value.toLowerCase();
-  return store.careerOnOffRankings.filter(p => !search || p.name.toLowerCase().includes(search) || p.number.toLowerCase().includes(search));
+  return store.careerOnOffRankings.filter(p => !search || p.name.toLowerCase().includes(search) || String(p.number).toLowerCase().includes(search));
 });
-const showHistoryDialog = ref(false);
-const selectedPlayerName = ref('');
-const playerHistoryData = ref([]);
-
-const dialogWidth = computed(() => (props.isMobile ? '96%' : '90%'));
+const historyDialog = ref(null);
 
 // 场次太少（<3）的球员样本不足，不纳入年度统计展示
 const filteredStats = computed(() => {
@@ -294,16 +244,10 @@ const filteredStats = computed(() => {
   if (!searchText.value) return eligible;
   const search = searchText.value.toLowerCase();
   return eligible.filter(
-    (p) => p.name.toLowerCase().includes(search) || p.number.toLowerCase().includes(search)
+    (p) => p.name.toLowerCase().includes(search) || String(p.number).toLowerCase().includes(search)
   );
 });
 
-const showPlayerHistory = (playerName) => {
-  selectedPlayerName.value = playerName;
-  playerHistoryData.value = store.getPlayerHistory(playerName);
-  showHistoryDialog.value = true;
-  store.loadCareerData();
-};
 
 const getPlusMinusType = (value) => {
   const num = parseFloat(value);
@@ -311,7 +255,6 @@ const getPlusMinusType = (value) => {
   if (num < 0) return 'danger';
   return 'info';
 };
-
 
 // 化学反应：按姓名取该球员的 最夯/最拉 队友与对手（无则返回空对象）
 const EMPTY_CHEM = { bestTeammate: null, worstTeammate: null, bestOpponent: null, worstOpponent: null };

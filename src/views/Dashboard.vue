@@ -14,7 +14,6 @@ const ready = ref(false);
 const status = ref('数据库加载中…');
 provide('activeGameStore', gameStore);
 onMounted(async () => {
-  document.body.classList.add('courtside-page');
   try {
     await gameStore.initDB();
     await gameStore.loadData();
@@ -24,7 +23,7 @@ onMounted(async () => {
     status.value = '数据库加载失败，请刷新页面重试';
   }
 });
-onBeforeUnmount(() => { gameStore.pauseGame(); document.body.classList.remove('courtside-page'); });
+onBeforeUnmount(() => { gameStore.pauseGame(); });
 </script>
 <style scoped>
 .loading-desk { padding: 48px 20px; text-align: center; color: #637083; }

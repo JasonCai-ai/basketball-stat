@@ -5,10 +5,13 @@ import router from './router'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import './assets/main.css'
+import './assets/courtside.css'
+import './assets/courtPages.css'
 
 // 导入并注册所有Element Plus图标
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
+document.body.classList.add('courtside-page')
 const app = createApp(App)
 app.use(createPinia())
 app.use(router)

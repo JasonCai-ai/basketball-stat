@@ -13,7 +13,6 @@ import { useGameStore } from '../stores/gameStore';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { mountCourtsideDesk } from '../courtside/runtime.js';
 import markup from '../courtside/markup.html?raw';
-import '../assets/courtside.css';
 import ExportPanel from './ExportPanel.vue';
 import CompanyMatchSetup from './CompanyMatchSetup.vue';
 import PlayerOnOffSummary from './PlayerOnOffSummary.vue';

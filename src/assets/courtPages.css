@@ -1,0 +1,112 @@
+/* 公共页面与挂到 body 的比赛弹窗沿用记分台配色。 */
+body.courtside-page {
+  --el-color-primary:#b94e13;
+  --el-color-primary-light-3:#d76826;
+  --el-color-primary-light-5:#ed9f71;
+  --el-color-primary-light-7:#facaaa;
+  --el-color-primary-light-8:#ffddc6;
+  --el-color-primary-light-9:#fff2e7;
+  --el-color-primary-dark-2:#913b0e;
+  --el-color-success:#168262;
+  --el-color-danger:#cf3448;
+  --el-text-color-primary:#18202d;
+  --el-border-radius-base:8px;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.court-shell { min-height:100vh; }
+.court-nav { margin-left:auto; display:flex; align-items:center; gap:16px; color:var(--quiet); }
+.court-nav a,.court-nav button { display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-size:13px; color:inherit; margin:0; padding:0; background:none; min-height:32px; white-space:nowrap; }
+.court-nav :is(a,button):hover { color:var(--rust); }
+.courtside-page .el-dialog { border-radius:16px; padding:20px; }
+.courtside-page .el-dialog__title { font-size:17px; font-weight:650; }
+.courtside-page .el-dialog__header { padding-right:34px; }
+.courtside-page .el-dialog__headerbtn { margin:0; top:8px; right:6px; }
+.courtside-page .el-button,.courtside-page .el-input__inner { margin:0; }
+.courtside-page .el-button + .el-button { margin-left:6px; }
+.courtside-page .el-button-group .el-button + .el-button { margin-left:0; }
+.courtside-page .el-card { border:1px solid #e4e8ee; border-radius:13px; box-shadow:none; }
+.courtside-page .el-table {
+  --el-table-border-color:#e4e8ee;
+  --el-table-header-bg-color:#f5f7fa;
+  --el-table-header-text-color:#637083;
+  --el-table-text-color:#18202d;
+  --el-table-row-hover-bg-color:#fff8f2;
+  border-radius:8px;
+}
+.courtside-page .el-table table { margin:0; box-shadow:none; border-collapse:separate; border-spacing:0; }
+.courtside-page .el-table .el-table__cell { border-top:none; border-left:none; border-right:none; }
+.courtside-page .el-table th.el-table__cell { background:#f5f7fa; color:#637083; }
+.courtside-page .el-table th .cell { font-size:12px; white-space:nowrap; }
+.courtside-page .el-table .cell { padding:0 5px; }
+.courtside-page .el-table td.el-table__cell { padding:8px 0; font-size:14px; }
+.courtside-page .el-table .el-tag:not(.el-tag--dark) { background:none; border:0; font-weight:600; font-size:13px; padding:0; }
+.courtside-page .el-table .el-button.is-link { font-size:14px; font-weight:600; }
+.courtside-page .el-dialog .on-off-summary,.courtside-page .timeout-summary {
+  border:1px solid #e4e8ee; border-radius:12px; padding:14px; margin:0 0 14px; background:white;
+}
+.courtside-page :is(.on-off-summary,.timeout-summary) table { margin:0; box-shadow:none; }
+.courtside-page :is(.on-off-summary,.timeout-summary) :is(th,td) { border:0; border-bottom:1px solid #e4e8ee; }
+.courtside-page .on-off-summary .difference strong { background:#fff2e7; padding:3px 6px; color:#b94e13; border-radius:5px; }
+.history-page .el-tabs__header { padding:0 18px; margin:0; }
+.history-page .el-tabs__item { height:52px; color:var(--quiet); font-weight:500; }
+.history-page .el-tabs__item.is-active { color:var(--text); font-weight:700; }
+.history-page .el-tabs__active-bar { height:3px; background:var(--hot); }
+.history-page .el-tabs__nav-wrap::after { height:1px; background:var(--line); }
+.history-page .el-tabs__content { overflow:visible; }
+.history-page .combination-rankings,.history-page .player-annual-stats { padding:16px; border:0; }
+.history-page .career-rankings { border:0; padding:0; }
+.history-page .el-button-group .el-button { min-height:32px; }
+.history-page .el-button-group .el-button--primary { background:var(--warm); border-color:#f0a270; color:var(--rust); }
+.history-page .player-annual-stats .el-tag--dark { color:var(--rust); background:var(--warm); border:0; min-width:36px; }
+.history-page .combo-name { color:var(--text); }
+.history-page .combo-name:hover { color:var(--rust); }
+.match-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr)); gap:14px; padding:16px; min-height:140px; }
+.game-tile { display:flex; flex-direction:column; justify-content:space-between; gap:7px; min-width:0; background:white; margin:0; padding:14px 16px; border-radius:12px; border:1px solid var(--line); color:var(--text); font:inherit; transition:border-color .16s,box-shadow .16s; }
+.game-tile:hover,.game-tile:focus-visible { opacity:1; border-color:var(--hot); box-shadow:0 3px 12px #b94e1310; }
+.game-date,.game-foot { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.game-date { font-weight:650; }
+.game-date span,.game-foot { color:var(--quiet); font-size:12px; font-weight:400; }
+.game-foot { border-top:1px solid var(--line); padding-top:10px; }
+.game-foot span:last-child { display:flex; align-items:center; gap:4px; color:var(--rust); }
+.history-page .match-dialog { background:var(--bg); }
+.history-page .match-team-stats,.history-page .score-difference-chart { padding:14px; background:white; margin:14px 0; border-radius:12px; border:1px solid var(--line); box-shadow:none; }
+.history-page .team-title { margin:0 0 12px; color:var(--text); border-radius:2px; }
+.history-page .red-title { border-color:var(--r); }
+.history-page .black-title { border-color:var(--b); }
+.history-page .highlight-points { color:var(--text); }
+.history-page .chart-header h3 { color:var(--text); font-size:16px; }
+@media(max-width:620px) {
+  .court-shell .deck { padding:8px; }
+  .court-shell .bar { padding:9px 10px; gap:6px; }
+  .court-shell .brand { font-size:16px; gap:5px; }
+  .court-nav { gap:10px; }
+  .court-nav a,.court-nav button { font-size:12px; }
+  .history-page .el-tabs__header { padding:0 8px; }
+  .history-page .el-tabs__nav { width:100%; justify-content:space-around; }
+  .history-page .el-tabs__item { font-size:13px; padding:0 5px; height:44px; }
+  .history-page .player-annual-stats,.history-page .combination-rankings { padding:10px 5px; }
+  .history-page .toolbar,.history-page .controls { padding:0 4px; gap:8px; }
+  .history-page .toolbar .el-input,.history-page .controls .search { width:100% !important; }
+  .match-grid { padding:9px; gap:9px; }
+  .game-tile { padding:10px 12px; gap:3px; }
+  .courtside-page .el-dialog { padding:12px; }
+  .courtside-page .el-dialog__headerbtn { top:1px; right:1px; }
+  .history-page .match-team-stats,.history-page .score-difference-chart,.courtside-page .el-dialog .on-off-summary { padding:10px 6px; }
+}
+.court-shell .player { display:inline-flex; align-items:center; white-space:nowrap; margin:0; padding:0; background:none; color:inherit; }
+.court-shell .player-actions { display: flex; align-items: center; justify-content: space-between; }
+.court-shell .open-card { display: grid; place-items: center; width: 30px; height: 36px; padding: 0; margin: 0; color: var(--rust); font-size: 18px; background: transparent; }
+.court-shell .open-card:hover { background: var(--warm); }
+.court-shell .player { gap: 4px; font-weight: 650; min-height: 36px; }
+.court-shell .player span { background: var(--soft); color: var(--quiet); font: 600 12px/28px Arial; width: 28px; border-radius: 50%; }
+@media(max-width:620px) {
+  .courtside-page .timeout-summary { padding:10px 6px; }
+  .courtside-page .timeout-summary table { min-width:0; font-size:12px; }
+  .courtside-page .timeout-summary :is(th,td) { padding:7px 2px; }
+  .courtside-page .on-off-summary table { min-width:0; table-layout:fixed; }
+  .courtside-page .on-off-summary :is(th,td) { padding:6px 1px; white-space:normal; font-size:11px; overflow-wrap:anywhere; }
+  .courtside-page .on-off-summary thead th { text-wrap:balance; }
+  .courtside-page .on-off-summary :is(th,td):nth-child(-n+2) { width:17%; }
+  .courtside-page .on-off-summary td small { font-size:10px; }
+}

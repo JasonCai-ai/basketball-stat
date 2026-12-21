@@ -260,8 +260,8 @@ function updateChart() {
       { type: 'category', gridIndex: 1, data: ['换人', '暂停'], axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6b7280', fontSize: 11 }, splitLine: { show: false }, axisPointer: { show: false } }
     ],
     series: [
-      scoreSeries('红队', 'home', '#ef4444', '239,68,68'),
-      scoreSeries('黑队', 'away', '#3b82f6', '59,130,246'),
+      scoreSeries('红队', 'home', '#cf3448', '207,52,72'),
+      scoreSeries('黑队', 'away', '#273449', '39,52,73'),
       markerSeries('暂停', timeline.value.pauses, 'triangle', '#f59e0b'),
       markerSeries('换人', timeline.value.substitutions, 'circle', '#16a34a')
     ]
@@ -318,16 +318,16 @@ onBeforeUnmount(() => {
 .focus-time { position: absolute; top: 66px; bottom: 65px; border-left: 1px dashed #64748b; }
 .focus-gap { position: absolute; border-left: 2px solid #475569; }
 .focus-dot { position: absolute; width: 9px; height: 9px; border: 2px solid white; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgb(0 0 0 / 15%); }
-.home-color { background: #ef4444; }
-.away-color { background: #3b82f6; }
-.home-text { color: #dc2626; }
-.away-text { color: #2563eb; }
+.home-color { background: #cf3448; }
+.away-color { background: #273449; }
+.home-text { color: #cf3448; }
+.away-text { color: #273449; }
 .event-details { min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; color: #334155; }
 .detail-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 27px; }
 .detail-toolbar h4 { margin: 0; font-size: 15px; color: #1e293b; }
 .detail-actions { display: flex; gap: 6px; align-items: center; }
 .lock-button, .clear-button { cursor: pointer; border: 1px solid #cbd5e1; border-radius: 5px; background: white; color: #475569; font: inherit; font-size: 12px; padding: 4px 6px; }
-.lock-button.locked { color: #1d4ed8; border-color: #93c5fd; background: #eff6ff; }
+.lock-button.locked { color: #b94e13; border-color: #ffab74; background: #fff2e7; }
 .clear-button { font-size: 18px; line-height: 17px; }
 .detail-time { margin: 6px 0 12px; color: #64748b; font-size: 12px; line-height: 1.6; }
 .selection-state { margin-left: 8px; font-size: 11px; color: #475569; }
@@ -339,7 +339,7 @@ onBeforeUnmount(() => {
 .detail-gap { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-radius: 6px; padding: 8px 10px; margin-top: 12px; font-size: 12px; }
 .detail-gap strong { white-space: nowrap; font-size: 15px; }
 .home-gap { color: #b91c1c; background: #fef2f2; }
-.away-gap { color: #1d4ed8; background: #eff6ff; }
+.away-gap { color: #273449; background: #eef1f6; }
 .tied-gap { color: #475569; background: #e2e8f0; }
 .selection-help { margin: 10px 0 0; color: #64748b; font-size: 12px; line-height: 1.6; }
 .detail-tabs { display: flex; gap: 4px; margin-top: 10px; padding: 3px; border-radius: 6px; background: #e2e8f0; }

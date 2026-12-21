@@ -1,46 +1,52 @@
 <template>
-  <main class="company-history">
-    <header>
-      <h1>公司赛 · 历史比分</h1>
-      <div class="actions">
-        <el-button @click="router.push('/company')">返回实时统计</el-button>
-        <el-select v-model="year" aria-label="年份" @change="load" style="width: 115px">
-          <el-option v-for="item in years" :key="item" :label="`${item}年`" :value="item" />
-        </el-select>
-        <el-button :loading="loading" @click="load">刷新</el-button>
-      </div>
+  <div class="court-shell history-page">
+    <header class="bar">
+      <CourtBrand company />
+      <nav class="court-nav">
+        <router-link to="/match-history">日常赛</router-link>
+        <button :disabled="loading" @click="load"><el-icon><Refresh /></el-icon>刷新</button>
+      </nav>
     </header>
-    <p>公司赛记录单独保存。标记“本机归档”的记录仅保存在当前浏览器；“已发布”记录可在其他设备查看。</p>
-    <el-alert v-if="errorMessage" :title="errorMessage" type="warning" :closable="false" />
-    <div v-loading="loading" class="matches">
-      <el-empty v-if="!loading && !matches.length" description="暂无公司赛记录，比赛结束后点击“结束并归档”" />
-      <el-card v-for="match in matches" :key="match.id" shadow="hover">
-        <div class="match-meta">{{ match.date }} <el-tag v-if="match.stage" size="small" :type="match.stage === '半决赛' ? 'warning' : 'primary'">{{ match.stage }}</el-tag> <el-tag v-if="match.isTest" size="small" type="warning" effect="dark">测试赛</el-tag> <el-tag size="small" :type="match.source === '已发布' ? 'success' : 'info'">{{ match.source }}</el-tag></div>
-        <button class="scoreline" @click="selected = match">
-          <span>{{ match.home }}</span><strong>{{ match.homeScore }} : {{ match.awayScore }}</strong><span>{{ match.away }}</span>
-        </button>
-        <div class="actions"><el-button size="small" @click="selected = match">球员数据</el-button><el-button size="small" @click="downloadCompanyMatch(match.data)">导出 JSON</el-button></div>
-      </el-card>
-    </div>
-    <el-dialog :model-value="!!selected" :title="selected ? `${selected.home} VS ${selected.away}${selected.isTest ? '（测试赛）' : ''}` : ''" width="94%" top="4vh" @close="selected = null">
+    <main class="deck">
+      <SeasonBoard v-model="year" title="公司赛历史" :years="years" :loading="loading"
+        :games="matches.length" :players="playerCount" @update:model-value="load" />
+      <section class="panel">
+        <p class="archive-note">本机归档仅在当前浏览器可见，已发布的比赛可在其他设备查看。</p>
+        <el-alert v-if="errorMessage" :title="errorMessage" type="warning" :closable="false" />
+        <div v-loading="loading" class="match-grid">
+          <el-empty v-if="!loading && !matches.length" description="暂无公司赛记录，比赛结束后点击“结束并归档”" />
+          <article v-for="match in matches" :key="match.matchId" class="game-tile">
+            <div class="match-meta">{{ match.date }} <el-tag v-if="match.stage" size="small" :type="match.stage === '半决赛' ? 'warning' : 'primary'">{{ match.stage }}</el-tag> <el-tag v-if="match.isTest" size="small" type="warning" effect="dark">测试赛</el-tag> <el-tag size="small" :type="match.source === '已发布' ? 'success' : 'info'">{{ match.source }}</el-tag></div>
+            <button class="scoreline" @click="selected = match">
+              <MatchScore :home="match.home" :away="match.away" :home-score="match.homeScore" :away-score="match.awayScore" />
+            </button>
+            <div class="game-foot"><el-button size="small" @click="selected = match">球员数据</el-button><el-button size="small" @click="downloadCompanyMatch(match.data)">导出 JSON</el-button></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <el-dialog class="match-dialog" :model-value="!!selected" :title="selected ? `${selected.home} VS ${selected.away}${selected.isTest ? '（测试赛）' : ''}` : ''" width="min(96%, 1180px)" top="4vh" @close="selected = null">
       <template v-if="selected">
         <el-alert v-if="selected.isTest" title="测试赛：仅用于功能验证，非正式比赛成绩。" type="warning" :closable="false" show-icon />
         <div v-if="selected.stage" class="detail-stage"><el-tag :type="selected.stage === '半决赛' ? 'warning' : 'primary'">{{ selected.stage }}</el-tag></div>
-        <h2 class="detail-score">{{ selected.homeScore }} : {{ selected.awayScore }}</h2>
+        <MatchScore detail :home="selected.home" :away="selected.away" :home-score="selected.homeScore" :away-score="selected.awayScore" />
         <el-alert v-if="selected.data.game[0].timingCorrections?.length" title="上场时间已扣除中场休息（第二节末次得分至第三节切换）。" type="info" :closable="false" />
         <MatchTeamStats v-for="(side, index) in ['红队', '黑队']" :key="side" :title="index === 0 ? selected.home : selected.away" :title-class="index === 0 ? 'red-title' : 'black-title'" :players="playersFor(side)" show-number show-exact-time :show-performance="false" />
         <TimeoutSummary :details="selected.data.details" :team-names="selected.data.game[0].teamNames" hide-unrecorded />
         <ScoreDifferenceChart :game-data="selected.data" title="比分走势" />
       </template>
     </el-dialog>
-  </main>
+  </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useCompanyGameStore } from '../stores/gameStore';
 import { companyDataUrl, matchSummary, downloadCompanyMatch } from '../utils/companyMatches';
+import CourtBrand from '../components/CourtBrand.vue';
+import MatchScore from '../components/MatchScore.vue';
+import SeasonBoard from '../components/SeasonBoard.vue';
 import MatchTeamStats from '../components/MatchTeamStats.vue';
 import ScoreDifferenceChart from '../components/ScoreDifferenceChart.vue';
 import TimeoutSummary from '../components/TimeoutSummary.vue';
@@ -50,6 +56,8 @@ const currentYear = new Date().getFullYear();
 const year = ref(currentYear);
 const years = Array.from({ length: Math.max(1, currentYear - 2026 + 1) }, (_, i) => currentYear - i);
 const matches = ref([]);
+const playerCount = computed(() => new Set(matches.value.flatMap(m => m.players
+  .filter(p => p.totalTime || p.currentTime).map(p => p.name))).size);
 const loading = ref(false);
 const errorMessage = ref('');
 const selected = ref(null);
@@ -113,17 +121,8 @@ onMounted(load);
 </script>
 
 <style scoped>
-.company-history { max-width: 1100px; margin: auto; padding: 24px; }
-header, .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-header { justify-content: space-between; }
-h1 { font-size: 24px; }
-p, .match-meta { color: #606266; line-height: 1.7; }
-.matches { display: grid; gap: 16px; margin-top: 20px; min-height: 150px; }
-.scoreline { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 24px 0; background: transparent; border: 0; cursor: pointer; font: inherit; color: #303133; }
-.scoreline span { flex: 1; text-align: center; overflow-wrap: anywhere; }
-.scoreline strong { font-size: 30px; white-space: nowrap; }
-.detail-score { display: block; text-align: center; }
-.detail-score::before { content: none; }
-.detail-stage { text-align: center; margin: 8px 0; }
-@media (max-width: 600px) { .company-history { padding: 12px; } .scoreline { gap: 8px; } .scoreline strong { font-size: 24px; } }
+.archive-note { margin:0; padding:14px 16px; color:var(--quiet); font-size:13px; border-bottom:1px solid var(--line); }
+.match-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; }
+.scoreline { width:100%; background:transparent; margin:0; padding:0; color:inherit; }
+.detail-stage { text-align:center; margin:8px 0; }
 </style>

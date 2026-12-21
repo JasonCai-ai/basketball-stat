@@ -1,5 +1,5 @@
 
-.annual-stats-page,#courtside-dec{
+.court-shell,#courtside-dec{
  --bg:#f3f5f8;--paper:#fff;--text:#18202d;
  --quiet:#637083;--line:#e4e8ee;--soft:#f5f7fa;
  --rust:#b94e13;--warm:#fff2e7;--hot:#ff8b43;--row:53px;
@@ -8,7 +8,7 @@
  font-variant-numeric:tabular-nums;position:relative;isolation:isolate;
  color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden
 }
-.annual-stats-page *,#courtside-dec *{box-sizing:border-box}
+.court-shell *,#courtside-dec *{box-sizing:border-box}
 #courtside-dec [hidden]{display:none!important}
 #courtside-dec :is(header,section,nav){margin:0}
 #courtside-dec button{color:inherit;font:inherit;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid transparent;padding:7px 9px;border-radius:8px;white-space:nowrap;cursor:pointer;transition:background .12s,transform .12s}
@@ -16,22 +16,22 @@
 #courtside-dec button:active:not(:disabled){transform:scale(.96)}
 #courtside-dec button:disabled{opacity:.4;cursor:default}
 #courtside-dec svg[data-lucide]{width:16px;height:16px;stroke-width:1.8;flex:none}
-.annual-stats-page .bar,.annual-stats-page .brand,#courtside-dec .bar,#courtside-dec .brand,#courtside-dec nav,#courtside-dec .last-action,#courtside-dec .team-head,#courtside-dec .person,#courtside-dec .views,#courtside-dec .dhead,#courtside-dec .flex{display:flex;align-items:center}
-.annual-stats-page .bar,#courtside-dec .bar{background:var(--paper);padding:12px 20px;gap:15px;border-bottom:1px solid var(--line)}
-.annual-stats-page .brand,#courtside-dec .brand{font-weight:750;letter-spacing:-.5px;font-size:18px;gap:9px}
+.court-shell .bar,.court-shell .brand,#courtside-dec .bar,#courtside-dec .brand,#courtside-dec nav,#courtside-dec .last-action,#courtside-dec .team-head,#courtside-dec .person,#courtside-dec .views,#courtside-dec .dhead,#courtside-dec .flex{display:flex;align-items:center}
+.court-shell .bar,#courtside-dec .bar{background:var(--paper);padding:12px 20px;gap:15px;border-bottom:1px solid var(--line)}
+.court-shell .brand,#courtside-dec .brand{font-weight:750;letter-spacing:-.5px;font-size:18px;gap:9px}
 #courtside-dec .league{border-left:1px solid var(--line);padding-left:15px;color:var(--quiet);font-size:13px}
 #courtside-dec nav{margin-left:auto;gap:6px;font-size:13px;color:var(--quiet)}
-.annual-stats-page .deck,#courtside-dec .deck{padding:16px;max-width:1510px;margin:auto}
-.annual-stats-page .board,#courtside-dec .board{
+.court-shell .deck,#courtside-dec .deck{padding:16px;max-width:1510px;margin:auto}
+.court-shell .board,#courtside-dec .board{
  background:radial-gradient(ellipse 44% 160% at 0% 0%,#652838 0%,transparent 84%),radial-gradient(ellipse 48% 160% at 100% 100%,#36465e,transparent 83%),#131a26;
  border-radius:15px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 22% 1fr;align-items:center;
  padding:20px 0;color:#f7faff;isolation:isolate
 }
-.annual-stats-page .paint,#courtside-dec .paint{position:absolute;width:25%;height:185%;top:-42.5%;border:1.5px solid #ffffff1c;border-radius:0 100% 100% 0;z-index:-1;pointer-events:none}
-.annual-stats-page .paint.left,#courtside-dec .paint.left{left:-8%}
-.annual-stats-page .paint.right,#courtside-dec .paint.right{right:-8%;transform:rotate(180deg)}
-.annual-stats-page .paint:before,.annual-stats-page .paint:after,#courtside-dec .paint:before,#courtside-dec .paint:after{position:absolute;content:"";border:1.5px solid #ffffff19;top:50%;transform:translateY(-50%);width:78%;height:35%;left:-19%}
-.annual-stats-page .paint:after,#courtside-dec .paint:after{border-radius:50%;width:auto;aspect-ratio:1;left:59%;transform:translate(-50%,-50%)}
+.court-shell .paint,#courtside-dec .paint{position:absolute;width:25%;height:185%;top:-42.5%;border:1.5px solid #ffffff1c;border-radius:0 100% 100% 0;z-index:-1;pointer-events:none}
+.court-shell .paint.left,#courtside-dec .paint.left{left:-8%}
+.court-shell .paint.right,#courtside-dec .paint.right{right:-8%;transform:rotate(180deg)}
+.court-shell .paint:before,.court-shell .paint:after,#courtside-dec .paint:before,#courtside-dec .paint:after{position:absolute;content:"";border:1.5px solid #ffffff19;top:50%;transform:translateY(-50%);width:78%;height:35%;left:-19%}
+.court-shell .paint:after,#courtside-dec .paint:after{border-radius:50%;width:auto;aspect-ratio:1;left:59%;transform:translate(-50%,-50%)}
 #courtside-dec .side{display:flex;align-items:center;gap:clamp(12px,3.1vw,52px);justify-content:flex-end}
 #courtside-dec .side.black{flex-direction:row-reverse}
 #courtside-dec .identity{display:flex;align-items:center;flex-direction:column;gap:5px}
@@ -56,7 +56,7 @@
 #courtside-dec #court-last{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px}
 #courtside-dec #court-last strong{color:var(--text);font-weight:550}
 #courtside-dec .squads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.annual-stats-page .panel,#courtside-dec .panel{background:var(--paper);border-radius:13px;border:1px solid var(--line);overflow:hidden;min-width:0}
+.court-shell .panel,#courtside-dec .panel{background:var(--paper);border-radius:13px;border:1px solid var(--line);overflow:hidden;min-width:0}
 #courtside-dec .red{--team:var(--r);--tag:#ffebed}
 #courtside-dec .black{--team:var(--b);--tag:#e9eef5}
 #courtside-dec .team-head{padding:12px 14px;gap:7px}

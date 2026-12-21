@@ -19,13 +19,13 @@
     <p class="summary">{{ scope === 'year' ? `${store.currentYear}年` : `已收录 ${store.careerStatus.years.join('、')} 年` }} · {{ result.gameCount }} 场有效比赛 · 符合最低场次 {{ ranked.length }} 组 · 搜索匹配 {{ filtered.length }} 组<span v-if="result.skippedGames"> · {{ result.skippedGames }} 场记录不可用</span></p>
     <p v-if="scope === 'career' && store.careerStatus.error" class="warning">{{ store.careerStatus.error }}，当前为已加载记录的临时结果。<el-button link type="primary" @click="store.loadCareerData(true)">重试</el-button></p>
     <el-table :data="pageRows" v-loading="loading" stripe border size="small" style="width: 100%" :empty-text="loading ? '正在加载比赛…' : '没有符合条件的组合，可减少最低场次或调整搜索条件'">
-      <el-table-column label="名次" width="65" align="center" fixed><template #default="{ row }">{{ incomplete ? '—' : row.rank }}</template></el-table-column>
-      <el-table-column label="组合" min-width="240">
+      <el-table-column label="名次" :width="isMobile ? 46 : 65" align="center" fixed><template #default="{ row }">{{ incomplete ? '—' : row.rank }}</template></el-table-column>
+      <el-table-column label="组合" :min-width="isMobile ? 148 : 240">
         <template #default="{ row }"><el-button link type="primary" class="combo-name" @click="selectedKey = row.key; showMatches = true">{{ row.members.join(' ＋ ') }}</el-button></template>
       </el-table-column>
+      <el-table-column label="胜率" width="75" align="center"><template #default="{ row }"><strong :class="{ undefeated: row.wins === row.games }">{{ row.winRate.toFixed(1) }}%</strong></template></el-table-column>
       <el-table-column prop="games" label="同队场次" width="95" align="center" />
       <el-table-column label="战绩" width="120" align="center"><template #default="{ row }">{{ row.wins }}胜{{ row.losses }}负<span v-if="row.draws">{{ row.draws }}平</span></template></el-table-column>
-      <el-table-column label="胜率" width="95" align="center"><template #default="{ row }"><strong :class="{ undefeated: row.wins === row.games }">{{ row.winRate.toFixed(1) }}%</strong></template></el-table-column>
       <el-table-column label="场均分差" width="110" align="center"><template #default="{ row }">{{ signed(row.avgMargin) }}</template></el-table-column>
       <el-table-column prop="lastDate" label="最近同队" width="120" align="center" />
     </el-table>
