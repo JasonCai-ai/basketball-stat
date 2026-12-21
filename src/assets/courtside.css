@@ -406,3 +406,21 @@ body.courtside-page:has(#court-overlay:not([hidden])){overflow:hidden}
  #courtside-dec .player-clock .person{padding:0;max-width:100%;min-height:26px}
  #courtside-dec .player-clock .min{padding-left:4px;line-height:17px}
 }
+
+/* 宽屏并排展示两种时长，窄屏在球员名下分行展示。 */
+#courtside-dec .lineup .min,#courtside-dec .lineup .min-head{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#courtside-dec .stint-time{color:var(--rust)}
+@media(min-width:1150px){
+ #courtside-dec .lineup{grid-template-columns:minmax(80px,1fr) 108px 40px minmax(140px,1.55fr) minmax(80px,.76fr) 44px;gap:6px}
+}
+@media(min-width:436px) and (max-width:705px),(min-width:830px) and (max-width:1149px){
+ #courtside-dec .lineup .min,#courtside-dec .lineup .min-head{grid-template-columns:1fr;gap:1px}
+}
+@media(max-width:435px),(min-width:706px) and (max-width:829px){
+ #courtside-dec .lineup .min-head{display:none}
+ #courtside-dec .player-label::after{content:''}
+ #courtside-dec .lineup .player-clock .min{grid-template-columns:1fr;gap:0;padding:0;font-size:11px;line-height:14px}
+ #courtside-dec .total-time:before{content:'总 '}
+ #courtside-dec .stint-time:before{content:'连续 '}
+ #courtside-dec .player-clock{padding-block:3px}
+}

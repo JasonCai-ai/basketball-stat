@@ -21,14 +21,4 @@ export function matchSummary(record) {
   };
 }
 
-export function downloadCompanyMatch(data) {
-  const game = data.game[0];
-  const date = new Date(game.gameStartTime || Date.now()).toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `company_basketball_${date}_${game.matchId}.json`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+export { downloadMatchJson as downloadCompanyMatch } from './downloadMatchJson.js';

@@ -174,3 +174,33 @@ test('新界面名单校验先于写入，保留已有出场数据，只增补�
   await assert.rejects(store.applyCourtRoster([[['3', '丙']], [['2', '乙']]]), /已出场/);
   assert.equal(JSON.stringify(store.players), before);
 });
+
+test('连续上场跨节、暂停停计、换下归零，累计犯规和总时长保留', async () => {
+  setActivePinia(createPinia());
+  const store = useDailyGameStore();
+  store.players = [{ ...roster('红队', 1)[0], totalTime: 0, isPlaying: true }];
+  const original = Date.now;
+  let now = 1800000000000;
+  Date.now = () => now;
+  const check = (total, stint, periodPf) => {
+    const p = buildCourtsideModel(store.snapshot()).stats[0][0];
+    assert.deepEqual([p.total, p.stint, p.pf, p.periodPf], [total, stint, 1, periodPf]);
+  };
+  try {
+    await store.startGame();
+    now += 30000;
+    await store.addFoul(store.players[0]);
+    check(30, 30, 1);
+    await store.selectPeriod(2);
+    now += 10000;
+    await store.pauseGame();
+    now += 50000;
+    check(40, 40, 0);
+    await store.togglePlayer(store.players[0]);
+    check(40, 0, 0);
+    await store.togglePlayer(store.players[0]);
+    await store.startGame();
+    now += 7000;
+    check(47, 7, 0);
+  } finally { await store.pauseGame(); Date.now = original; }
+});

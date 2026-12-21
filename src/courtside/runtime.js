@@ -1,3 +1,4 @@
+import { downloadMatchJson } from '../utils/downloadMatchJson.js';
 import { posterHeader, portraitKey, loadPortrait, readPicture, squarePortrait } from './poster.js';
 import { buildCourtsideModel } from '../utils/courtsideModel.js';
 // Layout, rendering and poster artwork adapted from the supplied designs/篮球记分台(2).html.
@@ -89,16 +90,15 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    return '<div class="identity"><div class="team-label">'+jersey(t)+safe(teams[t])+'</div><div class="period-pts">本节 <b>'+a.pts+'</b> 分</div><div class="counts" title="本节统计">'+teamFouls(t)+btn('timeouts',t,'暂停 <b>'+a.timeouts+'</b>','','title="本节暂停记录"')+'</div></div><div class="score">'+snapshot.score[t]+'</div>';
  }
  function row(t,i){
-   const p=snapshot.stats[t][i],id=t+'-'+i,who=teams[t]+player(t,i);
-   const s={...p,pf:p.periodPf};
+   const s=snapshot.stats[t][i],id=t+'-'+i,who=teams[t]+player(t,i);
    const action=btn('lessScore',id,'−1','minus','title="扣减本节最近一次得分" aria-label="'+who+' 减一分" '+(s.periodPts>0?'':'disabled'))+
      (s.on?[1,2,3].map(n=>btn('score',id+'-'+n,'+'+n,'','aria-label="'+who+' 加 '+n+' 分"')).join(''):
       s.limited?'<span class="small negative" style="grid-column:2/-1">已达时限</span>':btn('subin',id,'上场','outline','style="grid-column:2/-1"'));
    const fouls='<div class="counter'+(s.pf>=4?' warn':'')+'">'+
-     btn('lessFoul',id,'−','minus','title="减一次犯规" aria-label="'+who+' 减一次犯规" '+(s.pf?'':'disabled'))+
+     btn('lessFoul',id,'−','minus','title="减本节一次犯规" aria-label="'+who+' 减一次犯规" '+(s.periodPf>0?'':'disabled'))+
      btn('player',id+'-2',s.pf,'value','title="犯规明细" aria-label="'+who+' 犯规 '+s.pf+' 次"')+
      btn('foul',id,'+','','title="加一次犯规" aria-label="'+who+' 加一次犯规"')+'</div>';
-   return '<div class="lineup"><div class="player-clock">'+btn('player',id+'-1','<span class="num">'+safe(roster[t][i][0])+'</span><span class="pn">'+safe(roster[t]?.[i]?.[1] || '已移除球员')+'</span>','person','data-tooltip="'+who+' · 查看在场影响"')+'<span class="min" data-time="'+id+'">'+fmt(s.total)+'</span></div>'+btn('player',id+'-0',s.pts,'pts','title="得分明细" aria-label="'+who+' 得分明细 '+s.pts+' 分"')+'<div class="actions">'+action+'</div>'+fouls+btn('player',id+'-1',signed(s.pm),'pm '+(s.pm>0?'positive':s.pm<0?'negative':''),'title="在场影响" aria-label="'+who+' 在场影响"')+'</div>';
+   return '<div class="lineup"><div class="player-clock">'+btn('player',id+'-1','<span class="num">'+safe(roster[t][i][0])+'</span><span class="pn">'+safe(roster[t]?.[i]?.[1] || '已移除球员')+'</span>','person','data-tooltip="'+who+' · 查看在场影响"')+'<span class="min" data-time="'+id+'"><span class="total-time">'+fmt(s.total)+'</span><span class="stint-time">'+(s.on?fmt(s.stint):'—')+'</span></span></div>'+btn('player',id+'-0',s.pts,'pts','title="得分明细" aria-label="'+who+' 得分明细 '+s.pts+' 分"')+'<div class="actions">'+action+'</div>'+fouls+btn('player',id+'-1',signed(s.pm),'pm '+(s.pm>0?'positive':s.pm<0?'negative':''),'title="在场影响" aria-label="'+who+' 在场影响"')+'</div>';
  }
  function lineup(t){
    const on=[],off=[],timeouts=snapshot.quarters[q][t].timeouts;
@@ -109,7 +109,7 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    return '<div class="team-head"><strong>'+safe(teams[t])+'</strong><div class="team-meta"><small>在场 '+on.length+'/5</small>'+teamFouls(t)+'</div>'+counter+
      (ended?'':btn('swap',t,'换人'+icon(expanded[t]?'chevron-up':'chevron-down'),'','aria-expanded="'+expanded[t]+'"'))+'</div>'+
      '<div class="rotation-area'+(Math.ceil(off.length/6)<Math.ceil(off.length/5)?' dense':'')+'">'+quickChange(t,on,off)+'</div><div class="court-list">'+
-     '<div class="lineup head"><span class="player-label">球员</span><span class="min-head">总时长</span><span>总得分</span><span>记分</span><span>本节犯规</span><span class="pm">全场 ±</span></div>'+
+     '<div class="lineup head"><span class="player-label">球员</span><span class="min-head"><span>总时长</span><span>连续</span></span><span>总得分</span><span>记分</span><span>累计犯规</span><span class="pm">全场 ±</span></div>'+
      on.map(i=>row(t,i)).join('')+'</div><div class="bench-list"><div class="bench">'+btn('bench',t,'替补数据 · '+off.length+'<span class="bench-names">'+off.map(i=>player(t,i)).join('　')+'</span>'+icon(benches[t]?'chevron-up':'chevron-down'),'','aria-expanded="'+benches[t]+'"')+'</div>'+(benches[t]?off.map(i=>row(t,i)).join(''):'')+'</div>';
  }
   function drawTimes(){
@@ -118,7 +118,9 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
     $$('[data-period-clock]').forEach(el=>{const n=Number(el.dataset.periodClock);el.textContent=fmt(n<0?snapshot.duration:snapshot.times[n])});
     $$('[data-time]').forEach(el=>{
       const [t,i]=el.dataset.time.split('-').map(Number),s=snapshot.stats[t]?.[i]; if(!s)return;
-      el.textContent=fmt(s.total);el.classList.toggle('over',s.warning);
+      el.querySelector('.total-time').textContent=fmt(s.total);
+      el.querySelector('.stint-time').textContent=s.on?fmt(s.stint):'—';
+      el.classList.toggle('over',s.warning);
       el.closest('.lineup')?.classList.toggle('time-warning',s.warning);
     });
   }
@@ -249,9 +251,9 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
  }
  function viewPlayer(t,i,mode=0){
    const p=snapshot.stats[t][i],id=t+'-'+i;
-   const list=snapshot.points.filter(({event, q:period}) =>
+   const list=snapshot.points.filter(({event}) =>
      event && event.t===t && event.i===i &&
-     (event.type==='score' || (event.type==='foul' && period===q))
+     (event.type==='score' || event.type==='foul')
    ).reverse();
    const rows=list.filter(a=>a.event.type===(mode===2?'foul':'score')).map(point=>{
      const {n,index,type}=point.event;
@@ -262,9 +264,9 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    }).join('');
    const stats=[['全场得分',p.pts],['全场犯规',p.pf],['正负值',signed(p.pm)],['累计上场',fmt(p.total)]];
    const tiles='<div class="tiles small">'+stats.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')+'</div>';
-   const tabs='<div class="mini">'+['全场得分明细','在场影响','本节犯规'].map((a,j)=>btn('player',id+'-'+j,a,mode===j?'active':'')).join('')+'</div>';
+   const tabs='<div class="mini">'+['全场得分明细','在场影响','累计犯规'].map((a,j)=>btn('player',id+'-'+j,a,mode===j?'active':'')).join('')+'</div>';
    const counts=['罚球','两分球','三分球'].map((a,j)=>a+' '+list.filter(v=>v.event.type==='score'&&v.event.n===j+1).length+' 次').join('　');
-   const body=mode===1?impact(p,t):'<p class="muted">'+(mode===0?counts:('本节犯规 '+p.periodPf)+' 次')+'</p><div class="events">'+(rows||'暂无记录')+'</div>';
+   const body=mode===1?impact(p,t):'<p class="muted">'+(mode===0?counts:('全场犯规 '+p.pf)+' 次')+'</p><div class="events">'+(rows||'暂无记录')+'</div>';
    const profile=btn('career',id,'职业生涯在场影响','outline')+'<div class="card-top">'+face(t,roster[t][i])+'<strong>'+safe(teams[t])+' #'+safe(roster[t][i][0])+'</strong>'+btn('poster',id,'个人战报 ›','to-card')+'</div>';
    openPanel(roster[t][i][1]+' · 球员数据',profile+tiles+'<div class="small">'+(p.on?'在场 · 本次上场 '+fmt(p.stint):'已下场或尚未出场')+'　·　第 '+(q+1)+' 节上场 '+fmt(p.periodTime)+' · 得分 '+p.periodPts+' · 犯规 '+p.periodPf+'</div>'+tabs+body);
  }
@@ -457,33 +459,8 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    if(uri)readPicture(uri).then(render,()=>{warning='头像读取失败，请重新上传。';render(null)});
    else render(null);
  }
- function csv(){
-   const data=compute(),scored=plays().filter(e=>e.type==='score');
-   const rows=[['球队','球衣号码','球员','上场时间','得分','犯规','正负值','在场球队得分','在场球队丢分','罚球命中','两分命中','三分命中']];
-   for(const t of [0,1])data.stats[t].forEach((s,i)=>{
-     const a=roster[t][i];
-     rows.push([teams[t],String(a[0]),a[1],fmt(s.total),s.pts,s.pf,s.pm,s.forPts,s.againstPts,...[1,2,3].map(n=>scored.filter(e=>e.t===t&&e.i===i&&e.n===n).length)]);
-   });
-   rows.push([],['节次','球队','得分','犯规','暂停','本节计时']);
-   data.quarters.slice(0,lastPeriod+1).forEach((r,j)=>r.forEach((s,t)=>rows.push([j+1,teams[t],s.pts,s.fouls,s.timeouts,fmt(data.times[j])])));
-   rows.push([],['节次','本节计时','球队','事件','球员','得分变化','换上','红队比分','黑队比分']);
-   for(const p of data.points.slice(1)){
-     const e=p.event,t=e.t,who=i=>'#'+roster[t][i].join(' ');
-     if(e.type==='rotation'){
-       rows.push([e.q+1,fmt(e.at),teams[t],e.out.length?(e.into.length?'换人':'下场'):'上场',e.out.map(who).join('、'),'',e.into.map(who).join('、'),...p.score]);continue;
-     }
-     if(e.type==='deduct'){
-       rows.push([e.q+1,fmt(e.at),teams[t],{score:'更正得分',timeout:'更正暂停',foul:'更正犯规'}[e.kind]+' −'+e.amount+'（第'+(e.period+1)+'节 '+fmt(e.sec)+'）',e.kind==='timeout'?'':who(e.i),'','',...p.score]);continue;
-     }
-     rows.push([e.q+1,fmt(e.at),teams[t],{score:'得分',swap:'换人',enter:'补位',foul:'犯规',timeout:'暂停'}[e.type],e.type==='timeout'?'':who(e.i),e.type==='score'?e.n:'',e.type==='swap'?who(e.n):'',...p.score]);
-   }
-   const encode=v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":'')+String(v).replaceAll('"','""')+'"';
-   const a=document.createElement('a');a.download='篮球比赛统计-'+new Date().toISOString().slice(0,10)+'.csv';
-   a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(encode).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
- }
  function periods(){
-   if(ended){openPanel('全场统计 · '+snapshot.score.join(' ∶ '),table()+'<div class="end">'+btn('resume','','恢复第四节','outline')+btn('csv','','导出 CSV','outline')+btn('leaders','','个人战报','primary')+'</div>');return}
+   if(ended){openPanel('全场统计 · '+snapshot.score.join(' ∶ '),table()+'<div class="end">'+btn('resume','','恢复第四节','outline')+btn('json','','导出 JSON','outline')+btn('leaders','','个人战报','primary')+'</div>');return}
    const choices='<div class="period-choices">'+clock.map((_,i)=>btn('period',i,'第 '+(i+1)+' 节',i===q?'primary':'outline',i>lastPeriod+1?'disabled':'')).join('')+'</div>';
    openPanel('分节统计',choices+table()+'<p class="muted" style="margin-top:14px">切换后沿用该节的计时和阵容。计时中切节会继续计时，暂停时切节仍暂停。</p><div class="end">'+btn('prev','','上一节','outline',q===0?'disabled':'')+btn('next','',q===3?'结束比赛':'下一节','primary')+'</div>');
  }
@@ -494,7 +471,7 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    openPanel('比赛明细','<div class="flex" style="margin-bottom:10px">'+[4,0,1,2,3].map(k=>btn('filter',k,k===4?'全部':'第'+(k+1)+'节',filter===k?'primary':'outline')).join('')+'</div>'+records(filter));
  }
   function update(){ focus=null;close();draw() }
-  function rules(){openPanel('记分与计时','<p>每节独立计时。切节保持当前的走表或暂停状态；顶部比分、球员得分、上场时间和正负值按全场统计。犯规列显示本节次数。</p><p>上下场区可连续换下或换上多人，每队最多同时5人在场。姓名、得分和犯规数字可点开明细。</p><p>暂停加减只统计本节次数，需要停表请另点「暂停计时」。记分和犯规在开表后操作；减分会更正本节原始得分事件和当时的正负值。</p>'+(!store.isCompany?'<p>各队独立按实际出场人数计算：8人须少于75分钟，9人及以上须少于70分钟。超过60分钟标红，达到上限自动下场，禁止再次上场。</p>':'')+'<p>记录沿用当前浏览器的比赛数据库，页面恢复后保持暂停。开始新比赛前请先导出或归档。</p>')}
+  function rules(){openPanel('记分与计时','<p>每节独立计时。切节保持当前的走表或暂停状态；顶部比分、球员得分、犯规、总时长和正负值按全场统计。球队犯规按节统计。连续时长从最近一次上场起算，暂停停计，切节延续，换下后重置。</p><p>上下场区可连续换下或换上多人，每队最多同时5人在场。姓名、得分和犯规数字可点开明细。</p><p>暂停加减只统计本节次数，需要停表请另点「暂停计时」。记分和犯规在开表后操作；减分会更正本节原始得分事件和当时的正负值。</p>'+(!store.isCompany?'<p>各队独立按实际出场人数计算：8人须少于75分钟，9人及以上须少于70分钟。超过60分钟标红，达到上限自动下场，禁止再次上场。</p>':'')+'<p>记录沿用当前浏览器的比赛数据库，页面恢复后保持暂停。开始新比赛前请先导出或归档。</p>')}
   async function clicked(e){
     if(e.target===overlay){close();return}
     const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
@@ -531,12 +508,12 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
         case 'pick':join(allPool[t]);return;
         case 'custom':join([$('#new-num').value.trim(),$('#new-name').value.trim()]);return;
         case 'rules':rules();return;
-        case 'settings':openPanel('比赛管理','<div class="flex">'+btn('periods','','分节与切节','outline')+btn('rules','','操作说明','outline')+btn('data','','导入 / 导出','outline')+btn('history','','历史比分','outline')+(!store.isCompany?btn('annual','','年度统计','outline'):'')+btn('workspace','',store.isCompany?'日常比赛':'公司比赛','outline')+(store.isCompany?btn('company','','对阵 / 归档','outline'):'')+btn('logout','','退出登录','outline')+'</div><p class="muted" style="margin-top:14px">新界面继续使用现有比赛数据库和JSON文件；历史比赛、年度排名与职业生涯统计可继续查看。</p><div class="end">'+btn('csv','','导出 CSV','outline')+btn('reset','','清空本场记录','outline','style="color:var(--r)"')+'</div>');return;
+        case 'settings':openPanel('比赛管理','<div class="flex">'+btn('periods','','分节与切节','outline')+btn('rules','','操作说明','outline')+btn('data','','导入 / 导出','outline')+btn('history','','历史比分','outline')+(!store.isCompany?btn('annual','','年度统计','outline'):'')+btn('workspace','',store.isCompany?'日常比赛':'公司比赛','outline')+(store.isCompany?btn('company','','对阵 / 归档','outline'):'')+btn('logout','','退出登录','outline')+'</div><p class="muted" style="margin-top:14px">新界面继续使用现有比赛数据库和JSON文件；历史比赛、年度排名与职业生涯统计可继续查看。</p><div class="end">'+btn('json','','导出 JSON','outline')+btn('reset','','清空本场记录','outline','style="color:var(--r)"')+'</div>');return;
         case 'history':case 'annual':case 'workspace':case 'logout':close();integrations.navigate?.(action);return;
         case 'company':close();integrations.setup?.();return;
         case 'data':close();integrations.data?.();return;
         case 'reset':ask('清空本场记录？','请先导出原始JSON，或归档公司比赛。','clear',0,'继续');return;
-        case 'csv':snapshot=compute();csv();return;
+        case 'json':downloadMatchJson(store.snapshot());return;
       }
       if(busy)return;
       busy=true;

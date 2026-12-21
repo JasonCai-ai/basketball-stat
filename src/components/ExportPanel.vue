@@ -33,7 +33,7 @@ import { useToastStore } from '../stores/toastStore';
 import { formatTime, formatLocalTime, formatGameTime } from '../utils/formatters';
 import { Download, Document, Upload } from '@element-plus/icons-vue';
 import * as XLSX from 'xlsx';
-import { downloadCompanyMatch } from '../utils/companyMatches';
+import { downloadMatchJson } from '../utils/downloadMatchJson.js';
 
 const gameStore = useGameStore();
 const toastStore = useToastStore();
@@ -197,24 +197,8 @@ const exportDB = async () => {
     // 确保先保存最新数据
     await gameStore.saveData();
 
-    const data = gameStore.snapshot();
-    if (gameStore.isCompany) {
-      downloadCompanyMatch(data);
-      toastStore.success('公司赛 JSON 导出成功');
-      return;
-    }
-
-    // 生成并下载文件
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `basketball_stats_${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toastStore.success('数据库导出成功');
+    downloadMatchJson(gameStore.snapshot());
+    toastStore.success('已发起 JSON 下载');
   } catch (error) {
     console.error('导出数据库失败:', error);
     toastStore.error('导出数据库失败: ' + error.message);
