@@ -1,0 +1,3935 @@
+{
+  "game": [
+    {
+      "id": "currentGame",
+      "players": [
+        {
+          "name": "廖程",
+          "number": "23",
+          "team": "红队",
+          "isPlaying": true,
+          "currentTime": 399.6479999999993,
+          "totalTime": 2154.1839999999956,
+          "score": 4,
+          "fouls": 1,
+          "plusMinus": -32,
+          "presetId": 25
+        },
+        {
+          "name": "文灏",
+          "number": "2",
+          "team": "红队",
+          "isPlaying": false,
+          "currentTime": 0,
+          "totalTime": 3193.793999999992,
+          "score": 2,
+          "fouls": 2,
+          "plusMinus": -12,
+          "presetId": 4
+        },
+        {
+          "name": "楚放",
+          "number": "3",
+          "team": "红队",
+          "isPlaying": true,
+          "currentTime": 517.1589999999995,
+          "totalTime": 2529.3779999999942,
+          "score": 13,
+          "fouls": 2,
+          "plusMinus": -13,
+          "presetId": 5
+        },
+        {
+          "name": "爱文",
+          "number": "5",
+          "team": "红队",
+          "isPlaying": true,
+          "currentTime": 2567.9519999999948,
+          "totalTime": 1389.9559999999951,
+          "score": 24,
+          "fouls": 3,
+          "plusMinus": -36,
+          "presetId": 6
+        },
+        {
+          "name": "诗胜",
+          "number": "6",
+          "team": "红队",
+          "isPlaying": true,
+          "currentTime": 940.058999999997,
+          "totalTime": 3124.8049999999876,
+          "score": 33,
+          "fouls": 2,
+          "plusMinus": -25,
+          "presetId": 7
+        },
+        {
+          "name": "屹剑",
+          "number": "33",
+          "team": "红队",
+          "isPlaying": false,
+          "currentTime": 0,
+          "totalTime": 3800.0899999999883,
+          "score": 22,
+          "fouls": 4,
+          "plusMinus": -4,
+          "presetId": 21
+        },
+        {
+          "name": "锐斌",
+          "number": "20",
+          "team": "红队",
+          "isPlaying": false,
+          "currentTime": 0,
+          "totalTime": 2607.3999999999924,
+          "score": 3,
+          "fouls": 0,
+          "plusMinus": -34,
+          "presetId": 16
+        },
+        {
+          "team": "红队",
+          "number": "99",
+          "name": "森辉",
+          "isPlaying": true,
+          "totalTime": 1354.394999999997,
+          "currentTime": 91.57999999999998,
+          "score": 4,
+          "fouls": 0,
+          "plusMinus": -24
+        },
+        {
+          "name": "祝程",
+          "number": "10",
+          "team": "黑队",
+          "isPlaying": true,
+          "currentTime": 134.8369999999999,
+          "totalTime": 2663.2759999999903,
+          "score": 11,
+          "fouls": 2,
+          "plusMinus": 21,
+          "presetId": 11
+        },
+        {
+          "name": "鹏东",
+          "number": "22",
+          "team": "黑队",
+          "isPlaying": false,
+          "currentTime": 0,
+          "totalTime": 3156.234999999991,
+          "score": 26,
+          "fouls": 1,
+          "plusMinus": 23,
+          "presetId": 17
+        },
+        {
+          "name": "伟杰",
+          "number": "36",
+          "team": "黑队",
+          "isPlaying": true,
+          "currentTime": 402.8269999999993,
+          "totalTime": 2811.9949999999913,
+          "score": 24,
+          "fouls": 2,
+          "plusMinus": 32,
+          "presetId": 31
+        },
+        {
+          "name": "晓涛",
+          "number": "00",
+          "team": "黑队",
+          "isPlaying": false,
+          "currentTime": 0,
+          "totalTime": 1984.4569999999953,
+          "score": 15,
+          "fouls": 2,
+          "plusMinus": 9,
+          "presetId": 2
+        },
+        {
+          "name": "郁涛",
+          "number": "30",
+          "team": "黑队",
+          "isPlaying": true,
+          "currentTime": 141.75599999999997,
+          "totalTime": 1713.7639999999947,
+          "score": 8,
+          "fouls": 1,
+          "plusMinus": 18,
+          "presetId": 19
+        },
+        {
+          "name": "烟佬",
+          "number": "04",
+          "team": "黑队",
+          "isPlaying": true,
+          "currentTime": 940.058999999997,
+          "totalTime": 1703.6569999999956,
+          "score": 12,
+          "fouls": 2,
+          "plusMinus": 28,
+          "presetId": 27
+        },
+        {
+          "name": "志滨",
+          "number": "13",
+          "team": "黑队",
+          "isPlaying": true,
+          "currentTime": 136.33299999999994,
+          "totalTime": 2920.1859999999942,
+          "score": 13,
+          "fouls": 3,
+          "plusMinus": 16,
+          "presetId": 13
+        },
+        {
+          "name": "桂亮",
+          "number": "35",
+          "team": "黑队",
+          "isPlaying": false,
+          "currentTime": 0,
+          "totalTime": 3098.2929999999783,
+          "score": 20,
+          "fouls": 2,
+          "plusMinus": 18,
+          "presetId": 23
+        },
+        {
+          "team": "黑队",
+          "number": "15",
+          "name": "伟国",
+          "presetId": 14,
+          "isPlaying": false,
+          "totalTime": 2847.324999999989,
+          "currentTime": 0,
+          "score": 12,
+          "fouls": 0,
+          "plusMinus": 15
+        }
+      ],
+      "isGameRunning": false,
+      "isGameEnded": false,
+      "lastUpdateTime": null,
+      "currentPeriod": 4,
+      "teamScores": {
+        "红队": 105,
+        "黑队": 141
+      },
+      "teamFouls": {
+        "红队": {
+          "1": 6,
+          "2": 3,
+          "3": 3,
+          "4": 2
+        },
+        "黑队": {
+          "1": 3,
+          "2": 5,
+          "3": 5,
+          "4": 2
+        }
+      },
+      "gameStartTime": 1797852723166,
+      "teamNames": {
+        "红队": "红队",
+        "黑队": "黑队"
+      },
+      "matchId": "",
+      "isTest": false,
+      "revision": 3,
+      "timingCorrections": [],
+      "workspace": "daily"
+    }
+  ],
+  "details": [
+    {
+      "timestamp": 1797852432017,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432042,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432043,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432045,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432046,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432047,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432048,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432049,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432055,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432056,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432063,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432064,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432065,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432066,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432070,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432071,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432072,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432073,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432074,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432075,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432076,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432077,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432088,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797852432089,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797852480684,
+      "period": 1,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797852512326,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797852514043,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797852514243,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797852514600,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797852514967,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797852516090,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797852516236,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797852519094,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797852519913,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797852520602,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797852667475,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797852668045,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797852670742,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797852671365,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797852673093,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797852676912,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797852680080,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797852684596,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797852686204,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797852689088,
+      "period": 1,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797852723166,
+      "period": 1,
+      "gameTime": 0,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797852727435,
+      "period": 1,
+      "gameTime": 4,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797852816697,
+      "period": 1,
+      "gameTime": 93,
+      "type": "foul",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 1
+    },
+    {
+      "timestamp": 1797852828980,
+      "period": 1,
+      "gameTime": 105,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797852837165,
+      "period": 1,
+      "gameTime": 113,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797852872487,
+      "period": 1,
+      "gameTime": 149,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797852882893,
+      "period": 1,
+      "gameTime": 159,
+      "type": "player-add",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": null
+    },
+    {
+      "timestamp": 1797852967954,
+      "period": 1,
+      "gameTime": 244,
+      "type": "foul",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 1
+    },
+    {
+      "timestamp": 1797852970152,
+      "period": 1,
+      "gameTime": 246,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853037358,
+      "period": 1,
+      "gameTime": 314,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853118224,
+      "period": 1,
+      "gameTime": 395,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 3
+    },
+    {
+      "timestamp": 1797853136380,
+      "period": 1,
+      "gameTime": 413,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853152247,
+      "period": 1,
+      "gameTime": 429,
+      "type": "score",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853185161,
+      "period": 1,
+      "gameTime": 461,
+      "type": "score",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853204273,
+      "period": 1,
+      "gameTime": 481,
+      "type": "foul",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853211633,
+      "period": 1,
+      "gameTime": 488,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797853212108,
+      "period": 1,
+      "gameTime": 488,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797853273045,
+      "period": 1,
+      "gameTime": 549,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853293802,
+      "period": 1,
+      "gameTime": 570,
+      "type": "foul",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853312086,
+      "period": 1,
+      "gameTime": 588,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 3
+    },
+    {
+      "timestamp": 1797853335403,
+      "period": 1,
+      "gameTime": 612,
+      "type": "score",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853351585,
+      "period": 1,
+      "gameTime": 628,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853382123,
+      "period": 1,
+      "gameTime": 658,
+      "type": "foul",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853392045,
+      "period": 1,
+      "gameTime": 668,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797853392574,
+      "period": 1,
+      "gameTime": 669,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797853399773,
+      "period": 1,
+      "gameTime": 676,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853453459,
+      "period": 1,
+      "gameTime": 730,
+      "type": "score",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853467367,
+      "period": 1,
+      "gameTime": 744,
+      "type": "score",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853520550,
+      "period": 1,
+      "gameTime": 797,
+      "type": "foul",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853522546,
+      "period": 1,
+      "gameTime": 799,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853550758,
+      "period": 1,
+      "gameTime": 827,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853650209,
+      "period": 1,
+      "gameTime": 927,
+      "type": "foul",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853656302,
+      "period": 1,
+      "gameTime": 933,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797853657227,
+      "period": 1,
+      "gameTime": 934,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797853661661,
+      "period": 1,
+      "gameTime": 938,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797853662285,
+      "period": 1,
+      "gameTime": 939,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": null
+    },
+    {
+      "timestamp": 1797853699499,
+      "period": 1,
+      "gameTime": 976,
+      "type": "foul",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853716299,
+      "period": 1,
+      "gameTime": 993,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853724383,
+      "period": 1,
+      "gameTime": 1001,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853800117,
+      "period": 1,
+      "gameTime": 1076,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853817331,
+      "period": 1,
+      "gameTime": 1094,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853842201,
+      "period": 1,
+      "gameTime": 1119,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853865774,
+      "period": 1,
+      "gameTime": 1142,
+      "type": "score",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853895255,
+      "period": 1,
+      "gameTime": 1172,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853908457,
+      "period": 1,
+      "gameTime": 1185,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797853917085,
+      "period": 1,
+      "gameTime": 1193,
+      "type": "foul",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853926422,
+      "period": 1,
+      "gameTime": 1203,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797853927470,
+      "period": 1,
+      "gameTime": 1204,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797853928756,
+      "period": 1,
+      "gameTime": 1205,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797853929614,
+      "period": 1,
+      "gameTime": 1206,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797853931995,
+      "period": 1,
+      "gameTime": 1208,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797853934504,
+      "period": 1,
+      "gameTime": 1211,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797853950505,
+      "period": 1,
+      "gameTime": 1227,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797853951388,
+      "period": 1,
+      "gameTime": 1228,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797853953545,
+      "period": 1,
+      "gameTime": 1230,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853962187,
+      "period": 1,
+      "gameTime": 1239,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 1
+    },
+    {
+      "timestamp": 1797853965067,
+      "period": 1,
+      "gameTime": 1241,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797853966441,
+      "period": 1,
+      "gameTime": 1243,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797853990624,
+      "period": 1,
+      "gameTime": 1267,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854024881,
+      "period": 1,
+      "gameTime": 1301,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854043472,
+      "period": 1,
+      "gameTime": 1320,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854063254,
+      "period": 1,
+      "gameTime": 1340,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854083783,
+      "period": 1,
+      "gameTime": 1360,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854097429,
+      "period": 1,
+      "gameTime": 1374,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 3
+    },
+    {
+      "timestamp": 1797854099463,
+      "period": 1,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797854099972,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854161433,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797854162082,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797854171720,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797854172199,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797854175607,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797854216464,
+      "period": 2,
+      "gameTime": 0,
+      "type": "player-add",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797854217347,
+      "period": 2,
+      "gameTime": 1494,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797854221498,
+      "period": 2,
+      "gameTime": 1498,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797854222895,
+      "period": 2,
+      "gameTime": 1499,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854248557,
+      "period": 2,
+      "gameTime": 1525,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854255683,
+      "period": 2,
+      "gameTime": 1532,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797854291707,
+      "period": 2,
+      "gameTime": 1568,
+      "type": "score",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854344216,
+      "period": 2,
+      "gameTime": 1621,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854368411,
+      "period": 2,
+      "gameTime": 1645,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854388219,
+      "period": 2,
+      "gameTime": 1665,
+      "type": "foul",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854400906,
+      "period": 2,
+      "gameTime": 1677,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854410546,
+      "period": 2,
+      "gameTime": 1687,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854412120,
+      "period": 2,
+      "gameTime": 1688,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797854414900,
+      "period": 2,
+      "gameTime": 1691,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797854502277,
+      "period": 2,
+      "gameTime": 1779,
+      "type": "score",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854521409,
+      "period": 2,
+      "gameTime": 1798,
+      "type": "score",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854587440,
+      "period": 2,
+      "gameTime": 1864,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854614576,
+      "period": 2,
+      "gameTime": 1891,
+      "type": "foul",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854643951,
+      "period": 2,
+      "gameTime": 1920,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854665939,
+      "period": 2,
+      "gameTime": 1942,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854687059,
+      "period": 2,
+      "gameTime": 1963,
+      "type": "score",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854708877,
+      "period": 2,
+      "gameTime": 1985,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854731050,
+      "period": 2,
+      "gameTime": 2007,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854761516,
+      "period": 2,
+      "gameTime": 2038,
+      "type": "score",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854763000,
+      "period": 2,
+      "gameTime": 2039,
+      "type": "foul",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854774374,
+      "period": 2,
+      "gameTime": 2051,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797854775393,
+      "period": 2,
+      "gameTime": 2052,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797854782525,
+      "period": 2,
+      "gameTime": 2059,
+      "type": "score",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854799660,
+      "period": 2,
+      "gameTime": 2076,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854877609,
+      "period": 2,
+      "gameTime": 2154,
+      "type": "foul",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 1
+    },
+    {
+      "timestamp": 1797854951415,
+      "period": 2,
+      "gameTime": 2228,
+      "type": "score",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 2
+    },
+    {
+      "timestamp": 1797854969194,
+      "period": 2,
+      "gameTime": 2246,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855041243,
+      "period": 2,
+      "gameTime": 2318,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797855057873,
+      "period": 2,
+      "gameTime": 2334,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797855059415,
+      "period": 2,
+      "gameTime": 2336,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797855061520,
+      "period": 2,
+      "gameTime": 2338,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797855062423,
+      "period": 2,
+      "gameTime": 2339,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797855065656,
+      "period": 2,
+      "gameTime": 2342,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797855066266,
+      "period": 2,
+      "gameTime": 2343,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797855077227,
+      "period": 2,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797855085314,
+      "period": 2,
+      "gameTime": 2362,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797855086368,
+      "period": 2,
+      "gameTime": 2363,
+      "type": "foul",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855088012,
+      "period": 2,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797855128991,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797855133744,
+      "period": 2,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797855135248,
+      "period": 2,
+      "gameTime": 2412,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797855144939,
+      "period": 2,
+      "gameTime": 2421,
+      "type": "score",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855161576,
+      "period": 2,
+      "gameTime": 2438,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855188025,
+      "period": 2,
+      "gameTime": 2464,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855218610,
+      "period": 2,
+      "gameTime": 2495,
+      "type": "foul",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855231977,
+      "period": 2,
+      "gameTime": 2508,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797855232776,
+      "period": 2,
+      "gameTime": 2509,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797855264971,
+      "period": 2,
+      "gameTime": 2541,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797855266418,
+      "period": 2,
+      "gameTime": 2543,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": null
+    },
+    {
+      "timestamp": 1797855314612,
+      "period": 2,
+      "gameTime": 2591,
+      "type": "score",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 3
+    },
+    {
+      "timestamp": 1797855339995,
+      "period": 2,
+      "gameTime": 2616,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855374748,
+      "period": 2,
+      "gameTime": 2651,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797855376426,
+      "period": 2,
+      "gameTime": 2653,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797855377791,
+      "period": 2,
+      "gameTime": 2654,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 0
+    },
+    {
+      "timestamp": 1797855379325,
+      "period": 2,
+      "gameTime": 2656,
+      "type": "event-correction",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": -1,
+      "correctionOf": 1797855377791,
+      "correctedType": "score",
+      "previousValue": 2
+    },
+    {
+      "timestamp": 1797855379463,
+      "period": 2,
+      "gameTime": 2656,
+      "type": "event-correction",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": -1,
+      "correctionOf": 1797855377791,
+      "correctedType": "score",
+      "previousValue": 1
+    },
+    {
+      "timestamp": 1797855380526,
+      "period": 2,
+      "gameTime": 2657,
+      "type": "foul",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855382364,
+      "period": 2,
+      "gameTime": 2659,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797855383243,
+      "period": 2,
+      "gameTime": 2660,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797855407054,
+      "period": 2,
+      "gameTime": 2683,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855470578,
+      "period": 2,
+      "gameTime": 2747,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855487815,
+      "period": 2,
+      "gameTime": 2764,
+      "type": "score",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855520898,
+      "period": 2,
+      "gameTime": 2797,
+      "type": "foul",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855548302,
+      "period": 2,
+      "gameTime": 2825,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 3
+    },
+    {
+      "timestamp": 1797855565893,
+      "period": 2,
+      "gameTime": 2842,
+      "type": "score",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855578945,
+      "period": 2,
+      "gameTime": 2855,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855583175,
+      "period": 2,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797855583797,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797855801215,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797855801669,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797855804395,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797855805204,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797855809578,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": null
+    },
+    {
+      "timestamp": 1797855816385,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797855817970,
+      "period": 3,
+      "gameTime": 3094,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797855828249,
+      "period": 3,
+      "gameTime": 3105,
+      "type": "score",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855830337,
+      "period": 3,
+      "gameTime": 3107,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797855835639,
+      "period": 3,
+      "gameTime": 3112,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797855851930,
+      "period": 3,
+      "gameTime": 3128,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797855853560,
+      "period": 3,
+      "gameTime": 3130,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797855859494,
+      "period": 3,
+      "gameTime": 3136,
+      "type": "score",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855872138,
+      "period": 3,
+      "gameTime": 3148,
+      "type": "foul",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855893282,
+      "period": 3,
+      "gameTime": 3170,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855901709,
+      "period": 3,
+      "gameTime": 3178,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855929732,
+      "period": 3,
+      "gameTime": 3206,
+      "type": "score",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855949040,
+      "period": 3,
+      "gameTime": 3225,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797855965586,
+      "period": 3,
+      "gameTime": 3242,
+      "type": "foul",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 1
+    },
+    {
+      "timestamp": 1797855993875,
+      "period": 3,
+      "gameTime": 3270,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856018092,
+      "period": 3,
+      "gameTime": 3294,
+      "type": "foul",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856093184,
+      "period": 3,
+      "gameTime": 3370,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856104828,
+      "period": 3,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797856105602,
+      "period": 3,
+      "gameTime": 0,
+      "type": "timeout",
+      "team": "红队",
+      "player": "球队",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856157235,
+      "period": 3,
+      "gameTime": 3434,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797856162560,
+      "period": 3,
+      "gameTime": 3439,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797856163042,
+      "period": 3,
+      "gameTime": 3439,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797856169488,
+      "period": 3,
+      "gameTime": 3446,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856180954,
+      "period": 3,
+      "gameTime": 3457,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797856181666,
+      "period": 3,
+      "gameTime": 3458,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797856243071,
+      "period": 3,
+      "gameTime": 3519,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856317650,
+      "period": 3,
+      "gameTime": 3594,
+      "type": "foul",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": 0
+    },
+    {
+      "timestamp": 1797856330485,
+      "period": 3,
+      "gameTime": 3607,
+      "type": "event-correction",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": -1,
+      "correctionOf": 1797856317650,
+      "correctedType": "foul",
+      "previousValue": 1
+    },
+    {
+      "timestamp": 1797856331104,
+      "period": 3,
+      "gameTime": 3607,
+      "type": "foul",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856347431,
+      "period": 3,
+      "gameTime": 3624,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856370145,
+      "period": 3,
+      "gameTime": 3646,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856410309,
+      "period": 3,
+      "gameTime": 3687,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856433799,
+      "period": 3,
+      "gameTime": 3710,
+      "type": "score",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856453806,
+      "period": 3,
+      "gameTime": 3730,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856469040,
+      "period": 3,
+      "gameTime": 3745,
+      "type": "foul",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856500190,
+      "period": 3,
+      "gameTime": 3777,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856532773,
+      "period": 3,
+      "gameTime": 3809,
+      "type": "foul",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856573534,
+      "period": 3,
+      "gameTime": 3850,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856616428,
+      "period": 3,
+      "gameTime": 3893,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797856617039,
+      "period": 3,
+      "gameTime": 3893,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": null
+    },
+    {
+      "timestamp": 1797856626170,
+      "period": 3,
+      "gameTime": 3903,
+      "type": "foul",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856630921,
+      "period": 3,
+      "gameTime": 3907,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797856631519,
+      "period": 3,
+      "gameTime": 3908,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797856633559,
+      "period": 3,
+      "gameTime": 3910,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797856634154,
+      "period": 3,
+      "gameTime": 3910,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797856680461,
+      "period": 3,
+      "gameTime": 3957,
+      "type": "foul",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856694582,
+      "period": 2,
+      "gameTime": 3971,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856696391,
+      "period": 3,
+      "gameTime": 3973,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856696955,
+      "period": 2,
+      "gameTime": 3973,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856697359,
+      "period": 1,
+      "gameTime": 3974,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856698699,
+      "period": 2,
+      "gameTime": 3975,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856698908,
+      "period": 3,
+      "gameTime": 3975,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856704207,
+      "period": 3,
+      "gameTime": 3981,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856705767,
+      "period": 3,
+      "gameTime": 3982,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856708722,
+      "period": 2,
+      "gameTime": 3985,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856709075,
+      "period": 1,
+      "gameTime": 3985,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856709864,
+      "period": 2,
+      "gameTime": 3986,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856710125,
+      "period": 3,
+      "gameTime": 3986,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856710578,
+      "period": 4,
+      "gameTime": 3987,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 4
+    },
+    {
+      "timestamp": 1797856711785,
+      "period": 3,
+      "gameTime": 3988,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856712513,
+      "period": 2,
+      "gameTime": 3989,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856712971,
+      "period": 1,
+      "gameTime": 3989,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856714255,
+      "period": 2,
+      "gameTime": 3991,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856714824,
+      "period": 3,
+      "gameTime": 3991,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856715922,
+      "period": 4,
+      "gameTime": 3992,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 4
+    },
+    {
+      "timestamp": 1797856720259,
+      "period": 3,
+      "gameTime": 3997,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856737308,
+      "period": 3,
+      "gameTime": 4014,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856760914,
+      "period": 3,
+      "gameTime": 4037,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856858346,
+      "period": 3,
+      "gameTime": 4135,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856860191,
+      "period": 3,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797856860978,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856861686,
+      "period": 1,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856862918,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856863469,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856864516,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856864736,
+      "period": 1,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797856865529,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856865789,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797856866883,
+      "period": 3,
+      "gameTime": 4143,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797856895465,
+      "period": 3,
+      "gameTime": 4172,
+      "type": "score",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856927643,
+      "period": 3,
+      "gameTime": 4204,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856959233,
+      "period": 3,
+      "gameTime": 4236,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797856962370,
+      "period": 3,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797856963447,
+      "period": 3,
+      "gameTime": 0,
+      "type": "timeout",
+      "team": "黑队",
+      "player": "球队",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797857025736,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797857026173,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797857027562,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797857028367,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797857033594,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797857036048,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797857036680,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797857037382,
+      "period": 3,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797857038155,
+      "period": 3,
+      "gameTime": 4314,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797857070851,
+      "period": 3,
+      "gameTime": 4347,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857094068,
+      "period": 3,
+      "gameTime": 4370,
+      "type": "score",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857107472,
+      "period": 3,
+      "gameTime": 4384,
+      "type": "score",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857235640,
+      "period": 3,
+      "gameTime": 4512,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857243941,
+      "period": 3,
+      "gameTime": 4520,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857262870,
+      "period": 3,
+      "gameTime": 4539,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857263992,
+      "period": 3,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797857264961,
+      "period": 4,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 4
+    },
+    {
+      "timestamp": 1797857450631,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797857452243,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797857453893,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": null
+    },
+    {
+      "timestamp": 1797857457643,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797857466629,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797857467802,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797857472047,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "晓涛",
+      "number": "00",
+      "value": null
+    },
+    {
+      "timestamp": 1797857475587,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": null
+    },
+    {
+      "timestamp": 1797857483954,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797857484523,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797857486969,
+      "period": 4,
+      "gameTime": 4763,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797857502849,
+      "period": 4,
+      "gameTime": 4779,
+      "type": "score",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": 3
+    },
+    {
+      "timestamp": 1797857521263,
+      "period": 4,
+      "gameTime": 4798,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857600820,
+      "period": 4,
+      "gameTime": 4877,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857618102,
+      "period": 4,
+      "gameTime": 4894,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857654638,
+      "period": 4,
+      "gameTime": 4931,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797857680450,
+      "period": 4,
+      "gameTime": 4957,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857699795,
+      "period": 4,
+      "gameTime": 4976,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857720575,
+      "period": 4,
+      "gameTime": 4997,
+      "type": "score",
+      "team": "红队",
+      "player": "诗胜",
+      "number": "6",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857751058,
+      "period": 4,
+      "gameTime": 5027,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857767972,
+      "period": 4,
+      "gameTime": 5044,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 3
+    },
+    {
+      "timestamp": 1797857790933,
+      "period": 4,
+      "gameTime": 5067,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857846807,
+      "period": 4,
+      "gameTime": 5123,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857893097,
+      "period": 4,
+      "gameTime": 5169,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857909869,
+      "period": 4,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797857913304,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "文灏",
+      "number": "2",
+      "value": null
+    },
+    {
+      "timestamp": 1797857913960,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": null
+    },
+    {
+      "timestamp": 1797857929517,
+      "period": 4,
+      "gameTime": 5206,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797857957406,
+      "period": 4,
+      "gameTime": 5234,
+      "type": "score",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 2
+    },
+    {
+      "timestamp": 1797857973626,
+      "period": 4,
+      "gameTime": 5250,
+      "type": "score",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858007339,
+      "period": 4,
+      "gameTime": 5284,
+      "type": "score",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858034523,
+      "period": 4,
+      "gameTime": 5311,
+      "type": "foul",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858041785,
+      "period": 4,
+      "gameTime": 5318,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "伟国",
+      "number": "15",
+      "value": null
+    },
+    {
+      "timestamp": 1797858043850,
+      "period": 4,
+      "gameTime": 5320,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": null
+    },
+    {
+      "timestamp": 1797858047028,
+      "period": 4,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797858047958,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858048368,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858048784,
+      "period": 1,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858049865,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858050070,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858050409,
+      "period": 4,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 4
+    },
+    {
+      "timestamp": 1797858055069,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "屹剑",
+      "number": "33",
+      "value": null
+    },
+    {
+      "timestamp": 1797858055855,
+      "period": 4,
+      "gameTime": 0,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "廖程",
+      "number": "23",
+      "value": null
+    },
+    {
+      "timestamp": 1797858064357,
+      "period": 4,
+      "gameTime": 5341,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797858091656,
+      "period": 4,
+      "gameTime": 5368,
+      "type": "foul",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858092892,
+      "period": 4,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797858093665,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858094074,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858094290,
+      "period": 1,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858095235,
+      "period": 2,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858095411,
+      "period": 3,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858095585,
+      "period": 4,
+      "gameTime": 0,
+      "type": "period-change",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": 4
+    },
+    {
+      "timestamp": 1797858096611,
+      "period": 4,
+      "gameTime": 5373,
+      "type": "game-start",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    },
+    {
+      "timestamp": 1797858108145,
+      "period": 4,
+      "gameTime": 5384,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858128562,
+      "period": 4,
+      "gameTime": 5405,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858144226,
+      "period": 4,
+      "gameTime": 5421,
+      "type": "foul",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858188029,
+      "period": 4,
+      "gameTime": 5464,
+      "type": "score",
+      "team": "红队",
+      "player": "爱文",
+      "number": "5",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858207966,
+      "period": 4,
+      "gameTime": 5484,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858256551,
+      "period": 4,
+      "gameTime": 5533,
+      "type": "score",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858277850,
+      "period": 4,
+      "gameTime": 5554,
+      "type": "score",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858309738,
+      "period": 4,
+      "gameTime": 5586,
+      "type": "foul",
+      "team": "红队",
+      "player": "楚放",
+      "number": "3",
+      "value": 1
+    },
+    {
+      "timestamp": 1797858324213,
+      "period": 4,
+      "gameTime": 5601,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797858325968,
+      "period": 4,
+      "gameTime": 5602,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "郁涛",
+      "number": "30",
+      "value": null
+    },
+    {
+      "timestamp": 1797858326673,
+      "period": 4,
+      "gameTime": 5603,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "鹏东",
+      "number": "22",
+      "value": null
+    },
+    {
+      "timestamp": 1797858329419,
+      "period": 4,
+      "gameTime": 5606,
+      "type": "sub-out",
+      "team": "黑队",
+      "player": "桂亮",
+      "number": "35",
+      "value": null
+    },
+    {
+      "timestamp": 1797858331391,
+      "period": 4,
+      "gameTime": 5608,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": null
+    },
+    {
+      "timestamp": 1797858332887,
+      "period": 4,
+      "gameTime": 5609,
+      "type": "sub-in",
+      "team": "黑队",
+      "player": "祝程",
+      "number": "10",
+      "value": null
+    },
+    {
+      "timestamp": 1797858371117,
+      "period": 4,
+      "gameTime": 5647,
+      "type": "sub-out",
+      "team": "红队",
+      "player": "锐斌",
+      "number": "20",
+      "value": null
+    },
+    {
+      "timestamp": 1797858376145,
+      "period": 4,
+      "gameTime": 5652,
+      "type": "sub-in",
+      "team": "红队",
+      "player": "森辉",
+      "number": "99",
+      "value": null
+    },
+    {
+      "timestamp": 1797858406687,
+      "period": 4,
+      "gameTime": 5683,
+      "type": "score",
+      "team": "黑队",
+      "player": "伟杰",
+      "number": "36",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858437642,
+      "period": 4,
+      "gameTime": 5714,
+      "type": "score",
+      "team": "黑队",
+      "player": "志滨",
+      "number": "13",
+      "value": 2
+    },
+    {
+      "timestamp": 1797858465919,
+      "period": 4,
+      "gameTime": 5742,
+      "type": "score",
+      "team": "黑队",
+      "player": "烟佬",
+      "number": "04",
+      "value": 3
+    },
+    {
+      "timestamp": 1797858467724,
+      "period": 4,
+      "gameTime": 0,
+      "type": "game-pause",
+      "team": "",
+      "player": "比赛",
+      "number": "",
+      "value": null
+    }
+  ]
+}
