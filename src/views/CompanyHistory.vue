@@ -32,8 +32,8 @@
         <MatchScore detail :home="selected.home" :away="selected.away" :home-score="selected.homeScore" :away-score="selected.awayScore" />
         <el-alert v-if="selected.data.game[0].timingCorrections?.length" title="上场时间已扣除中场休息（第二节末次得分至第三节切换）。" type="info" :closable="false" />
         <MatchTeamStats v-for="(side, index) in ['红队', '黑队']" :key="side" :title="index === 0 ? selected.home : selected.away" :title-class="index === 0 ? 'red-title' : 'black-title'" :players="playersFor(side)" show-number show-exact-time :show-performance="false" />
-        <TimeoutSummary :details="selected.data.details" :team-names="selected.data.game[0].teamNames" hide-unrecorded />
         <ScoreDifferenceChart :game-data="selected.data" title="比分走势" />
+        <TimeoutSummary :details="selected.data.details" :team-names="selected.data.game[0].teamNames" hide-unrecorded />
       </template>
     </el-dialog>
   </div>

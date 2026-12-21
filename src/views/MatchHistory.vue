@@ -68,7 +68,6 @@
         </div>
 
         <!-- 红队球员数据 -->
-        <TimeoutSummary :details="selectedMatch.data.details" :team-names="selectedMatch.data.game?.[0]?.teamNames" hide-unrecorded />
         <MatchTeamStats
           title="红队球员数据"
           title-class="red-title"
@@ -86,6 +85,7 @@
           :impact-by-name="matchOnOff.byName"
         />
         <ScoreDifferenceChart :game-data="selectedMatch.data" title="比分走势" />
+        <TimeoutSummary :details="selectedMatch.data.details" :team-names="selectedMatch.data.game?.[0]?.teamNames" hide-unrecorded />
       </div>
 
       <template #footer>
