@@ -1,7 +1,7 @@
 import { analyzePlayerOnOff, aggregatePlayerOnOff } from './playerOnOff.js';
 
 const guardsByYear = {
-  2026: new Set(['诗胜', '祝程', '鹏东', '狗哥', '🐶哥', '龙腾', '晓涛', '洪鹏', '烟佬', '郁涛', '森辉']),
+  2026: new Set(['诗胜', '祝程', '鹏东', '狗哥', '🐶哥', '晓涛', '洪鹏', '烟佬', '郁涛', '森辉']),
 };
 
 export const criteria = [

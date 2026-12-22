@@ -1,17 +1,16 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Trophy } from '@element-plus/icons-vue';
+import { Trophy, Download } from '@element-plus/icons-vue';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
 import { bestLineup, criteria } from '../utils/bestLineup.js';
 import AnnualPlayerCard from './AnnualPlayerCard.vue';
 
+import LineupPoster from './LineupPoster.vue';
+import { tiers } from '../courtside/lineupPoster.js';
+
+const exporting = ref(false);
 const props = defineProps({ year: { type: Number, required: true } });
 const store = useAnnualStatsStore();
-const tiers = [
-  { name: '一阵', title: 'FIRST TEAM', light: '#ffe7a1', dark: '#d59131' },
-  { name: '二阵', title: 'SECOND TEAM', light: '#e7f4ff', dark: '#85a4cb' },
-  { name: '三阵', title: 'THIRD TEAM', light: '#ffd2ad', dark: '#cb7249' },
-];
 const index = ref(0);
 const tier = computed(() => tiers[index.value]);
 const result = computed(() => bestLineup(props.year, store.playerAnnualStats, store.gamesData));
@@ -53,7 +52,9 @@ const card = ref(null);
       </div>
     </div>
     <div class="roster">
-      <h3>{{ tier.name }}数据 <small>点击球员查看年度卡片</small></h3>
+      <h3>{{ tier.name }}数据 <small>点击球员查看年度卡片</small>
+        <button class="export" :disabled="!result.eligible" @click="exporting = true"><el-icon><Download /></el-icon>导出全部阵容</button>
+      </h3>
       <div class="stat labels"><span>球员</span><span>出场</span><span>场均分</span><span>胜率</span><span>评选分</span></div>
       <button v-for="{ player, position, score } in team" :key="player.name" class="stat" @click="card = player">
         <span><small>{{ position }}</small>{{ player.name }}</span>
@@ -68,6 +69,8 @@ const card = ref(null);
         <p>各项在所有达标球员中按标准差换算，缺失项按平均水平计。评选分 = 50 + 15 × 加权标准分。仅使用当年数据，不加权近期表现，独立于战力值。</p>
       </details>
     </div>
+    <LineupPoster v-if="exporting" :year="year" :teams="result.teams" :games="store.totalGames"
+      @close="exporting = false" />
     <AnnualPlayerCard v-if="card" :player="card" :year="year" @close="card = null" />
   </section>
   <el-empty v-else :description="year + (store.totalGames ? ' 年暂无球员位置名单' : ' 年暂无比赛记录')" />
@@ -97,6 +100,10 @@ h2 i { color:var(--light); }
 .unit span { font-size:12px; color:var(--light); }
 .roster { min-width:0; }
 h3 { margin:10px 0 18px; display:flex; align-items:center; justify-content:space-between; font-size:18px; }
+button.export { display:inline-flex; align-items:center; gap:4px; padding:8px 10px; border-radius:8px; background:var(--hot); color:#18202d; font-size:13px; font-weight:650; }
+button.export:hover { filter:brightness(1.06); }
+button.export:disabled { opacity:.5; cursor:default; }
+@media(max-width:400px) { h3 small { display:none; } }
 h3 small,summary span { color:var(--quiet); font-weight:400; font-size:12px; }
 .stat { display:grid; grid-template-columns:1.65fr .8fr 1fr 1fr 1fr; align-items:center; text-align:center; }
 .stat span:first-child { display:flex; align-items:center; gap:6px; padding-left:8px; font-weight:650; }

@@ -16,8 +16,11 @@ test('2026 年截至 12 月 21 日，最佳阵容按全年表现分位置选出'
   assert.deepEqual(teams.map(t => t.map(row => row.player.name)), [
     ['诗胜', '祝程', '爱文', '庆敏', '屹剑'],
     ['鹏东', '🐶哥', '楚放', '志滨', '伟国'],
-    ['龙腾', '晓涛', '张铖', '桂亮', '廖程'],
+    ['晓涛', '洪鹏', '龙腾', '张铖', '桂亮'],
   ]);
+  for (const team of teams) {
+    assert.deepEqual(team.map(row => row.position), ['后卫', '后卫', '锋线', '锋线', '锋线']);
+  }
   assert.deepEqual(teams[0].map(row => row.score.toFixed(2)), ['70.45','69.18','61.00','60.87','54.45']);
 });
 
