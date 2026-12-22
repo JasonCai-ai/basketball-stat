@@ -19,16 +19,17 @@
           <div class="tabs" role="group" aria-label="统计视图">
             <button v-for="(label, key) in views" :key="key" :aria-pressed="statsView === key" @click="statsView = key">{{ label }}</button>
           </div>
-          <el-input v-if="statsView !== 'prediction'" v-model="searchText" aria-label="搜索球员姓名或号码"
+          <el-input v-if="statsView === 'annual' || statsView === 'career'" v-model="searchText" aria-label="搜索球员姓名或号码"
             placeholder="搜索姓名或号码" clearable :prefix-icon="Search" />
         </div>
         <WinPredictionPanel v-show="statsView === 'prediction'" />
+        <BestLineup v-if="statsView === 'best'" :year="selectedYear" />
         <CareerImpactRankings
           v-if="statsView === 'career'" :rows="filteredCareerStats" :all-rows="store.careerOnOffRankings"
           :status="store.careerStatus" :loading="store.careerLoading" :complete="store.careerComplete"
           @open="name => historyDialog.open(name, true)" @retry="store.loadCareerData(true)"
         />
-        <p v-else-if="store.careerStatus.error" class="career-warning">生涯数据未齐：{{ store.careerStatus.error }} <el-button link type="primary" @click="store.loadCareerData(true)">重试</el-button></p>
+        <p v-else-if="statsView === 'annual' && store.careerStatus.error" class="career-warning">生涯数据未齐：{{ store.careerStatus.error }} <el-button link type="primary" @click="store.loadCareerData(true)">重试</el-button></p>
         <el-table
           v-if="statsView === 'annual'"
           :data="filteredStats"
@@ -152,6 +153,7 @@
 </template>
 
 <script setup>
+import BestLineup from '../components/BestLineup.vue';
 import CourtBrand from '../components/CourtBrand.vue';
 import SeasonBoard from '../components/SeasonBoard.vue';
 import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingModel.js';
@@ -169,7 +171,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { Postcard, Refresh, Clock, InfoFilled, Loading, Search } from '@element-plus/icons-vue';
 
 const router = useRouter();
-const views = { annual: '年度统计', career: '生涯影响', prediction: '胜负预测' };
+const views = { annual: '年度统计', best: '最佳阵容', career: '生涯影响', prediction: '胜负预测' };
 
 const store = useAnnualStatsStore();
 const selectedYear = ref(new Date().getFullYear());

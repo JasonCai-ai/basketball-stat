@@ -33,6 +33,9 @@
           <PlayerAnnualStats v-if="store.playerAnnualStats.length" />
           <el-empty v-else description="暂无球员统计" />
         </el-tab-pane>
+        <el-tab-pane label="最佳阵容" name="best">
+          <BestLineup v-if="activeTab === 'best'" :year="selectedYear" />
+        </el-tab-pane>
         <el-tab-pane label="组合胜率榜" name="combinations" lazy>
           <CombinationWinRateRankings :is-mobile="isMobile" />
         </el-tab-pane>
@@ -96,6 +99,7 @@
 </template>
 
 <script setup>
+import BestLineup from '../components/BestLineup.vue';
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useAnnualStatsStore } from '../stores/annualStatsStore';
@@ -117,7 +121,7 @@ const router = useRouter();
 
 // 支持直接打开组合榜；切换标签不重新加载整页。
 const route = useRoute();
-const activeTab = ref(['matches', 'players', 'combinations'].includes(route.query.tab) ? route.query.tab : 'matches');
+const activeTab = ref(['matches', 'players', 'best', 'combinations'].includes(route.query.tab) ? route.query.tab : 'matches');
 
 // 移动端判断（用于切换详情里的表格 / 卡片布局）
 const isMobile = ref(false);
