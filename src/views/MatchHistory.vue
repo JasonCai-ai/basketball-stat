@@ -76,6 +76,7 @@
           title-class="red-title"
           :players="redPlayers"
           show-number show-exact-time
+          :match="selectedMatch"
           :impact-by-name="matchOnOff.byName"
         />
 
@@ -85,6 +86,7 @@
           title-class="black-title"
           :players="blackPlayers"
           show-number show-exact-time
+          :match="selectedMatch"
           :impact-by-name="matchOnOff.byName"
         />
         <ScoreDifferenceChart :game-data="selectedMatch.data" title="比分走势" />

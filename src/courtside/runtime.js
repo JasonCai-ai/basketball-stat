@@ -1,12 +1,12 @@
 import { downloadMatchJson } from '../utils/downloadMatchJson.js';
-import { posterHeader, portraitKey, loadPortrait, readPicture, squarePortrait } from './poster.js';
-import { buildCourtsideModel } from '../utils/courtsideModel.js';
+import { paintMatchPoster, portraitKey, loadPortrait, readPicture, squarePortrait } from './poster.js';
+import { buildCourtsideModel, leaders, reportData } from '../utils/courtsideModel.js';
 // Layout, rendering and poster artwork adapted from the supplied designs/篮球记分台(2).html.
 // All durable match state is read from and written through the existing game store.
 export function mountCourtsideDesk(root, store, integrations = {}) {
   const $=s=>root.querySelector(s), $$=s=>Array.from(root.querySelectorAll(s));
   let teams=['红队','黑队'], roster=[[],[]], q=0, clock=[0,0,0,0], lastPeriod=0, ended=false;
-  const classes=['red','black'], TEAM_FOUL_LIMIT=5, isDemo=false;
+  const classes=['red','black'], TEAM_FOUL_LIMIT=5;
   let snapshot, tab=0, team=0, focus=null, rosterTeam=0, showSwap=true, showTimeout=true;
   const benches=[false,false], expanded=[true,true];
   let noticeTimer, busy=false, disposed=false;
@@ -321,27 +321,6 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    $('#new-num').value='';$('#new-name').value='';showDraft();
  }
   async function saveRoster(){return store.applyCourtRoster(draft,fresh)}
- function leaders(data){
-   const rows=roster.flatMap((r,t)=>r.map((p,i)=>({t,i,p,s:data.stats[t][i]})));
-   rows.sort((a,b)=>b.s.pts-a.s.pts||b.s.total-a.s.total);
-   let rank=0;
-   rows.forEach((r,k)=>{
-     if(k===0||r.s.pts!==rows[k-1].s.pts)rank=k+1;
-     r.rank=r.s.pts?rank:null;
-   });
-   return rows;
- }
- function reportData(data,t,i){
-   const list=leaders(data),{s,p,rank}=list.find(r=>r.t===t&&r.i===i);
-   const byPeriod=[0,0,0,0],made=[0,0,0];
-    for(const {event:e} of data.points){
-      if(e?.type!=='score'||e.t!==t||e.i!==i)continue;
-     byPeriod[e.q]+=e.n;if([1,2,3].includes(e.n))made[e.n-1]++;
-   }
-   const tie=rank&&list.some(r=>r.rank===rank&&(r.t!==t||r.i!==i));
-   const title=rank===1?(tie?'并列得分榜首':'得分榜首'):rank?(tie?'并列第 ':'得分第 ')+rank+' 名':s.played?'本场出战':'未出场';
-   return {t,p,s,title,score:data.score,byPeriod,made,last:lastPeriod,final:ended,demo:isDemo};
- }
  const avatarCache=new Map();
  function avatarKey(p){return portraitKey(store.isCompany,p)}
  function portrait(p){
@@ -368,42 +347,8 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    openPanel('个人战报 · 得分榜','<div class="muted">'+(ended?'终场':'当前')+'　'+safe(teams[0])+' '+data.score.join(' ∶ ')+' '+safe(teams[1])+'　·　选球员查看战报</div><div class="rank-list">'+(body||'暂无球员')+'</div>');
  }
 
- // The same full-resolution image is used for preview, long press, download and sharing.
- function paintPoster(canvas,d,photo){
-   const {t,p:[num,name],s,score,title,byPeriod,made,last,final,demo}=d;
-   const {text,rect,ink,muted,accent,white,orange}=posterHeader(canvas,{
-     num,name,title,dark:t,subtitle:teams[t]+'   /   #'+num,heading:(demo?'演示比赛  /  ':'')+'个人战报'
-   },photo);
-   const metrics=[['个人得分',s.pts],['上场时间',fmt(s.total)],['正负值',signed(s.pm)],['犯规',s.pf]];
-   metrics.forEach(([label,v],j)=>{
-     const x=83+125*j;
-     text(label,x,288,16,500,muted,'center');
-     text(v,x,330,j===0?49:33,800,j===0?accent:ink,'center',110);
-     if(j)rect(x-62,285,1,57,'#dce0e4');
-   });
-   rect(32,369,476,1,'#dce0e4');
-   text('每节得分',33,399,17,700);
-   text('进球数',318,399,17,700);
-   rect(285,393,1,138,'#dce0e4');
-   const peak=Math.max(1,...byPeriod);
-   byPeriod.forEach((v,j)=>{
-     const x=56+j*60,h=55*v/peak;
-     rect(x-14,489-h,28,h||2,j>last?'#dadde1':accent);
-     text(j>last?'—':v,x,475-h,17,700,j>last?'#aab0b9':ink,'center');
-     text('第'+(j+1)+'节',x,515,14,500,muted,'center');
-   });
-   ['罚球','两分球','三分球'].forEach((l,j)=>{
-     const y=435+j*38;
-     text(l,318,y,16,500,muted);text(made[j],500,y,21,700,ink,'right');
-     if(j<2)rect(318,y+18,185,1,'#e6e7e7');
-   });
-   text(final?'终场比分':'当前比分',270,586,15,500,'#c1cad9','center');
-   rect(43,620,6,21,'#ff5268');rect(491,620,6,21,'#8fa8d1');
-   text(teams[0],62,632,21,700,white);text(teams[1],478,632,21,700,white,'right');
-   text(score[0],240,632,49,800,white,'right',114);text('∶',270,627,32,700,orange,'center');text(score[1],300,632,49,800,white,'left',114);
- }
  function showPoster(t,i,warning=''){
-   const data=reportData(compute(),t,i),p=data.p,uri=portrait(p);
+   const data=reportData(compute(),t,i,ended),p=data.p,uri=portrait(p);
    openPanel('个人战报 · '+p[1],
      '<div class="card-top">'+btn('leaders','','‹ 得分榜','outline')+
      '<input type="file" id="pick-avatar" accept="image/*" hidden>'+
@@ -431,7 +376,7 @@ export function mountCourtsideDesk(root, store, integrations = {}) {
    const render=pic=>{
      if(!active())return;
      const canvas=document.createElement('canvas');
-     paintPoster(canvas,data,pic);
+     paintMatchPoster(canvas,data,pic,teams);
      img.src=canvas.toDataURL('image/png');
      const filename=(teams[t]+'-'+p[0]+'号-'+p[1]+'-个人战报.png').replace(/[\\/:*?"<>|]/g,'_');
      hint.textContent=warning||'头像仅保存在本机。手机上也可长按战报图片保存。';

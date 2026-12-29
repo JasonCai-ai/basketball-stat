@@ -13,7 +13,7 @@
       <el-table-column prop="name" label="球员" width="106" align="center" fixed="left">
         <template #default="{ row }">
           <span v-if="showNumber" class="jersey-number">{{ row.number }}</span>
-          <el-button v-if="impactByName" link type="primary" @click="selectedName = row.name; showImpact = true">{{ row.name }}</el-button>
+          <el-button v-if="impactByName" link type="primary" title="个人战报和在场影响" @click="openPlayer(row)">{{ row.name }}</el-button>
           <span v-else>{{ row.name }}</span>
         </template>
       </el-table-column>
@@ -55,15 +55,29 @@
         </template>
       </el-table-column>
     </el-table>
-    <el-dialog v-model="showImpact" :title="`${selectedName} · 单场在场影响`" width="min(96%, 780px)" top="6vh" append-to-body>
-      <PlayerOnOffSummary :stats="impactByName?.get(selectedName)" />
+    <el-dialog v-model="showPlayer" :title="selectedName + ' · 单场数据'" width="min(96%, 780px)"
+      top="3vh" append-to-body destroy-on-close>
+      <el-tabs v-model="tab" class="player-tabs">
+        <el-tab-pane v-if="report" label="个人战报" name="poster">
+          <PlayerPoster :key="filename" :label="teams[report.t] + ' #' + report.p[0] + ' ' + selectedName"
+            :portrait-id="portraitKey(false, report.p)" :filename="filename"
+            :alt="selectedName + ' 个人战报，得分 ' + report.s.pts + '，上场 ' + formatTime(report.s.total) + '，正负值 ' + report.s.pm + '，犯规 ' + report.s.pf"
+            :paint="drawPoster" />
+        </el-tab-pane>
+        <el-tab-pane label="在场影响" name="impact">
+          <PlayerOnOffSummary :stats="impactByName?.get(selectedName)" />
+        </el-tab-pane>
+      </el-tabs>
     </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { formatTime } from '../utils/formatters';
-import { ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
+import PlayerPoster from './PlayerPoster.vue';
+import { paintMatchPoster, portraitKey } from '../courtside/poster.js';
+import { buildCourtsideModel, reportData } from '../utils/courtsideModel.js';
 import PlayerOnOffSummary from './PlayerOnOffSummary.vue';
 const props = defineProps({
   title: { type: String, required: true },
@@ -72,10 +86,31 @@ const props = defineProps({
   showNumber: { type: Boolean, default: false },
   showPerformance: { type: Boolean, default: true },
   showExactTime: { type: Boolean, default: false },
+  match: Object,
   impactByName: { type: Map, default: null },
 });
 const selectedName = ref('');
-const showImpact = ref(false);
+const showPlayer = ref(false);
+const report = shallowRef(null);
+const tab = ref('poster');
+const teams = ['红队', '黑队'];
+const filename = computed(() => (props.match.date + '-' + teams[report.value.t] + '-' + selectedName.value + '-个人战报.png').replace(/[\\/:*?"<>|]/g, '_'));
+
+function openPlayer(row) {
+  selectedName.value = row.name;
+  report.value = null;
+  if (props.match?.data?.details) {
+    const model = buildCourtsideModel(props.match.data);
+    const t = teams.indexOf(row.team);
+    const i = model.roster[t]?.findIndex(([number, name]) => name === row.name && number === String(row.number));
+    if (i >= 0) report.value = reportData(model, t, i, true);
+  }
+  tab.value = report.value ? 'poster' : 'impact';
+  showPlayer.value = true;
+}
+function drawPoster(canvas, photo) {
+  paintMatchPoster(canvas, report.value, photo, teams, props.match.date);
+}
 const impactValue = (name, key) => {
   const p = props.impactByName?.get(name);
   return p?.available && Number.isFinite(p[key]) ? p[key].toFixed(2) : '—';

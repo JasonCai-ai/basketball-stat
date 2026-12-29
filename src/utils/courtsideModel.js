@@ -100,3 +100,26 @@ export function correctedGameTotals(data) {
   }
   return { players, teamScores, teamFouls };
 }
+
+export function leaders(data){
+   const { roster } = data;
+   const rows=roster.flatMap((r,t)=>r.map((p,i)=>({t,i,p,s:data.stats[t][i]})));
+   rows.sort((a,b)=>b.s.pts-a.s.pts||b.s.total-a.s.total);
+   let rank=0;
+   rows.forEach((r,k)=>{
+     if(k===0||r.s.pts!==rows[k-1].s.pts)rank=k+1;
+     r.rank=r.s.pts?rank:null;
+   });
+   return rows;
+ }
+export function reportData(data,t,i,final){
+   const list=leaders(data),{s,p,rank}=list.find(r=>r.t===t&&r.i===i);
+   const byPeriod=[0,0,0,0],made=[0,0,0];
+    for(const {event:e} of data.points){
+      if(e?.type!=='score'||e.t!==t||e.i!==i)continue;
+     byPeriod[e.q]+=e.n;if([1,2,3].includes(e.n))made[e.n-1]++;
+   }
+   const tie=rank&&list.some(r=>r.rank===rank&&(r.t!==t||r.i!==i));
+   const title=rank===1?(tie?'并列得分榜首':'得分榜首'):rank?(tie?'并列第 ':'得分第 ')+rank+' 名':s.played?'本场出战':'未出场';
+   return {t,p,s,title,score:data.score,byPeriod,made,last:data.lastPeriod,final};
+ }

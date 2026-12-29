@@ -138,3 +138,40 @@ export function paintAnnualPoster(canvas, player, year, photo) {
   text('胜率',354,619,17,500,'#c1cad9');
   text(player.winRate.toFixed(1)+'%',508,618,32,800,orange,'right',110);
 }
+
+ // The same full-resolution image is used for preview, long press, download and sharing.
+export function paintMatchPoster(canvas,d,photo,teams,date=''){
+   const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+   const signed=n=>n>0?'+'+n:String(n);
+   const {t,p:[num,name],s,score,title,byPeriod,made,last,final}=d;
+   const {text,rect,ink,muted,accent,white,orange}=posterHeader(canvas,{
+     num,name,title,dark:t,subtitle:teams[t]+'   /   #'+num,heading:(date?date+'  /  ':'')+'个人战报'
+   },photo);
+   const metrics=[['个人得分',s.pts],['上场时间',fmt(s.total)],['正负值',signed(s.pm)],['犯规',s.pf]];
+   metrics.forEach(([label,v],j)=>{
+     const x=83+125*j;
+     text(label,x,288,16,500,muted,'center');
+     text(v,x,330,j===0?49:33,800,j===0?accent:ink,'center',110);
+     if(j)rect(x-62,285,1,57,'#dce0e4');
+   });
+   rect(32,369,476,1,'#dce0e4');
+   text('每节得分',33,399,17,700);
+   text('进球数',318,399,17,700);
+   rect(285,393,1,138,'#dce0e4');
+   const peak=Math.max(1,...byPeriod);
+   byPeriod.forEach((v,j)=>{
+     const x=56+j*60,h=55*v/peak;
+     rect(x-14,489-h,28,h||2,j>last?'#dadde1':accent);
+     text(j>last?'—':v,x,475-h,17,700,j>last?'#aab0b9':ink,'center');
+     text('第'+(j+1)+'节',x,515,14,500,muted,'center');
+   });
+   ['罚球','两分球','三分球'].forEach((l,j)=>{
+     const y=435+j*38;
+     text(l,318,y,16,500,muted);text(made[j],500,y,21,700,ink,'right');
+     if(j<2)rect(318,y+18,185,1,'#e6e7e7');
+   });
+   text(final?'终场比分':'当前比分',270,586,15,500,'#c1cad9','center');
+   rect(43,620,6,21,'#ff5268');rect(491,620,6,21,'#8fa8d1');
+   text(teams[0],62,632,21,700,white);text(teams[1],478,632,21,700,white,'right');
+   text(score[0],240,632,49,800,white,'right',114);text('∶',270,627,32,700,orange,'center');text(score[1],300,632,49,800,white,'left',114);
+ }
