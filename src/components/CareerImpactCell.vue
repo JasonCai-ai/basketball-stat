@@ -5,7 +5,7 @@
       <el-button link :type="value > 0 ? 'success' : value < 0 ? 'danger' : 'info'" @click="$emit('open')">
         {{ formatted }}
       </el-button>
-      <span v-if="stats?.impactRank" class="sample">
+      <span v-if="stats?.games" class="sample">
         {{ complete ? rankText : '数据未齐' }} · {{ stats.games }}场
         <span v-if="stats.smallSample" class="small-sample">小样本</span>
       </span>
@@ -17,7 +17,7 @@
 import { computed } from 'vue';
 const props = defineProps({ stats: { type: Object, default: null }, loading: Boolean, complete: Boolean, annualRank: Number });
 const rankText = computed(() => {
-  if (props.annualRank === undefined) return `生涯 #${props.stats.impactRank}`;
+  if (props.annualRank === undefined) return props.stats.impactRank ? `生涯 #${props.stats.impactRank}` : '生涯';
   return props.annualRank ? `年榜 #${props.annualRank}` : '生涯';
 });
 defineEmits(['open']);

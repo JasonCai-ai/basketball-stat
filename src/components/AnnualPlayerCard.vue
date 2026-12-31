@@ -2,7 +2,7 @@
   <el-dialog :model-value="true" title="年度个人卡片" width="min(94%, 450px)" top="3vh"
     @closed="$emit('close')" class="annual-poster">
     <PlayerPoster :label="year + ' · ' + player.name" :portrait-id="key" :filename="filename"
-      :alt="year + ' 年 ' + player.name + ' 的年度统计，场均得分 ' + player.avgPoints"
+      :alt="year + ' 年 ' + player.name + ' 的年度统计，场均得分 ' + player.avgPoints + ' ' + ranking.titles.join(' ')"
       :paint="(canvas, photo) => paintAnnualPoster(canvas, player, year, photo, ranking)" />
   </el-dialog>
 </template>

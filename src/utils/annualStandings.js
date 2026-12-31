@@ -1,4 +1,6 @@
-export const annualMinimum = totalGames => Math.max(1, Math.ceil(totalGames / 10));
+import { minimumAppearances as annualMinimum } from './attendance.js';
+export { annualMinimum };
+
 
 // 球员参赛数差异较大，GB 以净胜场最多者为参照，保证合格球员的胜场差非负。
 export function buildAnnualStandings(players, totalGames) {

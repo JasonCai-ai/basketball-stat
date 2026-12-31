@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { analyzePlayerOnOff, aggregatePlayerOnOff, rankCareerOnOff, onOffRates } from '../src/utils/playerOnOff.js';
+import { analyzePlayerOnOff, aggregatePlayerOnOff, rankCareerOnOff, sortCareerRows, onOffRates } from '../src/utils/playerOnOff.js';
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} != ${expected}`);
 function fixture(scale = 1) {
@@ -140,4 +140,23 @@ test('全员排行保留小样本，按显示精度并列跳号，无离场对�
   const enough = rankCareerOnOff(Array.from({ length: 5 }, () => ({ byName: new Map([['甲', entry('甲', 12, 720, 720)]]) })))[0];
   assert.equal(enough.smallSample, false);
   assert.equal(enough.impactValue, 1);
+});
+
+test('生涯出勤达到 10% 才排名，少出场的高分不占位，排序始终置底', () => {
+  const entry = (onFor, available = true) => ({ participated: true, available, warnings: [],
+    onFor, onAgainst: 0, offFor: 0, offAgainst: 0, onSeconds: 60, offSeconds: 60 });
+  const analyses = Array.from({ length: 48 }, (_, i) => {
+    const byName = new Map();
+    if (i < 4) byName.set('甲', entry(10));
+    if (i < 5) byName.set('乙', entry(3, i !== 4));
+    if (i < 6) byName.set('丙', entry(2));
+    return { byName };
+  });
+  const rows = rankCareerOnOff(analyses);
+  assert.deepEqual(rows.map(p => [p.name, p.appearances, p.games, p.impactRank]),
+    [['乙', 5, 4, 1], ['丙', 6, 6, 2], ['甲', 4, 4, null]]);
+  assert.equal(rows[2].impactValue, 10);
+  assert.deepEqual(sortCareerRows(rows, { prop: 'impactValue', order: 'ascending' }).map(p => p.name), ['丙', '乙', '甲']);
+  assert.equal(rankCareerOnOff(analyses.slice(0, 40))[0].name, '甲');
+  assert.equal(rankCareerOnOff(analyses.slice(0, 40), 48)[0].name, '乙');
 });

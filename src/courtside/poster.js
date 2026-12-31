@@ -1,5 +1,5 @@
 // Shared artwork adapted from designs/篮球记分台(2).html.
-export function posterHeader(canvas,{num,name,title,subtitle,heading,dark:t},photo){
+export function posterHeader(canvas,{num,name,title,subtitle,heading,dark:t,titles=[]},photo){
    canvas.width=1080;canvas.height=1350;
    const c=canvas.getContext('2d');
    c.scale(2,2);
@@ -50,11 +50,29 @@ export function posterHeader(canvas,{num,name,title,subtitle,heading,dark:t},pho
      rect(-40,31,80,3,white);
      text(num,0,3,40,900,white,'center',65);c.restore();
    }
-   text(subtitle,203,107,20,700,'#fff1d8');
-   text(name,201,155,43,800,white,'left',304);
+   const hasTitles = titles.length > 0;
+   text(subtitle,203,hasTitles ? 91 : 107,20,700,'#fff1d8','left',hasTitles ? 306 : 500);
+   text(name,201,hasTitles ? 133 : 155,43,800,white,'left',304);
+   let left = 201;
+   titles.forEach((label, index) => {
+     c.font = '700 15px Arial, "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif';
+     const width = 36 + Math.ceil(c.measureText(label).width);
+     c.beginPath();
+     c.roundRect(left,163,width,29,14.5);
+     c.fillStyle = index ? '#23172ed9' : '#ffe29a';
+     c.fill();
+     c.strokeStyle = index ? '#ffcf89' : '#fff0bb';
+     c.lineWidth = 1;
+     c.stroke();
+     const color = index ? '#ffdf9d' : '#602609';
+     shape([[left+10,177.5],[left+15,171.5],[left+20,177.5],[left+15,183.5]],color);
+     text(label,left+25,178,15,700,color,'left',width-32);
+     left += width + 8;
+   });
    const tagW=title.length*15+26;
-   shape([[204,191],[204+tagW,191],[196+tagW,221],[196,221]],orange);
-   text(title,200+tagW/2,207,15,700,ink,'center',tagW-14);
+   const y=hasTitles ? 204 : 191;
+   shape([[204,y],[204+tagW,y],[196+tagW,y+30],[196,y+30]],orange);
+   text(title,200+tagW/2,y+16,15,700,ink,'center',tagW-14);
    rect(0,250,540,310,'#fbfaf6');
    return {text,rect,ink,muted,accent,white,orange};
 }
@@ -97,7 +115,7 @@ export function paintAnnualPoster(canvas, player, year, photo, ranking) {
   const suffix = key => eligible ? '  ·  ' + rank(key) : '';
   const num = player.preferredNumber || '—';
   const {text, rect, ink, muted, accent, white, orange} = posterHeader(canvas, {
-    num, name: player.name, heading: year + '  /  年度个人卡片',
+    num, name: player.name, titles: ranking.titles, heading: year + '  /  年度个人卡片',
     subtitle: '年度战力  ' + player.powerRating + suffix('powerRating') + '    /    #' + num,
     title: '出场 ' + player.gamesPlayed + ' 场' + suffix('gamesPlayed'),
   }, photo);

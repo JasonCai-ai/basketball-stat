@@ -1,3 +1,5 @@
+import { minimumAppearances } from './attendance.js';
+
 const TEAMS = ['红队', '黑队'];
 const identity = p => JSON.stringify([p.team, String(p.number ?? ''), p.name ?? p.player ?? '']);
 const secondsOf = p => (p.totalTime || 0) + (p.currentTime || 0);
@@ -116,27 +118,43 @@ export function aggregatePlayerOnOff(analyses, name) {
 
 export const CAREER_IMPACT_MIN_GAMES = 5;
 export const CAREER_IMPACT_MIN_SECONDS = 60 * 60;
-export const CAREER_IMPACT_DESCRIPTION = '生涯净影响＝在场净得分/min－不在场净得分/min，涵盖全部已收录普通比赛。不在场仅取本人出场比赛中的替补时段。按显示的三位小数排名，并列名次跳号；少于5场或在场、离场任一不足60分钟标为小样本，仍参与排名。这是同场对照，也受队友和对手影响。';
+export const CAREER_IMPACT_DESCRIPTION = '生涯净影响＝在场净得分/min－不在场净得分/min，涵盖全部已收录普通比赛。不在场仅取本人出场比赛中的替补时段。按显示的三位小数排名，并列名次跳号；生涯榜要求实际出场达到全部普通比赛的10%。有效样本少于5场或在场、离场任一不足60分钟标为小样本。这是同场对照，也受队友和对手影响。';
 
-export function rankCareerOnOff(analyses) {
+export function rankCareerOnOff(analyses, totalGames = analyses.length) {
+  const minimum = minimumAppearances(totalGames);
   const names = new Set(analyses.flatMap(a => [...a.byName.keys()]));
   const rows = [...names].map(name => {
     const stats = aggregatePlayerOnOff(analyses, name);
-    return { ...stats,
+    // 出勤看实际出场，净影响仅合并通过核对的场次。
+    const appearances = stats.games + stats.excludedGames;
+    return { ...stats, appearances, qualified: appearances >= minimum,
       impactValue: stats.available && Number.isFinite(stats.netDifference) ? Number(stats.netDifference.toFixed(3)) : null,
       smallSample: stats.games < CAREER_IMPACT_MIN_GAMES || Math.min(stats.onSeconds, stats.offSeconds) < CAREER_IMPACT_MIN_SECONDS,
     };
   }).sort((a, b) => {
+    if (a.qualified !== b.qualified) return a.qualified ? -1 : 1;
     if (a.impactValue === null || b.impactValue === null) return a.impactValue === b.impactValue ? a.name.localeCompare(b.name, 'zh-CN') : a.impactValue === null ? 1 : -1;
     return b.impactValue - a.impactValue || b.games - a.games || a.name.localeCompare(b.name, 'zh-CN');
   });
   let previousValue;
   let previousRank;
   return rows.map((row, index) => {
-    if (row.impactValue === null) return { ...row, impactRank: null };
+    if (!row.qualified || row.impactValue === null) return { ...row, impactRank: null };
     const impactRank = row.impactValue === previousValue ? previousRank : index + 1;
     previousValue = row.impactValue;
     previousRank = impactRank;
     return { ...row, impactRank };
+  });
+}
+
+export function sortCareerRows(rows, { prop, order }) {
+  if (!prop || !order) return rows;
+  const direction = order === 'ascending' ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    if (a.qualified !== b.qualified) return a.qualified ? -1 : 1;
+    if (!a.qualified) return 0;
+    const av = a[prop], bv = b[prop];
+    if (!Number.isFinite(av) || !Number.isFinite(bv)) return Number.isFinite(av) ? -1 : Number.isFinite(bv) ? 1 : 0;
+    return direction * (av - bv);
   });
 }

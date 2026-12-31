@@ -70,7 +70,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
   }
 
   const careerAnalyses = computed(() => careerGames.value.map(game => analyzePlayerOnOff(game.data)));
-  const careerOnOffRankings = computed(() => rankCareerOnOff(careerAnalyses.value));
+  const careerOnOffRankings = computed(() => rankCareerOnOff(careerAnalyses.value, careerStatus.value.total));
   const careerOnOffByName = computed(() => new Map(careerOnOffRankings.value.map(p => [p.name, p])));
   const careerComplete = computed(() => !careerLoading.value && !careerStatus.value.error && careerStatus.value.total > 0 && careerStatus.value.loaded === careerStatus.value.total);
   const getCareerOnOff = name => careerOnOffByName.value.get(name) || aggregatePlayerOnOff([], name);
