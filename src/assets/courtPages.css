@@ -110,3 +110,6 @@ body.courtside-page {
   .courtside-page .on-off-summary :is(th,td):nth-child(-n+2) { width:17%; }
   .courtside-page .on-off-summary td small { font-size:10px; }
 }
+
+.court-shell .annual-rank-note { padding:9px 14px; font-size:12px; color:var(--quiet); }
+.court-shell .unranked { color:var(--quiet); font-size:11px; white-space:nowrap; }

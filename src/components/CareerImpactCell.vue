@@ -6,7 +6,7 @@
         {{ formatted }}
       </el-button>
       <span v-if="stats?.impactRank" class="sample">
-        {{ complete ? `生涯 #${stats.impactRank}` : '数据未齐' }} · {{ stats.games }}场
+        {{ complete ? rankText : '数据未齐' }} · {{ stats.games }}场
         <span v-if="stats.smallSample" class="small-sample">小样本</span>
       </span>
     </div>
@@ -15,7 +15,11 @@
 
 <script setup>
 import { computed } from 'vue';
-const props = defineProps({ stats: { type: Object, default: null }, loading: Boolean, complete: Boolean });
+const props = defineProps({ stats: { type: Object, default: null }, loading: Boolean, complete: Boolean, annualRank: Number });
+const rankText = computed(() => {
+  if (props.annualRank === undefined) return `生涯 #${props.stats.impactRank}`;
+  return props.annualRank ? `年榜 #${props.annualRank}` : '生涯';
+});
 defineEmits(['open']);
 const value = computed(() => props.stats?.impactValue);
 const formatted = computed(() => Number.isFinite(value.value) ? `${value.value > 0 ? '+' : ''}${value.value.toFixed(3)}` : '—');

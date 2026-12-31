@@ -91,52 +91,57 @@ export async function squarePortrait(file){
    }finally{URL.revokeObjectURL(url)}
  }
 
-export function paintAnnualPoster(canvas, player, year, photo) {
+export function paintAnnualPoster(canvas, player, year, photo, ranking) {
+  const { ranks, highScore, count, minimum, eligible } = ranking;
+  const rank = key => eligible ? '第 ' + ranks[key] + ' 名' : '';
+  const suffix = key => eligible ? '  ·  ' + rank(key) : '';
   const num = player.preferredNumber || '—';
   const {text, rect, ink, muted, accent, white, orange} = posterHeader(canvas, {
     num, name: player.name, heading: year + '  /  年度个人卡片',
-    subtitle: '年度战力  ' + player.powerRating + '    /    #' + num,
-    title: '出场 ' + player.gamesPlayed + ' 场',
+    subtitle: '年度战力  ' + player.powerRating + suffix('powerRating') + '    /    #' + num,
+    title: '出场 ' + player.gamesPlayed + ' 场' + suffix('gamesPlayed'),
   }, photo);
   const signed = n => (n > 0 ? '+' : '') + n;
   const metrics = [
-    ['场均得分', player.avgPoints.toFixed(1)], ['总得分', player.totalPoints],
-    ['场均正负值', signed(player.avgPlusMinus)], ['场均分钟', player.avgPlayTime.toFixed(1)],
+    ['avgPoints', '场均得分', player.avgPoints.toFixed(1)],
+    ['totalPoints', '总得分', player.totalPoints],
+    ['highScore', '单场最高分', highScore],
+    ['avgPlayTime', '场均分钟', player.avgPlayTime.toFixed(1)],
+    ['avgPlusMinus', '场均正负值', signed(player.avgPlusMinus)],
+    ['totalPlusMinus', '累计正负值', signed(player.totalPlusMinus)],
+    ['avgFouls', '场均犯规', player.avgFouls.toFixed(1)],
+    ['totalFouls', '总犯规', player.totalFouls],
   ];
-  metrics.forEach(([label, value], i) => {
-    const x = 83 + 125 * i;
-    text(label,x,288,16,500,muted,'center');
-    text(value,x,330,i ? 33 : 44,800,i ? ink : accent,'center',112);
-    if (i) rect(x-62,285,1,57,'#dce0e4');
+  metrics.forEach(([key, label, value], i) => {
+    const x = 81 + 126 * (i % 4);
+    const y = 250 + 132 * Math.floor(i / 4);
+    text(label,x,y+27,17,600,muted,'center');
+    text(value,x,y+(eligible ? 67 : 79),i ? 34 : 40,800,i ? ink : accent,'center',114);
+    if (eligible) {
+      const top = ranks[key] <= 3;
+      if (top) rect(x-39,y+91,78,26,'#ffead0');
+      text(rank(key),x,y+105,16,700,top ? '#98400d' : muted,'center');
+    }
+    if (i % 4) rect(x-63,y+22,1,88,'#dce0e4');
   });
-  rect(32,369,476,1,'#dce0e4');
-  const recent = player.history.slice(-5);
-  text('最近 ' + recent.length + ' 场得分',32,399,17,700);
-  const peak = Math.max(1,...recent.map(g => g.points));
-  recent.forEach(({points,date}, i) => {
-    const x = 30 + 255 * (i + .5) / recent.length;
-    const h = 55 * points / peak;
-    rect(x-12,490-h,24,h || 2,points ? accent : '#ccd2dc');
-    text(points,x,475-h,17,700,ink,'center');
-    text(date.slice(5,10).replace('-','/'),x,516,13,500,muted,'center');
-  });
-  rect(297,393,1,138,'#dce0e4');
-  const stats = [
-    ['单场最高分', Math.max(...player.history.map(g => g.points))],
-    ['累计正负值', signed(player.totalPlusMinus)],
-    ['场均犯规', player.avgFouls.toFixed(1)],
-  ];
-  stats.forEach(([label,value],i) => {
-    const y = 409 + i*49;
-    text(label,317,y,16,500,muted);
-    text(value,507,y,22,700,ink,'right',90);
-    if (i<2) rect(317,y+24,190,1,'#dce0e4');
-  });
-  rect(32,596,5,41,orange);
+  rect(28,382,484,1,'#dce0e4');
+  rect(28,514,484,1,'#dce0e4');
+  const note = eligible
+    ? count + ' 人参评  ·  出勤 ≥ 10%（' + minimum + ' 场）  ·  犯规、负场越少越靠前'
+    : '出勤不足 10%（至少 ' + minimum + ' 场），本年度暂不参与排名';
+  text(note,270,537,15,500,muted,'center',495);
   const ties = player.gamesPlayed - player.wins - player.losses;
-  text(player.wins+' 胜  '+player.losses+' 负'+(ties?'  '+ties+' 平':''),53,618,30,750,white,'left',285);
-  text('胜率',354,619,17,500,'#c1cad9');
-  text(player.winRate.toFixed(1)+'%',508,618,32,800,orange,'right',110);
+  const record = [['wins',player.wins+' 胜'],['losses',player.losses+' 负']];
+  if (ties) record.push([null,ties+' 平']);
+  record.push(['winRate','胜率 '+player.winRate.toFixed(1)+'%']);
+  record.forEach(([key, value], i) => {
+    const rate = key === 'winRate';
+    const width = 324 / (record.length - 1);
+    const x = rate ? 424 : 12 + width * (i + .5);
+    if (i) rect(rate ? 336 : x-width/2,586,1,62,'#354257');
+    text(value,x,eligible && key ? 601 : 618,rate ? 27 : 30,800,rate ? orange : white,'center',rate ? 174 : width-10);
+    if (eligible && key) text(rank(key),x,641,17,600,'#d0daea','center');
+  });
 }
 
  // The same full-resolution image is used for preview, long press, download and sharing.

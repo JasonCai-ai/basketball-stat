@@ -30,13 +30,23 @@
           @open="name => historyDialog.open(name, true)" @retry="store.loadCareerData(true)"
         />
         <p v-else-if="statsView === 'annual' && store.careerStatus.error" class="career-warning">生涯数据未齐：{{ store.careerStatus.error }} <el-button link type="primary" @click="store.loadCareerData(true)">重试</el-button></p>
+        <div v-if="statsView === 'annual'" class="annual-rank-note">
+        出勤 ≥ 10%（至少 {{ annualMinimum(store.totalGames) }} 场）参与排名，未达标球员列在末尾
+      </div>
         <el-table
           v-if="statsView === 'annual'"
           :data="filteredStats"
           class="annual-table"
-          :default-sort="{ prop: 'avgPoints', order: 'descending' }"
+          :default-sort="annualSort"
+      @sort-change="({ prop, order }) => annualSort = { prop, order }"
           style="width: 100%"
         >
+          <el-table-column label="排名" width="62" align="center" fixed>
+          <template #default="{ row }">
+            <span v-if="!row.qualified" class="unranked">未达标</span>
+            <b v-else>{{ row.annualRank ?? '—' }}</b>
+          </template>
+        </el-table-column>
           <el-table-column prop="name" label="球员 / 卡片" width="120" fixed>
             <template #default="{ row }">
               <div class="player-actions">
@@ -50,7 +60,7 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="powerRating" label="战力值" width="76" align="center" sortable>
+          <el-table-column prop="powerRating" label="战力值" width="76" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #header>
               <el-tooltip
                 effect="dark"
@@ -66,25 +76,25 @@
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="avgPoints" label="场均得分" width="88" align="center" sortable>
+          <el-table-column prop="avgPoints" label="场均得分" width="88" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #default="{ row }">
               <b class="average">{{ row.avgPoints.toFixed(1) }}</b>
             </template>
           </el-table-column>
 
-          <el-table-column prop="gamesPlayed" label="参赛场次" width="88" align="center" sortable>
+          <el-table-column prop="gamesPlayed" label="参赛场次" width="88" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #default="{ row }">
               {{ row.gamesPlayed }}
             </template>
           </el-table-column>
 
-          <el-table-column prop="totalPoints" label="总得分" width="100" align="center" sortable>
+          <el-table-column prop="totalPoints" label="总得分" width="100" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #default="{ row }">
               <span class="highlight-points">{{ row.totalPoints }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="avgPlusMinus" label="场均正负值" width="120" align="center" sortable>
+          <el-table-column prop="avgPlusMinus" label="场均正负值" width="120" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #default="{ row }">
               <el-tag :type="getPlusMinusType(row.avgPlusMinus)">
                 {{ row.avgPlusMinus > 0 ? '+' : '' }}{{ row.avgPlusMinus }}
@@ -92,44 +102,44 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="careerImpact" label="生涯净影响/min" width="170" align="center" sortable :sort-method="store.compareCareerImpact">
-            <template #header><el-tooltip :content="CAREER_IMPACT_DESCRIPTION" placement="top"><span tabindex="0">生涯净影响/min ⓘ</span></el-tooltip></template>
-            <template #default="{ row }"><CareerImpactCell :stats="store.careerOnOffByName.get(row.name)" :loading="store.careerLoading" :complete="store.careerComplete" @open="historyDialog.open(row.name, true)" /></template>
+          <el-table-column prop="careerImpact" label="生涯净影响/min" width="170" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
+            <template #header><el-tooltip :content="CAREER_IMPACT_DESCRIPTION + ' 年度表仅在当年出勤达标者中比较生涯净影响。'" placement="top"><span tabindex="0">生涯净影响/min ⓘ</span></el-tooltip></template>
+            <template #default="{ row }"><CareerImpactCell :annual-rank="row.annualImpactRank" :stats="store.careerOnOffByName.get(row.name)" :loading="store.careerLoading" :complete="store.careerComplete" @open="historyDialog.open(row.name, true)" /></template>
           </el-table-column>
 
-          <el-table-column prop="avgPlayTime" label="场均时长(分)" width="130" align="center" sortable>
+          <el-table-column prop="avgPlayTime" label="场均时长(分)" width="130" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #default="{ row }">
               {{ row.avgPlayTime.toFixed(1) }}
             </template>
           </el-table-column>
 
-          <el-table-column prop="totalFouls" label="总犯规" width="100" align="center" sortable>
+          <el-table-column prop="totalFouls" label="总犯规" width="100" align="center" sortable="custom" :sort-orders="['ascending', 'descending']">
             <template #default="{ row }">
               <el-tag type="warning">{{ row.totalFouls }}</el-tag>
             </template>
           </el-table-column>
 
-          <el-table-column prop="avgFouls" label="场均犯规" width="110" align="center" sortable>
+          <el-table-column prop="avgFouls" label="场均犯规" width="110" align="center" sortable="custom" :sort-orders="['ascending', 'descending']">
             <template #default="{ row }">
               {{ row.avgFouls.toFixed(1) }}
             </template>
           </el-table-column>
 
-          <el-table-column prop="wins" label="胜场" width="80" align="center" sortable>
+          <el-table-column prop="wins" label="胜场" width="80" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #default="{ row }">
               <el-tag type="success">{{ row.wins }}</el-tag>
             </template>
           </el-table-column>
 
-          <el-table-column prop="losses" label="负场" width="80" align="center" sortable>
+          <el-table-column prop="losses" label="负场" width="80" align="center" sortable="custom" :sort-orders="['ascending', 'descending']">
             <template #default="{ row }">
               <el-tag type="danger">{{ row.losses }}</el-tag>
             </template>
           </el-table-column>
 
-          <el-table-column prop="winRate" label="胜率／胜场差" width="150" align="center" sortable>
+          <el-table-column prop="winRate" label="胜率／胜场差" width="150" align="center" sortable="custom" :sort-orders="['descending', 'ascending']">
             <template #header>
-              <el-tooltip effect="dark" placement="top" :content="gamesBehindDescription(store.standingsLeader)">
+              <el-tooltip effect="dark" placement="top" :content="gamesBehindDescription(store.standingsLeader, store.totalGames)">
                 <span tabindex="0">胜率／胜场差 ⓘ</span>
               </el-tooltip>
             </template>
@@ -157,7 +167,7 @@ import BestLineup from '../components/BestLineup.vue';
 import CourtBrand from '../components/CourtBrand.vue';
 import SeasonBoard from '../components/SeasonBoard.vue';
 import { ratingPowerType as getPowerType, RATING_CONFIG } from '../utils/ratingModel.js';
-import { gamesBehindDescription } from '../utils/annualStandings.js';
+import { annualMinimum, annualTableRows, gamesBehindDescription } from '../utils/annualStandings.js';
 import { ref, computed, onMounted } from 'vue';
 import AnnualPlayerCard from '../components/AnnualPlayerCard.vue';
 import WinPredictionPanel from '../components/WinPredictionPanel.vue';
@@ -232,19 +242,11 @@ const clearCache = async () => {
 };
 
 
-// 过滤后的统计数据
-const filteredStats = computed(() => {
-  if (!searchText.value) {
-    return store.playerAnnualStats;
-  }
-  const search = searchText.value.toLowerCase();
-  return store.playerAnnualStats.filter(player => 
-    player.name.toLowerCase().includes(search) || 
-    String(player.number).toLowerCase().includes(search)
-  );
-});
+const annualSort = ref({ prop: 'avgPoints', order: 'descending' });
+const filteredStats = computed(() => annualTableRows(
+  store.playerAnnualStats, store.totalGames, annualSort.value, searchText.value
+));
 
-// 获取正负值标签类型
 const getPlusMinusType = (value) => {
   const num = parseFloat(value);
   if (num > 0) return 'success';

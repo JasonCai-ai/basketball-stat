@@ -218,7 +218,7 @@ export const useAnnualStatsStore = defineStore('annualStats', () => {
     asOf: new Date().toLocaleDateString('sv-SE'),
   }));
   const playerEloRatings = computed(() => ratingModel.value.eloRatings);
-  const annualStandings = computed(() => buildAnnualStandings(basePlayerAnnualStats.value));
+  const annualStandings = computed(() => buildAnnualStandings(basePlayerAnnualStats.value, totalGames.value));
   const standingsLeader = computed(() => annualStandings.value.leader);
   const playerAnnualStats = computed(() => annualStandings.value.players.map(p => ({
     ...p,
